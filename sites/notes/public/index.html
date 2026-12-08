@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" defer></script>
+    <script type="module" src="/assets/curves/curves-demos.mjs"></script>
   </head>
   <body>
     <header class="site-header" id="site-header">
@@ -28,16 +29,53 @@
       <div class="nav-backdrop" id="nav-backdrop" hidden></div>
       <nav class="book-nav" id="book-nav" aria-label="Table of contents">
         <p class="nav-heading" id="nav-heading">Table of contents</p>
-        <div class="book" id="book-a-point-and-click-calculator">
-          <button class="book-toggle" id="book-toggle-a-point-and-click-calculator" type="button" aria-expanded="true" aria-controls="chapters-a-point-and-click-calculator">
-            <span class="book-title" id="book-title-a-point-and-click-calculator">A Point-And-Click Calculator</span><span class="chevron" aria-hidden="true"></span>
+        <div class="book" id="book-playing-with-curves-and-math">
+          <button class="book-toggle" id="book-toggle-playing-with-curves-and-math" type="button" aria-expanded="true" aria-controls="chapters-playing-with-curves-and-math">
+            <span class="book-title" id="book-title-playing-with-curves-and-math">Playing with Curves and Math</span><span class="chevron" aria-hidden="true"></span>
           </button>
-          <div class="chapter-list" id="chapters-a-point-and-click-calculator">
+          <div class="chapter-list" id="chapters-playing-with-curves-and-math">
             <a
               class="chapter-link is-active"
-              id="link-formula-builder"
-              href="#formula-builder"
+              id="link-curves-parametric-theory"
+              href="#curves-parametric-theory"
               aria-current="page">
+                Parametric Curves on [0, 1]
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-combinations"
+              href="#curves-combinations">
+                Combining and Transforming Curves
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-morphing"
+              href="#curves-morphing">
+                Morphing Between Curves
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-animations"
+              href="#curves-animations">
+                Bringing Curves to Life
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-app-guide"
+              href="#curves-app-guide">
+                A Practical Guide to Curves Studio
+            </a>
+          </div>
+        </div>
+        <div class="book" id="book-a-point-and-click-calculator">
+          <button class="book-toggle" id="book-toggle-a-point-and-click-calculator" type="button" aria-expanded="false" aria-controls="chapters-a-point-and-click-calculator">
+            <span class="book-title" id="book-title-a-point-and-click-calculator">A Point-And-Click Calculator</span><span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="chapter-list" id="chapters-a-point-and-click-calculator" hidden>
+            <a
+              class="chapter-link"
+              id="link-formula-builder"
+              href="#formula-builder">
                 Point-and-Click Basic Algebra
             </a>
             <a
@@ -3109,7 +3147,7 @@
               </section>
           </div>
         </article>
-        <article class="chapter" id="article-formula-builder" data-chapter="formula-builder">
+        <article class="chapter" id="article-formula-builder" data-chapter="formula-builder" hidden>
           <div class="chapter-heading" id="heading-formula-builder">
             <span class="chapter-book-title" id="chapter-book-formula-builder">A Point-And-Click Calculator</span>
             <span class="chapter-date" id="date-formula-builder">October 10<sup>th</sup>, 2026</span>
@@ -3795,6 +3833,822 @@ cc(200, &quot;50,20,10,5&quot;) // =&gt; 242 ways to make $2.00</pre>
               have an idea for a new block, find me on
               <a class="reference external" href="https://www.linkedin.com/in/razvan-voicu-89061711/">LinkedIn</a>.</p>
               </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-parametric-theory" data-chapter="curves-parametric-theory">
+          <div class="chapter-heading" id="heading-curves-parametric-theory">
+            <span class="chapter-book-title" id="chapter-book-curves-parametric-theory">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-parametric-theory">December 4<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-parametric-theory">
+            <!-- ||curves-parametric-theory.rst|| -->
+              <section id="parametric-curves-on-0-1">
+              <h2>Parametric Curves on [0, 1]</h2>
+              <p>Most school graphs are functions of a single horizontal coordinate: you hand in
+              <span class="docutils literal">x</span>, and the formula hands back one height <span class="docutils literal">y = f(x)</span>. That works well for
+              parabolas and sine waves, but it breaks down the moment a shape loops back on
+              itself, crosses its own path, or draws a simple circle. A circle has two <span class="docutils literal">y</span>
+              values for almost every <span class="docutils literal">x</span>, so it cannot be written as <span class="docutils literal">y = f(x)</span>.</p>
+              <p>Parametric curves sidestep the problem by introducing an independent parameter
+              <span class="docutils literal">t</span>—think of it as time—and describing both coordinates as functions of <span class="docutils literal">t</span>:</p>
+              <pre class="code text literal-block"><code>P(t) = (x(t), y(t)),   for t ∈ [0, 1]</code></pre>
+              <p>As <span class="docutils literal">t</span> walks smoothly from <span class="docutils literal">0</span> to <span class="docutils literal">1</span>, the point <span class="docutils literal">P(t)</span> traces out a
+              path on the canvas. It can turn corners, loop back over itself, pause, speed
+              up, or close neatly where it began.</p>
+              <section id="why-every-curve-lives-on-0-1">
+              <h3>Why every curve lives on [0, 1]</h3>
+              <p>In <a class="reference external" href="https://curves.raz.sg">Curves Studio</a>, every curve—whether a simple line
+              segment, a 24-loop braid, or a multi-stage morph—is defined on the exact same
+              normalized domain <span class="docutils literal">0 ≤ t ≤ 1</span> and drawn inside a square coordinate plane
+              spanning <span class="docutils literal"><span class="pre">[-100,</span> 100]</span> on both axes with <span class="docutils literal">(0, 0)</span> at the center.</p>
+              <p>Fixing the parameter interval to <span class="docutils literal">[0, 1]</span> turns out to be a superpower when
+              you start combining curves:</p>
+              <ul class="simple">
+              <li><p><strong>Concatenation becomes trivial.</strong> To join three curves back to back, you do
+              not need to remember whether the first ran from <span class="docutils literal">0</span> to <span class="docutils literal">2π</span> and the second
+              from <span class="docutils literal"><span class="pre">-1</span></span> to <span class="docutils literal">1</span>. You simply assign time fractions—say <span class="docutils literal">0.45</span>,
+              <span class="docutils literal">0.275</span>, and <span class="docutils literal">0.275</span>—and rescale each sub-interval linearly back onto
+              <span class="docutils literal">[0, 1]</span>.</p></li>
+              <li><p><strong>Reversing, slicing, and shifting are one-liners.</strong> Running a curve backward
+              is <span class="docutils literal">P(1 − t)</span>; taking a sub-arc from <span class="docutils literal">a</span> to <span class="docutils literal">b</span> is
+              <span class="docutils literal">P(a + (b − a) · t)</span>; sliding the starting seam around a closed loop by
+              <span class="docutils literal">S</span> is <span class="docutils literal"><span class="pre">P((t</span> + S) mod 1)</span>.</p></li>
+              <li><p><strong>Morphing works between any two curves.</strong> Because every curve answers to the
+              same <span class="docutils literal">t ∈ [0, 1]</span>, you can blend a circle into a seven-pointed star or a
+              spiral simply by interpolating <span class="docutils literal">A(t)</span> and <span class="docutils literal">B(t)</span> at matching values of
+              <span class="docutils literal">t</span>.</p></li>
+              <li><p><strong>Coloring is automatic.</strong> The renderer paints a symmetric two-color gradient
+              that starts at <span class="docutils literal">Color at t = 0</span>, reaches <span class="docutils literal">Color at t = 0.5</span> halfway along
+              the path, and returns smoothly to the starting color at <span class="docutils literal">t = 1</span>—so closed
+              loops never show an abrupt color seam.</p></li>
+              </ul>
+              </section>
+              <section id="cartesian-and-polar-equations">
+              <h3>Cartesian and polar equations</h3>
+              <p>When you define a curve by equations, you can work in whichever coordinate
+              system makes the geometry simplest:</p>
+              <ul class="simple">
+              <li><p><strong>Cartesian mode</strong> specifies <span class="docutils literal">x(t)</span> and <span class="docutils literal">y(t)</span> directly.</p></li>
+              <li><p><strong>Polar mode</strong> specifies a radius <span class="docutils literal">r(t)</span> and an angle <span class="docutils literal">θ(t)</span> in radians,
+              which the app converts to canvas coordinates via
+              <span class="docutils literal">x(t) = r(t) · cos(θ(t))</span> and <span class="docutils literal">y(t) = r(t) · sin(θ(t))</span>.</p></li>
+              </ul>
+              <p>Three building blocks show both modes at work:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Three parametric primitives rendered on a dark coordinate grid: a polar circle with t markers at 0, 0.25, 0.5, and 0.75; a Cartesian line segment from P0 to P1; and a three-turn Archimedean spiral." class="align-center" src="/assets/curves/basic-primitives.png" />
+              </div>
+              <ol class="arabic">
+              <li><p><strong>Circle (Polar).</strong> Setting <span class="docutils literal">r(t) = R</span> and <span class="docutils literal">θ(t) = (2t + 0.5) · π</span> traces
+              a full counter-clockwise circle of radius <span class="docutils literal">R</span>. The <span class="docutils literal">+ 0.5π</span> offset is a
+              deliberate convention used throughout the example workspace: it places
+              <span class="docutils literal">t = 0</span> (and <span class="docutils literal">t = 1</span>) straight up at 12 o'clock rather than at 3 o'clock,
+              so polygons and stars derived from circles automatically stand upright.
+              Setting <span class="docutils literal">R = 1</span> gives the unit circle; <span class="docutils literal">R = 90</span> fills the canvas nicely
+              with room to spare.</p></li>
+              <li><p><strong>Line segment (Cartesian).</strong> Any straight segment from <span class="docutils literal">P₀ = (x₀, y₀)</span> to
+              <span class="docutils literal">P₁ = (x₁, y₁)</span> is just linear interpolation:</p>
+              <pre class="code text literal-block"><code>x(t) = (1 − t) · x₀ + t · x₁
+y(t) = (1 − t) · y₀ + t · y₁</code></pre>
+              <p>At <span class="docutils literal">t = 0</span> you are at <span class="docutils literal">P₀</span>, at <span class="docutils literal">t = 0.5</span> at the midpoint, and at
+              <span class="docutils literal">t = 1</span> at <span class="docutils literal">P₁</span>.</p>
+              </li>
+              <li><p><strong>Spiral segment (Polar).</strong> Letting both radius and angle grow linearly with
+              <span class="docutils literal">t</span> produces an Archimedean spiral: <span class="docutils literal">r(t) = 12 + 76t</span> and
+              <span class="docutils literal">θ(t) = 6πt</span> sweeps three full turns outward from radius <span class="docutils literal">12</span> to radius
+              <span class="docutils literal">88</span>. Changing the coefficient on <span class="docutils literal">θ</span> controls the number of turns, while
+              the range of <span class="docutils literal">r</span> controls how tightly the coils pack.</p></li>
+              </ol>
+              </section>
+              <section id="beyond-circles-inscribed-radii-waves-and-loops">
+              <h3>Beyond circles: inscribed radii, waves, and loops</h3>
+              <p>Even without derived operations, polar equations on <span class="docutils literal">[0, 1]</span> can encode
+              surprisingly rich geometry. The downloadable example workspace for this chapter
+              contains three families of equation-defined curves that serve as ingredients for
+              the polygons, stars, and morphing animations in later articles.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Three equation-defined curves from the workspace: concentric inscribed-radius circles (circle90, circle-polygon5, circle-star5-2, circle-star7-3), the 12-lobed circle-wavy, and the 24-loop braided circle-loopy." class="align-center" src="/assets/curves/equation-curves.png" />
+              </div>
+              <section id="inscribed-polygon-and-star-circles">
+              <h4>Inscribed polygon and star circles</h4>
+              <p>Why does the workspace define plain circles with formulas like
+              <span class="docutils literal">90 · cos(π / 5)</span> or <span class="docutils literal">(90 · sin(π / 14)) / sin(3π / 14)</span>? Because in the
+              next article we will splice pairs of concentric circles to construct exact
+              regular polygons and stars—and those trigonometric radii are the exact distances
+              from the center to the edge midpoints or inner star valleys.</p>
+              <p>Suppose an outer circle has radius <span class="docutils literal">R = 90</span> and holds the <span class="docutils literal">p</span> outer vertices
+              of a regular <span class="docutils literal">p</span>-gon spaced by central angle <span class="docutils literal">2π / p</span>:</p>
+              <ul>
+              <li><p><strong>Regular polygon apothem (`circle-polygon5`, `circle-polygon7`).</strong> Dropping a
+              perpendicular from the center to the midpoint of a side bisects the central
+              angle into <span class="docutils literal">π / p</span>, forming a right triangle with hypotenuse <span class="docutils literal">R</span>. The
+              inscribed circle tangent to all <span class="docutils literal">p</span> sides therefore has radius:</p>
+              <pre class="code text literal-block"><code>r_poly(p) = R · cos(π / p)</code></pre>
+              <p>For a pentagon (<span class="docutils literal">p = 5</span>) this gives <span class="docutils literal">90 · cos(π / 5) ≈ 72.81</span>; for a
+              heptagon (<span class="docutils literal">p = 7</span>) it gives <span class="docutils literal">90 · cos(π / 7) ≈ 81.09</span>.</p>
+              </li>
+              <li><p><strong>Regular star inner valleys (`circle-star5-2`, `circle-star7-2`,
+              `circle-star7-3`).</strong> A regular star polygon <span class="docutils literal">{p / q}</span> connects every
+              <span class="docutils literal">q</span>-th vertex around a <span class="docutils literal">p</span>-gon. Consider the triangle formed by the center
+              <span class="docutils literal">O</span>, an outer vertex <span class="docutils literal">A</span> at radius <span class="docutils literal">R</span>, and the adjacent inner valley
+              <span class="docutils literal">B</span> at radius <span class="docutils literal">r</span> along the ray halfway between neighboring outer vertices
+              (angle <span class="docutils literal">π / p</span> from <span class="docutils literal">OA</span>). The star edge from <span class="docutils literal">A</span> spans <span class="docutils literal">q</span> steps
+              around the circle, so its chord subtends <span class="docutils literal">2qπ / p</span> at the center and meets
+              <span class="docutils literal">OA</span> at interior angle <span class="docutils literal">π / 2 − qπ / p</span>. The remaining angle at <span class="docutils literal">B</span> is
+              <span class="docutils literal">π / 2 + (q − 1)π / p</span>. Applying the law of sines to triangle <span class="docutils literal">OAB</span> yields:</p>
+              <pre class="code text literal-block"><code>r / sin(π / 2 − qπ / p) = R / sin(π / 2 + (q − 1)π / p)
+r = R · cos(qπ / p) / cos((q − 1)π / p)</code></pre>
+              <p>Plugging in the three workspace stars recovers their exact formulas:</p>
+              <ul class="simple">
+              <li><p><span class="docutils literal"><span class="pre">circle-star5-2</span></span> (pentagram <span class="docutils literal">{5/2}</span>):
+              <span class="docutils literal">r = (90 · cos(2π / 5)) / cos(π / 5) ≈ 34.38</span>.</p></li>
+              <li><p><span class="docutils literal"><span class="pre">circle-star7-2</span></span> (obtuse heptagram <span class="docutils literal">{7/2}</span>):
+              <span class="docutils literal">r = (90 · cos(2π / 7)) / cos(π / 7) ≈ 62.28</span>.</p></li>
+              <li><p><span class="docutils literal"><span class="pre">circle-star7-3</span></span> (acute heptagram <span class="docutils literal">{7/3}</span>):
+              <span class="docutils literal">r = (90 · cos(3π / 7)) / cos(2π / 7)</span>, which simplifies via
+              <span class="docutils literal">cos(α) = sin(π / 2 − α)</span> directly to
+              <span class="docutils literal">(90 · sin(π / 14)) / sin(3π / 14) ≈ 32.16</span>.</p></li>
+              </ul>
+              </li>
+              </ul>
+              </section>
+              <section id="modulating-the-radius-circle-wavy">
+              <h4>Modulating the radius: <span class="docutils literal"><span class="pre">circle-wavy</span></span></h4>
+              <p>Once <span class="docutils literal">θ(t) = (2t + 0.5) · π</span> carries us cleanly around one full turn, adding a
+              harmonic oscillation to <span class="docutils literal">r(t)</span> turns the circle into a smooth rosette:</p>
+              <pre class="code text literal-block"><code>r(t) = 80 · (1 + 0.15 · sin(24πt))
+θ(t) = (2t + 0.5) · π</code></pre>
+              <p>Because <span class="docutils literal">24πt</span> completes <span class="docutils literal">12</span> full periods as <span class="docutils literal">t</span> goes from <span class="docutils literal">0</span> to
+              <span class="docutils literal">1</span>, the radius breathes gently between <span class="docutils literal">68</span> and <span class="docutils literal">92</span> twelve times per
+              revolution, closing smoothly with zero kink at <span class="docutils literal">t = 0</span> and <span class="docutils literal">t = 1</span>.</p>
+              </section>
+              <section id="folding-angle-back-on-itself-circle-loopy">
+              <h4>Folding angle back on itself: <span class="docutils literal"><span class="pre">circle-loopy</span></span></h4>
+              <p>Radial ripples can never self-intersect as long as <span class="docutils literal">θ(t)</span> increases
+              monotonically. To make a curve cross over itself and tie actual loops around the
+              perimeter, <span class="docutils literal">θ(t)</span> has to briefly move <em>backward</em> while <span class="docutils literal">r(t)</span> is swinging
+              between its inner and outer extremes. That is exactly how <span class="docutils literal"><span class="pre">circle-loopy</span></span>
+              works:</p>
+              <pre class="code text literal-block"><code>r(t) = 80 · (1 + 0.2 · sin(48πt))
+θ(t) = (2 · (floor(48t) / 48) + 0.04 · (48t − floor(48t)) + 0.5) · π
+       + 0.1 · sin(96πt)</code></pre>
+              <p>At first glance the angle formula looks intimidating, so it helps to read its
+              three terms separately:</p>
+              <ol class="arabic simple">
+              <li><p><strong>The staircase (`2 · floor(48t) / 48 · π`).</strong> This divides the full circle
+              into <span class="docutils literal">48</span> discrete angular stations. Within each station <span class="docutils literal">k</span>,
+              <span class="docutils literal">floor(48t)</span> stays constant, anchoring the curve near angle
+              <span class="docutils literal">(2k / 48 + 0.5)π</span>.</p></li>
+              <li><p><strong>The gentle forward creep (`0.04 · (48t − floor(48t)) · π`).</strong> Inside a
+              single station, the fractional part <span class="docutils literal">48t − floor(48t)</span> runs from <span class="docutils literal">0</span> to
+              <span class="docutils literal">1</span>, advancing the angle by just <span class="docutils literal">0.04π</span>—almost matching the
+              <span class="docutils literal">2π / 48 ≈ 0.0417π</span> spacing between adjacent stations so the handoff from
+              one station to the next is nearly seamless.</p></li>
+              <li><p><strong>The back-and-forth swing (`+ 0.1 · sin(96πt)`).</strong> Notice the frequency
+              ratio: <span class="docutils literal">r(t)</span> oscillates at <span class="docutils literal">48πt</span> (24 radial cycles around the ring),
+              while the angular wobble runs at <span class="docutils literal">96πt</span> (48 cycles—exactly twice as fast!).
+              Just as a Lissajous figure-eight arises from a <span class="docutils literal">1 : 2</span> frequency ratio
+              between two axes, pairing one radial swing with two angular swings bends
+              every lobe into a crisp figure-eight loop as the staircase carries it around
+              the circle.</p></li>
+              </ol>
+              <p>Watch the white dot below trace <span class="docutils literal"><span class="pre">circle-loopy</span></span> as <span class="docutils literal">t</span> advances from <span class="docutils literal">0</span> to
+              <span class="docutils literal">1</span>—you can see it dart forward, curl back through each crossing, and step
+              steadily around all 24 loops:</p>
+              <figure class="curve-demo">
+                <div class="curve-demo-frame">
+                  <canvas data-curve-demo="trace-loopy" aria-label="Animated tracer moving around circle-loopy as t advances from 0 to 1"></canvas>
+                  <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                </div>
+                <figcaption>Tracing <code>circle-loopy</code> as <em>t</em> runs from 0 to 1 (click canvas or button to pause).</figcaption>
+              </figure><p>Everything we need for the rest of the chapter rests on this single abstraction:
+              a curve is a function from <span class="docutils literal">[0, 1]</span> into the plane. In the next article we
+              will see how nine simple operations turn basic circles and arcs into polygons,
+              stars, rosettes, and compound paths.</p>
+              </section>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-combinations" data-chapter="curves-combinations" hidden>
+          <div class="chapter-heading" id="heading-curves-combinations">
+            <span class="chapter-book-title" id="chapter-book-curves-combinations">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-combinations">December 5<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-combinations">
+            <!-- ||curves-combinations.rst|| -->
+              <section id="combining-and-transforming-curves">
+              <h2>Combining and Transforming Curves</h2>
+              <p>Writing every shape from scratch as a single formula quickly becomes tedious.
+              Try writing one closed-form polar equation for a five-pointed star, a six-petal
+              rosette, or a rounded pointer—you will end up fighting piecewise trigonometry
+              before you even begin.</p>
+              <p>Instead, <a class="reference external" href="https://curves.raz.sg">Curves Studio</a> treats curves as composable
+              values. Because every curve maps <span class="docutils literal">t ∈ [0, 1]</span> to a point <span class="docutils literal">(x(t), y(t))</span>, you
+              can start with a handful of simple equations and transform or combine them into
+              complex geometry. This article covers all nine non-morphing operations built
+              into the app.</p>
+              <section id="rigid-and-affine-transforms">
+              <h3>Rigid and affine transforms</h3>
+              <p>The first three derived curve types move, turn, or stretch an existing curve
+              <span class="docutils literal">C(t) = (x(t), y(t))</span> without changing its parameter <span class="docutils literal">t</span>:</p>
+              <ul>
+              <li><p><strong>Translation (`translate`).</strong> Adds a constant offset <span class="docutils literal">(ΔX, ΔY)</span> to every
+              point: <span class="docutils literal">(x(t) + ΔX, y(t) + ΔY)</span>. Useful for positioning components before
+              concatenating them, or shifting a motif away from the origin before rotating
+              it.</p></li>
+              <li><p><strong>Rotation (`rotate`).</strong> Rotates every point counter-clockwise around the
+              origin <span class="docutils literal">(0, 0)</span> by angle <span class="docutils literal">α</span> (in radians):</p>
+              <pre class="code text literal-block"><code>x'(t) = x(t) · cos(α) − y(t) · sin(α)
+y'(t) = x(t) · sin(α) + y(t) · cos(α)</code></pre>
+              <p>Because <span class="docutils literal">α</span> accepts any formula expression, you can write <span class="docutils literal">Math.PI / 5</span>
+              for an exact 36° turn without approximating decimals.</p>
+              </li>
+              <li><p><strong>Scaling (`scale`).</strong> Multiplies coordinates by a factor <span class="docutils literal">k</span> along
+              <span class="docutils literal">Both</span> axes (uniform zoom), <span class="docutils literal">X</span> only, or <span class="docutils literal">Y</span> only. Scaling a circle
+              uniformly changes its size (the workspace creates <span class="docutils literal"><span class="pre">pentagon-small</span></span> by
+              scaling <span class="docutils literal"><span class="pre">polygon5-pentagon</span></span> by <span class="docutils literal">0.5</span>); scaling along a single axis turns
+              a circle into an ellipse, or stretches a star into a diamond.</p></li>
+              </ul>
+              </section>
+              <section id="reparameterizing-without-changing-shape-reverse-and-shift">
+              <h3>Reparameterizing without changing shape: Reverse and Shift</h3>
+              <p>Two operations leave the drawn pixels completely unchanged in position, yet
+              fundamentally alter <em>how</em> <span class="docutils literal">t</span> walks along the curve:</p>
+              <ul>
+              <li><p><strong>Reverse (`reverse`).</strong> Evaluates <span class="docutils literal">C(1 − t)</span>. Visually, a static curve
+              looks identical (even its symmetric color gradient looks the same), but the
+              traversal direction flips from counter-clockwise to clockwise. That matters
+              enormously when concatenating two paths head-to-tail or morphing two shapes
+              that were originally drawn in opposite directions—without reversing one of
+              them, a morph collapses through the origin and turns itself inside out.</p></li>
+              <li><p><strong>Shift (`shift`).</strong> Moves the starting point <span class="docutils literal">t = 0</span> forward by <span class="docutils literal">S</span>
+              along the curve, wrapping modulo <span class="docutils literal">1</span>:</p>
+              <pre class="code text literal-block"><code>C_shift(t) = C((t + S) mod 1)</code></pre>
+              <p>On a closed loop, Shift slides the color-gradient seam around the perimeter
+              and lets you align corresponding corners of two shapes before morphing them.
+              On an open curve, Shift introduces a jump where <span class="docutils literal">t + S</span> wraps past <span class="docutils literal">1</span>,
+              which the renderer handles cleanly as two separate continuous pieces rather
+              than drawing a stray chord across the canvas.</p>
+              </li>
+              </ul>
+              <div class="shots wide-fig docutils container">
+              <img alt="Four panels illustrating Translation, Rotation by pi/5, X-axis Scaling turning a circle into an ellipse, and Shift moving the t=0 color seam around a pentagon." class="align-center" src="/assets/curves/affine-ops.png" />
+              </div>
+              </section>
+              <section id="cutting-and-stitching-slice-concatenation-and-iteration">
+              <h3>Cutting and stitching: Slice, Concatenation, and Iteration</h3>
+              <p>Once curves share the <span class="docutils literal">[0, 1]</span> domain, cutting them apart and gluing them
+              together becomes pure arithmetic on <span class="docutils literal">t</span>.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Three panels illustrating Slice of a circle from t=0.10 to 0.65, Concatenation of three curves forming a closed pointer shape, and Iterated concatenation of six rotated petals." class="align-center" src="/assets/curves/slice-concat-iterate.png" />
+              </div>
+              <ul>
+              <li><p><strong>Slice (`slice`).</strong> Extracts the portion of a curve between <span class="docutils literal">from</span> and
+              <span class="docutils literal">to</span> (where <span class="docutils literal">0 ≤ from &lt; to ≤ 1</span>) and stretches that sub-interval back onto
+              <span class="docutils literal">[0, 1]</span>:</p>
+              <pre class="code text literal-block"><code>C_slice(t) = C(from + t · (to − from))</code></pre>
+              <p>Notice in the left panel above that the color gradient now spans only the
+              extracted arc—because from the outside, the slice is a full-fledged
+              <span class="docutils literal">[0, 1]</span> curve of its own.</p>
+              </li>
+              <li><p><strong>Concatenation (`concat`).</strong> Chains <span class="docutils literal">N ≥ 2</span> curves <span class="docutils literal">C₁, C₂, …, Cₙ</span> in
+              sequence, allocating a time fraction <span class="docutils literal">fᵢ</span> to each curve such that
+              <span class="docutils literal">f₁ + f₂ + … + fₙ = 1</span> (the app automatically computes the final fraction
+              <span class="docutils literal">fₙ = 1 − (f₁ + … + fₙ₋₁)</span>). When <span class="docutils literal">t</span> falls inside slot <span class="docutils literal">i</span> of width
+              <span class="docutils literal">fᵢ</span>, it is rescaled linearly to <span class="docutils literal">[0, 1]</span> and passed to <span class="docutils literal">Cᵢ</span>. In the
+              middle panel above, a semicircle (<span class="docutils literal">f₁ = 0.45</span>) and two straight segments
+              (<span class="docutils literal">f₂ = 0.275</span>, <span class="docutils literal">f₃ = 0.275</span>) join seamlessly into a closed pin shape. The
+              pieces do not even have to meet end-to-end: if one ends somewhere different
+              from where the next begins, the renderer lifts the pen cleanly between pieces.</p></li>
+              <li><p><strong>Iterated concatenation (`iterate`).</strong> Repeats a single base curve <span class="docutils literal">N</span>
+              times, giving each copy an equal <span class="docutils literal">1 / N</span> slice of <span class="docutils literal">t</span>. Starting from the
+              original curve as copy <span class="docutils literal">0</span>, each successive copy applies a rotation by
+              <span class="docutils literal">α</span> around the origin followed by a translation <span class="docutils literal">(ΔX, ΔY)</span>. In the right
+              panel above, a single polar petal <span class="docutils literal">r = 82 sin(πt), θ = 0.5πt</span> iterated
+              <span class="docutils literal">N = 6</span> times with <span class="docutils literal">α = π / 3</span> and <span class="docutils literal">ΔX = ΔY = 0</span> blooms into a complete
+              six-petal flower in one step.</p></li>
+              </ul>
+              </section>
+              <section id="splicing-alternating-two-curves-to-build-polygons-and-stars">
+              <h3>Splicing: alternating two curves to build polygons and stars</h3>
+              <p>The most versatile combination in Curves Studio is <strong>Splicing (`splice`)</strong>.
+              Given two curves <span class="docutils literal">A</span> and <span class="docutils literal">B</span>, an <strong>even</strong> count <span class="docutils literal">N ≥ 2</span>, trim margins
+              <span class="docutils literal">dropStart</span> and <span class="docutils literal">dropEnd</span>, and a join width <span class="docutils literal">ε</span>, splicing divides
+              <span class="docutils literal">[0, 1]</span> into <span class="docutils literal">N</span> equal slots of width <span class="docutils literal">h = 1 / N</span>:</p>
+              <ul class="simple">
+              <li><p>Even-numbered slots (<span class="docutils literal">k = 0, 2, 4, …</span>) draw a segment from curve <span class="docutils literal">A</span>.</p></li>
+              <li><p>Odd-numbered slots (<span class="docutils literal">k = 1, 3, 5, …</span>) draw a segment from curve <span class="docutils literal">B</span>.</p></li>
+              <li><p>Within each slot <span class="docutils literal">[kh, (k+1)h]</span>, you can trim <span class="docutils literal">dropStart</span> off the
+              beginning and <span class="docutils literal">dropEnd</span> off the end (requiring <span class="docutils literal">dropStart + dropEnd ≤ h</span>).</p></li>
+              <li><p>Between consecutive slots, a straight <strong>linear bridge</strong> of width <span class="docutils literal">ε</span> (where
+              <span class="docutils literal">0 ≤ ε ≤ h</span>) connects the exit point of slot <span class="docutils literal">k</span> directly to the entry
+              point of slot <span class="docutils literal">k + 1</span>, wrapping around from the last slot back to slot
+              <span class="docutils literal">0</span>.</p></li>
+              </ul>
+              <p>At moderate trim values, splicing braids arcs of two curves together with
+              beveled straight connectors. Something magical happens, however, when you set
+              <span class="docutils literal">dropStart + dropEnd = 1 / N</span>: every curved arc shrinks down to a <strong>single
+              point</strong> sampled from <span class="docutils literal">A</span> or <span class="docutils literal">B</span>, and the entire shape consists purely of the
+              straight linear bridges joining those alternating sample points!</p>
+              <p>That single insight builds every regular polygon and star in the example
+              workspace out of nothing more than concentric circles:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Six spliced polygons and stars from the workspace: square, hexagon-side, polygon5-pentagon, star4-90, star5-2-pentagram, and star7-3." class="align-center" src="/assets/curves/splicing-gallery.png" />
+              </div>
+              <section id="even-sided-regular-polygons">
+              <h4>Even-sided regular polygons</h4>
+              <p>To draw an even-sided regular polygon with <span class="docutils literal">2m</span> sides—such as a square
+              (<span class="docutils literal">N = 4</span>), hexagon (<span class="docutils literal">N = 6</span>), octagon (<span class="docutils literal">N = 8</span>), or decagon
+              (<span class="docutils literal">N = 10</span>)—you splice <span class="docutils literal">circle90</span> with <strong>itself</strong>:</p>
+              <ul class="simple">
+              <li><p><strong>Corner at the top (`hexagon-corner`, `polygon8-octagon-corner`,
+              `polygon10-corner`).</strong> Set <span class="docutils literal">dropStart = 1 / N</span> and <span class="docutils literal">dropEnd = 0</span>. The
+              sample points land at <span class="docutils literal">t = 0, 1/N, 2/N, …</span>, putting a sharp vertex directly
+              at 12 o'clock.</p></li>
+              <li><p><strong>Flat side at the top (`square`, `hexagon-side`, `polygon8-octagon-side`).</strong>
+              Split the trim evenly: <span class="docutils literal">dropStart = dropEnd = 1 / (2N)</span> (for example,
+              <span class="docutils literal">0.125</span> each on a square, or <span class="docutils literal">0.08333</span> each on a hexagon). Now every
+              sample point sits at the <em>midpoint</em> of its slot, rotating the entire polygon
+              by half a side so a horizontal edge rests squarely on top.</p></li>
+              </ul>
+              </section>
+              <section id="odd-sided-regular-polygons">
+              <h4>Odd-sided regular polygons</h4>
+              <p>Because splicing alternates between two curves, <span class="docutils literal">N</span> must always be even—so you
+              cannot splice a circle with itself using <span class="docutils literal">N = 5</span> or <span class="docutils literal">N = 7</span>. The trick in
+              the workspace is to double the slot count to <span class="docutils literal">N = 2p</span> and splice <span class="docutils literal">circle90</span>
+              with the inscribed apothem circle <span class="docutils literal">r = 90 · cos(π / p)</span> from the previous
+              article:</p>
+              <ul class="simple">
+              <li><p><span class="docutils literal"><span class="pre">polygon3-equilateral</span></span>: <span class="docutils literal">N = 6</span>, <span class="docutils literal">circle90</span> spliced with <span class="docutils literal">circle45</span>
+              (since <span class="docutils literal">90 · cos(π / 3) = 45</span>).</p></li>
+              <li><p><span class="docutils literal"><span class="pre">polygon5-pentagon</span></span>: <span class="docutils literal">N = 10</span>, <span class="docutils literal">circle90</span> spliced with
+              <span class="docutils literal"><span class="pre">circle-polygon5</span></span>.</p></li>
+              <li><p><span class="docutils literal">polygon7</span>: <span class="docutils literal">N = 14</span>, <span class="docutils literal">circle90</span> spliced with <span class="docutils literal"><span class="pre">circle-polygon7</span></span>.</p></li>
+              </ul>
+              <p>Even slots pick the <span class="docutils literal">p</span> outer vertices on <span class="docutils literal">circle90</span>; odd slots pick the
+              exact midpoints of the polygon's <span class="docutils literal">p</span> sides on the inscribed circle. The linear
+              bridges connect each vertex to the midpoint and onward to the next vertex in a
+              perfectly straight line!</p>
+              </section>
+              <section id="regular-star-polygons">
+              <h4>Regular star polygons</h4>
+              <p>Keep the exact same <span class="docutils literal">N = 2p</span> splice and swap the inscribed polygon circle for
+              an inner star circle, and the collinear midpoints pull inward to form razor-sharp
+              star valleys:</p>
+              <ul class="simple">
+              <li><p><span class="docutils literal"><span class="pre">star4-90</span></span>: <span class="docutils literal">N = 8</span>, <span class="docutils literal">circle90</span> spliced with <span class="docutils literal">circle45</span>—a four-pointed
+              compass star.</p></li>
+              <li><p><span class="docutils literal"><span class="pre">star5-2-pentagram</span></span>: <span class="docutils literal">N = 10</span>, <span class="docutils literal">circle90</span> spliced with
+              <span class="docutils literal"><span class="pre">circle-star5-2</span></span>—a classic five-pointed star whose opposite edges are
+              collinear.</p></li>
+              <li><p><span class="docutils literal"><span class="pre">star7-2</span></span> and <span class="docutils literal"><span class="pre">star7-3</span></span>: <span class="docutils literal">N = 14</span>, <span class="docutils literal">circle90</span> spliced with
+              <span class="docutils literal"><span class="pre">circle-star7-2</span></span> (broad 7-pointed star) or <span class="docutils literal"><span class="pre">circle-star7-3</span></span> (needle-sharp
+              7-pointed star).</p></li>
+              </ul>
+              <p>Notice one practical detail about <span class="docutils literal">ε</span> when <span class="docutils literal">dropStart + dropEnd = 1 / N</span>:
+              the geometric path is identical whether <span class="docutils literal">ε</span> is tiny (<span class="docutils literal">0.0001</span>) or fills the
+              entire slot (<span class="docutils literal">1 / N</span>), because the curved segments have collapsed to single
+              points. Choosing <span class="docutils literal">ε = 1 / N</span> (as in <span class="docutils literal"><span class="pre">star4-90</span></span> with <span class="docutils literal">ε = 0.125</span> or
+              <span class="docutils literal"><span class="pre">polygon5-pentagon</span></span> with <span class="docutils literal">ε = 0.1</span>), however, distributes the parameter
+              <span class="docutils literal">t</span> <em>uniformly along the straight edges</em> instead of bunching almost all of
+              <span class="docutils literal">t</span> at the corners. That even parameterization pays off immediately when we
+              start morphing shapes in the next article.</p>
+              </section>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-morphing" data-chapter="curves-morphing" hidden>
+          <div class="chapter-heading" id="heading-curves-morphing">
+            <span class="chapter-book-title" id="chapter-book-curves-morphing">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-morphing">December 6<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-morphing">
+            <!-- ||curves-morphing.rst|| -->
+              <section id="morphing-between-curves">
+              <h2>Morphing Between Curves</h2>
+              <p>Once every curve—whether an analytical polar formula, a spliced star, or a
+              concatenated rosette—is simply a function <span class="docutils literal">P(t)</span> on <span class="docutils literal">t ∈ [0, 1]</span>, morphing
+              one shape into another needs no mesh matching or geometry-specific special
+              cases. Given two curves <span class="docutils literal">A(t)</span> and <span class="docutils literal">B(t)</span>, you pick a blending weight
+              <span class="docutils literal">w(t) ∈ [0, 1]</span> and linearly interpolate their coordinates at every <span class="docutils literal">t</span>:</p>
+              <pre class="code text literal-block"><code>M(t) = (1 − w(t)) · A(t) + w(t) · B(t)</code></pre>
+              <p>When <span class="docutils literal">w(t) = 0</span>, the point lies on <span class="docutils literal">A</span>; when <span class="docutils literal">w(t) = 1</span>, it lies on <span class="docutils literal">B</span>;
+              for values in between, it travels along the straight line connecting <span class="docutils literal">A(t)</span> to
+              <span class="docutils literal">B(t)</span>.</p>
+              <p>What makes morphing visually rich is <strong>how ``w(t)`` varies across ``t``</strong>.
+              <a class="reference external" href="https://curves.raz.sg">Curves Studio</a> provides three distinct morphing
+              operations—<strong>Simple morph</strong>, <strong>Successive morph</strong>, and <strong>Sweep morph</strong>—each
+              defined by a different weighting profile <span class="docutils literal">w(t)</span>.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="A 3 by 3 grid comparing three snapshots each of Simple Morph (circle90 to star4-90), Successive Morph (moving window wrapping around t=1), and Sweep Morph (curtain advancing across circle-loopy to circle-wavy)." class="align-center" src="/assets/curves/morph-types-static.png" />
+              </div>
+              <section id="simple-morph-one-global-blend">
+              <h3>1. Simple morph: one global blend</h3>
+              <p>In a <strong>Simple morph (`morph`)</strong>, the weight is a single constant
+              <span class="docutils literal">w(t) = m ∈ [0, 1]</span> across the entire curve, with an optional parameter shift
+              <span class="docutils literal">s</span> applied to the second curve:</p>
+              <pre class="code text literal-block"><code>M(t) = (1 − m) · A(t) + m · B((t + s) mod 1)</code></pre>
+              <p>Every part of <span class="docutils literal">A</span> transforms toward <span class="docutils literal">B</span> in lockstep. At <span class="docutils literal">m = 0.25</span> a
+              circle begins pulling inward at four points to hint at a star; at <span class="docutils literal">m = 0.50</span>
+              it is a rounded diamond; by <span class="docutils literal">m = 0.85</span> the sharp star tips have nearly locked
+              into place.</p>
+              <p>The optional <strong>Shift (`s`)</strong> parameter is small but vital. Imagine morphing a
+              square into a star whose <span class="docutils literal">t = 0</span> corner starts 90° out of phase: without a
+              shift, every point has to fly sideways across the canvas to reach its target,
+              causing the intermediate shape to twist and pinch. Adjusting <span class="docutils literal">s</span> aligns the
+              parameterization of <span class="docutils literal">B</span> with <span class="docutils literal">A</span> so each point takes the shortest, cleanest
+              path.</p>
+              <figure class="curve-demo">
+                <div class="curve-demo-frame">
+                  <canvas data-curve-demo="demo-simple-morph" aria-label="Animated Simple Morph oscillating smoothly between circle90 and star4-90"></canvas>
+                  <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                </div>
+                <figcaption>Simple morph between <code>circle90</code> and <code>star4-90</code>, oscillating smoothly across <em>m</em> ∈ [0, 1].</figcaption>
+              </figure></section>
+              <section id="successive-morph-a-localized-travelling-window">
+              <h3>2. Successive morph: a localized travelling window</h3>
+              <p>Transforming the whole outline at once is clean, but watching one shape <em>flow</em>
+              into another locally feels far more organic. A <strong>Successive morph
+              (`successiveMorph`)</strong> restricts the morph to an active window <span class="docutils literal">[s₁, s₂]</span> on
+              the cyclic circle <span class="docutils literal">[0, 1)</span>, softened at both ends by a linear ramp of width
+              <span class="docutils literal">ε</span>:</p>
+              <ul class="simple">
+              <li><p>Outside the cyclic arc from <span class="docutils literal">s₁</span> to <span class="docutils literal">s₂</span>, <span class="docutils literal">w(t) = 0</span> (pure curve <span class="docutils literal">A</span>).</p></li>
+              <li><p>Inside the arc, <span class="docutils literal">w(t)</span> ramps linearly from <span class="docutils literal">0</span> to <span class="docutils literal">1</span> over the first
+              <span class="docutils literal">ε</span> after <span class="docutils literal">s₁</span>, stays at <span class="docutils literal">1</span> (pure curve <span class="docutils literal">B</span>) across the middle of the
+              window, and ramps linearly back down to <span class="docutils literal">0</span> over the final <span class="docutils literal">ε</span> before
+              <span class="docutils literal">s₂</span>.</p></li>
+              </ul>
+              <p>In code, working modulo <span class="docutils literal">1</span> keeps the math remarkably compact:</p>
+              <pre class="code text literal-block"><code>dist = (s₂ − s₁) mod 1
+off  = (t  − s₁) mod 1
+if off ≥ dist:
+    w(t) = 0
+else:
+    w(t) = min(1, off / ε, (dist − off) / ε)</code></pre>
+              <p>Because both <span class="docutils literal">dist</span> and <span class="docutils literal">off</span> wrap modulo <span class="docutils literal">1</span>, there is nothing special
+              about a window that crosses the <span class="docutils literal">t = 1 → 0</span> boundary! Look at the middle row
+              of the static figure above: in the third snapshot (<span class="docutils literal">s₁ = 0.75, s₂ = 0.25</span>), the
+              circular arc sits cleanly across the top of the star, spanning <span class="docutils literal">t ∈ [0.75, 1]</span>
+              and <span class="docutils literal">[0, 0.25]</span> with no seam whatsoever.</p>
+              <p>When <span class="docutils literal">s₁</span> and <span class="docutils literal">s₂</span> both glide around the loop at slightly different speeds,
+              the morphed patch stretches, shrinks, and chases itself around the outline like
+              a living wave:</p>
+              <figure class="curve-demo">
+                <div class="curve-demo-frame">
+                  <canvas data-curve-demo="demo-successive-morph" aria-label="Animated Successive Morph with a circular wave gliding around a four-pointed star"></canvas>
+                  <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                </div>
+                <figcaption>Successive morph between <code>star4-90</code> and <code>circle90</code>: a circular window glides and breathes around the star.</figcaption>
+              </figure></section>
+              <section id="sweep-morph-a-one-way-curtain">
+              <h3>3. Sweep morph: a one-way curtain</h3>
+              <p>Sometimes you do not want a moving patch that leaves <span class="docutils literal">A</span> behind it—you want
+              curve <span class="docutils literal">B</span> to <em>replace</em> curve <span class="docutils literal">A</span> progressively from start to finish, like a
+              curtain sweeping across the drawing. That is <strong>Sweep morph (`sweepMorph`)</strong>.</p>
+              <p>A single progress parameter <span class="docutils literal">p ∈ [0, 1]</span> drives a transition band of width
+              <span class="docutils literal">ε</span> from <span class="docutils literal">t = 0</span> to <span class="docutils literal">t = 1</span>:</p>
+              <pre class="code text literal-block"><code>w_raw(t) = clamp((p · (1 + ε) − t) / ε, 0, 1)
+w(t)     = 1 − w_raw(t)   if swapped, else w_raw(t)</code></pre>
+              <p>Notice the <span class="docutils literal">p · (1 + ε)</span> scaling factor—it is a neat boundary trick:</p>
+              <ul class="simple">
+              <li><p>At <span class="docutils literal">p = 0</span>, the transition band sits at <span class="docutils literal"><span class="pre">[-ε,</span> 0]</span>, so <span class="docutils literal">w_raw(t) = 0</span>
+              everywhere on <span class="docutils literal">[0, 1]</span> (100% curve <span class="docutils literal">A</span>).</p></li>
+              <li><p>As <span class="docutils literal">p</span> increases, the leading edge advances at <span class="docutils literal">t = p · (1 + ε)</span> and the
+              trailing edge follows <span class="docutils literal">ε</span> behind it. Everything behind the band has finished
+              becoming <span class="docutils literal">B</span>; everything ahead of the band is still <span class="docutils literal">A</span>.</p></li>
+              <li><p>At <span class="docutils literal">p = 1</span>, the trailing edge reaches <span class="docutils literal">t = 1</span>, so <span class="docutils literal">w_raw(t) = 1</span>
+              everywhere on <span class="docutils literal">[0, 1]</span> (100% curve <span class="docutils literal">B</span>).</p></li>
+              </ul>
+              <p>When a sweep animation reaches <span class="docutils literal">p = 1</span>, toggling the <strong>Swapped</strong> flag reverses
+              <span class="docutils literal">w</span> into <span class="docutils literal">1 − w</span> and resets <span class="docutils literal">p</span> to <span class="docutils literal">0</span>. On the next pass, curve <span class="docutils literal">A</span>
+              sweeps back in from <span class="docutils literal">t = 0</span> to overwrite <span class="docutils literal">B</span>, turning a one-way wipe into an
+              endless seamless cycle.</p>
+              <section id="closing-the-gap-on-mismatched-closed-loops">
+              <h4>Closing the gap on mismatched closed loops</h4>
+              <p>There is one subtle edge case in Sweep morph. Suppose both <span class="docutils literal">A</span> and <span class="docutils literal">B</span> are
+              closed loops (<span class="docutils literal">A(0) = A(1)</span> and <span class="docutils literal">B(0) = B(1)</span>), but their starting points do
+              not coincide (<span class="docutils literal">A(0) ≠ B(0)</span>). Mid-sweep, at <span class="docutils literal">p = 0.5</span>, the start of the curve
+              has already become <span class="docutils literal">B(0)</span> while the end is still at <span class="docutils literal">A(1) = A(0)</span>. Because
+              <span class="docutils literal">B(0) ≠ A(0)</span>, the loop temporarily springs open!</p>
+              <p>Curves Studio detects this automatically whenever both inputs are closed curves
+              with <span class="docutils literal">p ∈ (0, 1)</span>: it compresses the main sweep onto <span class="docutils literal">t ∈ [0, 0.999]</span> and
+              uses the final <span class="docutils literal">0.001</span> sliver of the parameter to draw a crisp closing segment
+              from <span class="docutils literal">M(1)</span> back to <span class="docutils literal">M(0)</span>. When the two curves already share a starting
+              point—as <span class="docutils literal"><span class="pre">circle-loopy</span></span> and <span class="docutils literal"><span class="pre">circle-wavy</span></span> do at <span class="docutils literal">(0, 80)</span>—no closure is
+              needed and the braided loops simply unravel into smooth waves and re-braid right
+              around the ring:</p>
+              <figure class="curve-demo">
+                <div class="curve-demo-frame">
+                  <canvas data-curve-demo="saver-loopy-morph" aria-label="Animated Sweep Morph between circle-loopy and circle-wavy"></canvas>
+                  <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                </div>
+                <figcaption>Sweep morph (<code>loopy-morph</code>): the frontier sweeps around the ring, unraveling <code>circle-loopy</code> into <code>circle-wavy</code> and weaving it back again.</figcaption>
+              </figure><p>Each morph type has its own personality: Simple morph is sculptural and
+              symmetric, Successive morph feels restless and organic, and Sweep morph tells a
+              clear directional story. Next, we will look at how Curves Studio animates these
+              parameters—and explore a gallery of live morphing screensavers built with them.</p>
+              </section>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-animations" data-chapter="curves-animations" hidden>
+          <div class="chapter-heading" id="heading-curves-animations">
+            <span class="chapter-book-title" id="chapter-book-curves-animations">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-animations">December 7<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-animations">
+            <!-- ||curves-animations.rst|| -->
+              <section id="bringing-curves-to-life">
+              <h2>Bringing Curves to Life</h2>
+              <p>A static parametric curve is already a pleasant object to look at, but the real
+              magic starts when its parameters move with time. Because every curve in
+              <a class="reference external" href="https://curves.raz.sg">Curves Studio</a> is evaluated live on every animation
+              frame, animating a curve is not a matter of pre-rendering keyframes—it simply
+              advances a few numbers and redraws the math.</p>
+              <p>Even better, animations compose independently. You can spin a curve slowly,
+              stream its color gradient briskly along its perimeter, and morph its silhouette
+              at a completely different tempo—all at once. Because the three periods rarely
+              share a small common multiple, the result feels hypnotic and never seems to
+              repeat on a rigid loop.</p>
+              <section id="the-five-animation-tracks">
+              <h3>The five animation tracks</h3>
+              <p>Curves Studio offers two universal tracks available on every curve, plus one
+              morph-specific track matching whichever morph type the curve uses:</p>
+              <ol class="arabic">
+              <li><p><strong>Shift animation.</strong> Advances a phase <span class="docutils literal">φ ∈ [0, 1)</span> linearly over
+              <span class="docutils literal">duration</span> seconds and shifts the parameter origin <span class="docutils literal">t = 0</span> around the
+              curve by <span class="docutils literal">φ</span>. Because the curve itself does not move, the visual effect is
+              a luminous ribbon of color chasing itself endlessly around the outline.</p>
+              <figure class="curve-demo">
+                <div class="curve-demo-frame">
+                  <canvas data-curve-demo="demo-shift-only" aria-label="Animated color-shift ribbon flowing along a five-pointed star"></canvas>
+                  <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                </div>
+                <figcaption>Pure Shift animation on <code>star5-2-pentagram</code>: geometry stays fixed while the symmetric two-color gradient streams continuously around the path.</figcaption>
+              </figure></li>
+              <li><p><strong>Rotation animation.</strong> Spins the rendered curve around the canvas origin at
+              a constant angular speed (in turns per second, positive or negative). Even a
+              gentle drift—such as <span class="docutils literal">0.007</span> to <span class="docutils literal">0.02</span> turns per second, taking one to
+              two minutes per full revolution—keeps a symmetric shape from ever feeling
+              frozen.</p></li>
+              <li><p><strong>Simple morph animation.</strong> Rather than bouncing linearly like a triangle
+              wave, the morph factor <span class="docutils literal">m</span> follows a smooth cosine ease between <span class="docutils literal">min</span> and
+              <span class="docutils literal">max</span> over <span class="docutils literal">duration</span> seconds:</p>
+              <pre class="code text literal-block"><code>m(φ) = min + (max − min) · (1 − cos(2πφ)) / 2</code></pre>
+              <p>That cosine curve slows gently into <span class="docutils literal">min</span> and <span class="docutils literal">max</span> so your eye gets a
+              moment to register both pure shapes before the transition pulls them apart
+              again.</p>
+              </li>
+              <li><p><strong>Successive morph animation.</strong> Two window boundaries <span class="docutils literal">s₁</span> and <span class="docutils literal">s₂</span>
+              travel around the <span class="docutils literal">[0, 1)</span> loop at different periods (<span class="docutils literal">speed1</span> and
+              <span class="docutils literal">speed2</span>). Because one boundary moves faster than the other, the gap
+              <span class="docutils literal">d = (s₂ − s₁) mod 1</span> continuously expands or contracts. Whenever <span class="docutils literal">d</span>
+              reaches a configurable <span class="docutils literal">trigger</span> margin near <span class="docutils literal">0</span> or <span class="docutils literal">1 − trigger</span>, the
+              two boundaries <strong>swap speeds</strong>, reversing whether the morphed patch is
+              growing or shrinking. At the same time, the ramp softness <span class="docutils literal">ε</span> oscillates
+              sinusoidally around <span class="docutils literal">midpoint ± amplitude</span> over its own <span class="docutils literal">period</span>—so the
+              edges of the travelling wave sharpen and soften organically as it glides.</p></li>
+              <li><p><strong>Sweep morph animation.</strong> Advances the sweep frontier <span class="docutils literal">p</span> linearly from
+              <span class="docutils literal">0</span> to <span class="docutils literal">1</span> over <span class="docutils literal">duration</span> seconds. Each time <span class="docutils literal">p</span> crosses <span class="docutils literal">1</span>, it
+              wraps back to <span class="docutils literal">0</span> and flips the <span class="docutils literal">swapped</span> flag, so the curtain sweeps
+              cleanly from <span class="docutils literal">A</span> to <span class="docutils literal">B</span>, then immediately sweeps back from <span class="docutils literal">B</span> to <span class="docutils literal">A</span>
+              in the same direction around the loop.</p></li>
+              </ol>
+              </section>
+              <section id="from-curves-studio-to-screensavers">
+              <h3>From Curves Studio to Screensavers</h3>
+              <p>All six morphing animations below come directly from
+              <a class="reference external" href="https://screensavers.raz.sg">Screensavers</a>, exported straight out of Curves
+              Studio. On the screensaver site they float freely across the full viewport; here
+              each one is pinned inside a compact static square frame so you can watch the
+              geometry without losing your place in the text. Click any canvas (or its corner
+              button) to pause or resume it.</p>
+              <section id="sweep-morph-screensavers">
+              <h4>Sweep morph screensavers</h4>
+              <div class="curve-demo-grid">
+                <figure class="curve-demo">
+                  <div class="curve-demo-frame">
+                    <canvas data-curve-demo="saver-loopy-morph" aria-label="Loopy Morph screensaver animation"></canvas>
+                    <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                  </div>
+                  <figcaption><strong>Loopy Morph</strong> — Sweep morph between <code>circle-loopy</code> and <code>circle-wavy</code> (<code>ε ≈ 0.071</code>, 5.95 s sweep, 4.94 s shift).</figcaption>
+                </figure>
+                <figure class="curve-demo">
+                  <div class="curve-demo-frame">
+                    <canvas data-curve-demo="saver-wavy-heptagon-sweep" aria-label="Wavy Heptagon Sweep screensaver animation"></canvas>
+                    <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                  </div>
+                  <figcaption><strong>Wavy Heptagon Sweep</strong> — Sweep morph between acute 7-pointed star <code>star7-3</code> and <code>circle-wavy</code> with automatic closed-loop closure (<code>ε ≈ 0.248</code>, brisk 0.95 s color shift).</figcaption>
+                </figure>
+              </div><p>Compare the two sweep morphs side by side. In <strong>Loopy Morph</strong>, both endpoints
+              start at <span class="docutils literal">(0, 80)</span>, so the sweep frontier unravels the 24 braided loops into
+              12 gentle waves and weaves them back with zero seam. In <strong>Wavy Heptagon
+              Sweep</strong>, the sharp star apex sits at <span class="docutils literal">(0, 90)</span> while the wavy circle begins at
+              <span class="docutils literal">(0, 80)</span>—and the wider transition band (<span class="docutils literal">ε ≈ 0.25</span>) creates a softer,
+              slower ripple where star spikes melt into rounded lobes while the closing
+              segment keeps the outline intact.</p>
+              </section>
+              <section id="successive-morph-screensavers">
+              <h4>Successive morph screensavers</h4>
+              <div class="curve-demo-grid">
+                <figure class="curve-demo">
+                  <div class="curve-demo-frame">
+                    <canvas data-curve-demo="saver-pentagon-wavy" aria-label="Pentagon Wavy screensaver animation"></canvas>
+                    <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                  </div>
+                  <figcaption><strong>Pentagon Wavy</strong> — Successive morph between <code>pentagon-small</code> and <code>circle-wavy</code>: crisp red-to-yellow edges bloom outward into waves.</figcaption>
+                </figure>
+                <figure class="curve-demo">
+                  <div class="curve-demo-frame">
+                    <canvas data-curve-demo="saver-sineflower" aria-label="Sineflower screensaver animation"></canvas>
+                    <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                  </div>
+                  <figcaption><strong>Sineflower</strong> — Successive morph between a 10-petal polar sine flower <code>r = 50(1 + 0.4 sin(20πt))</code> and a circle of radius 80, with wide soft ramps (<code>ε ≈ 0.29 ± 0.08</code>).</figcaption>
+                </figure>
+                <figure class="curve-demo">
+                  <div class="curve-demo-frame">
+                    <canvas data-curve-demo="saver-pentagram" aria-label="Pentagram screensaver animation"></canvas>
+                    <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                  </div>
+                  <figcaption><strong>Pentagram</strong> — Successive morph between the 10-petal sine flower and a self-crossing 5-stroke pentagram, with zero rotation so the star frame stays upright.</figcaption>
+                </figure>
+              </div><p>Notice how dramatically the choice of ramp width <span class="docutils literal">ε</span> changes the character of
+              a Successive morph. <strong>Pentagon Wavy</strong> uses a razor-thin ramp (<span class="docutils literal">ε ≈ 0.04</span>), so
+              there is a sharp, dramatic jump between the compact inner pentagon and the wide
+              wavy ring. <strong>Sineflower</strong> and <strong>Pentagram</strong>, by contrast, use wide ramps
+              (<span class="docutils literal">ε ≈ 0.30</span>), letting petals fold smoothly into circles or straight star
+              chords like ribbons floating in water.</p>
+              </section>
+              <section id="simple-morph-on-a-compound-spiral">
+              <h4>Simple morph on a compound spiral</h4>
+              <p>Simple morph does not have to pair a circle with a polygon. <strong>Spiral Morph</strong>
+              starts with a single concatenated closed loop built from four pieces—an outward
+              3-turn spiral, a tiny outer turnaround semicircle, a 4-turn inward return
+              spiral, and an inner turnaround semicircle—and morphs it smoothly into its own
+              reversed, 180°-rotated twin:</p>
+              <figure class="curve-demo">
+                <div class="curve-demo-frame">
+                  <canvas data-curve-demo="saver-morph" aria-label="Spiral Morph screensaver animation"></canvas>
+                  <button class="curve-demo-toggle" type="button" aria-pressed="false">Pause</button>
+                </div>
+                <figcaption><strong>Spiral Morph</strong> — Simple morph (14.8 s cosine cycle) blending a 4-piece concatenated spiral loop into its reversed 180° reflection.</figcaption>
+              </figure><p>Because the two curves are traversed in opposite directions, the midpoint of the
+              morph collapses the coils into an intricate symmetric web before unfurling them
+              back out on the opposite side.</p>
+              <p>In the final article of this chapter, we will walk through <a class="reference external" href="https://curves.raz.sg">Curves Studio</a> step by step so you can inspect every curve in the
+              example workspace, tweak parameters live, and design animations of your own.</p>
+              </section>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-app-guide" data-chapter="curves-app-guide" hidden>
+          <div class="chapter-heading" id="heading-curves-app-guide">
+            <span class="chapter-book-title" id="chapter-book-curves-app-guide">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-app-guide">December 8<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-app-guide">
+            <!-- ||curves-app-guide.rst|| -->
+              <section id="a-practical-guide-to-curves-studio">
+              <h2>A Practical Guide to Curves Studio</h2>
+              <p>Everything discussed in this chapter—polar equations, inscribed-circle splices,
+              all three morph types, and multi-track animations—lives inside <a class="reference external" href="https://curves.raz.sg">Curves Studio</a>, a browser-based parametric curve workbench that runs
+              entirely client-side with zero sign-in and automatic local persistence.</p>
+              <p>This guide walks through the interface from left to right and ends with a
+              downloadable workspace containing all 27 curves featured across this chapter.</p>
+              <section id="workspace-layout">
+              <h3>Workspace layout</h3>
+              <p>Curves Studio is divided into three columns:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Curves Studio desktop layout showing the curve library sidebar on the left, the Definition and Drawing inspector in the middle, and the live Canvas preview of loopy-morph on the right." class="align-center" src="/assets/curves/studio-overview.png" />
+              </div>
+              <ol class="arabic simple">
+              <li><p><strong>Left sidebar — Curve library.</strong> Click <strong>+ New curve</strong> to create a blank
+              curve. Your curves appear in the list below alongside a live count; click any
+              name to inspect or edit it. Each row can be <strong>dragged by its handle</strong> to
+              reorder your library (handy for grouping building-block circles at the top
+              and finished morphs at the bottom) or deleted with its remove button. At the
+              bottom sit <strong>Export</strong>, <strong>Import</strong>, and <strong>Clear workspace</strong>.</p></li>
+              <li><p><strong>Center column — Inspector.</strong> Contains three stacked cards for the active
+              curve: <strong>Definition</strong> (name, type, formulas or derived-curve parameters),
+              <strong>Drawing</strong> (colors and stroke thickness), and <strong>Animations</strong> (Shift,
+              Rotation, and morph motion controls). Every edit updates the canvas
+              immediately and saves automatically to browser <span class="docutils literal">localStorage</span>.</p></li>
+              <li><p><strong>Right panel — Live Canvas.</strong> Renders the active curve on the square plane
+              <span class="docutils literal"><span class="pre">[-100,</span> 100] × <span class="pre">[-100,</span> 100]</span> with origin <span class="docutils literal">(0, 0)</span> at the center and
+              parameter <span class="docutils literal">0 ≤ t ≤ 1</span>. Use the top-right controls to toggle the coordinate
+              <strong>Grid</strong> or expand <strong>Background gradient</strong> to pick a radial or directional
+              linear gradient behind the drawing.</p></li>
+              </ol>
+              </section>
+              <section id="writing-equations-with-the-point-and-click-formula-editor">
+              <h3>Writing equations with the point-and-click Formula Editor</h3>
+              <p>When <strong>Define using</strong> is set to <strong>Equations</strong>, choose between <strong>Cartesian</strong>
+              (<span class="docutils literal">X(t)</span>, <span class="docutils literal">Y(t)</span>) and <strong>Polar</strong> (<span class="docutils literal">R(t)</span>, <span class="docutils literal">θ(t)</span>). Clicking any formula
+              field opens the embedded <strong>Formula Editor</strong>—the same visual block builder from
+              <a class="reference external" href="https://formulas.raz.sg">Formula Builder</a>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="The embedded Formula Editor dialog editing the R(t) formula 80 * (1 + 0.15 * sin(24 * t * pi)) for circle-wavy using snap-together blocks." class="align-center" src="/assets/curves/studio-formula-editor.png" />
+              </div>
+              <ul class="simple">
+              <li><p>The parameter <span class="docutils literal">t</span> is pre-declared in the <strong>Variables</strong> bar (defaulting to
+              <span class="docutils literal">0</span> for live evaluation checks) and available under the <strong>Vars</strong> tab.</p></li>
+              <li><p>Constants such as <span class="docutils literal">π</span>, <span class="docutils literal">π/2</span>, <span class="docutils literal">π/5</span>, <span class="docutils literal">2π/5</span>, <span class="docutils literal">π/7</span>, and <span class="docutils literal">3π/7</span>
+              are single-click blocks in the <strong>Num</strong> strip—making inscribed polygon and star
+              radii effortless to assemble without fighting parentheses or typos.</p></li>
+              <li><p>Arithmetic operators, <span class="docutils literal">sin</span> / <span class="docutils literal">cos</span> / <span class="docutils literal">floor</span> functions, and logic
+              blocks snap directly into typed slots. The live numeric preview at the bottom
+              evaluates your expression at the current test value of <span class="docutils literal">t</span> as you build.</p></li>
+              <li><p>Close the modal when finished and the curve updates immediately on the canvas.</p></li>
+              </ul>
+              </section>
+              <section id="viewing-and-editing-analytical-javascript-expressions">
+              <h3>Viewing and editing analytical JavaScript expressions</h3>
+              <p>Next to the <strong>Curve name</strong> field sits a pencil button that opens the <strong>Edit
+              curve formula</strong> dialog. Rather than showing only the high-level derived settings,
+              Curves Studio compiles the <em>entire dependency chain</em> of the current curve—even a
+              morph built on top of spliced stars built on top of polar circles—into a single
+              self-contained JavaScript expression returning <span class="docutils literal">[x, y]</span> for any <span class="docutils literal">t</span>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="The Edit curve formula dialog displaying the compiled piecewise JavaScript expression for circle90-star4-morph with the With morph factor checkbox enabled." class="align-center" src="/assets/curves/studio-js-dialog.png" />
+              </div>
+              <p>This dialog works in both directions:</p>
+              <ul class="simple">
+              <li><p><strong>Exporting math out.</strong> Copy the generated expression directly into your own
+              Canvas, SVG, or shader code. On a <strong>Simple morph</strong>, checking <strong>With morph
+              factor</strong> preserves the morph parameter <span class="docutils literal">m</span> symbolically instead of baking in
+              its current slider value, so you can animate <span class="docutils literal">m</span> externally.</p></li>
+              <li><p><strong>Pasting math in.</strong> You can paste or edit a JavaScript expression directly
+              and click <strong>Done</strong> to update or author an equation curve without clicking
+              through blocks—useful when porting formulas from a paper or notebook.</p></li>
+              </ul>
+              </section>
+              <section id="building-derived-curves-safely">
+              <h3>Building derived curves safely</h3>
+              <p>Selecting any derived operation from <strong>Define using</strong>—<strong>Translation</strong>,
+              <strong>Rotation</strong>, <strong>Scaling</strong>, <strong>Reverse</strong>, <strong>Shift</strong>, <strong>Slice</strong>,
+              <strong>Concatenation</strong>, <strong>Iterated concatenation</strong>, <strong>Splicing</strong>, <strong>Simple morph</strong>,
+              <strong>Successive morph</strong>, or <strong>Sweep morph</strong>—replaces the formula slots with that
+              operation's exact controls:</p>
+              <ul class="simple">
+              <li><p>Source dropdowns list every eligible curve in your workspace and
+              automatically filter out the current curve and any curve that depends on it,
+              preventing circular references.</p></li>
+              <li><p>Numeric inputs like rotation angle <span class="docutils literal">α</span>, scale factor, splice count <span class="docutils literal">N</span>,
+              and trim values accept clean expressions and validate bounds inline (for
+              example, enforcing even <span class="docutils literal">N</span> and <span class="docutils literal">dropStart + dropEnd ≤ 1 / N</span> in
+              Splicing).</p></li>
+              <li><p>Changes cascade live through the dependency graph: if you tweak the amplitude
+              of <span class="docutils literal"><span class="pre">circle-wavy</span></span>, every morph that references <span class="docutils literal"><span class="pre">circle-wavy</span></span> updates on the
+              spot.</p></li>
+              </ul>
+              </section>
+              <section id="styling-drawings-and-animations">
+              <h3>Styling drawings and animations</h3>
+              <p>The <strong>Drawing</strong> card controls how the curve is stroked:</p>
+              <ul class="simple">
+              <li><p><strong>Color at t = 0</strong> and <strong>Color at t = 0.5</strong> define the symmetric gradient
+              painted along <span class="docutils literal">[0, 1]</span> (returning smoothly to the start color at <span class="docutils literal">t = 1</span>).</p></li>
+              <li><p><strong>Thickness</strong> adjusts stroke width from delicate hairlines to bold ribbons.</p></li>
+              </ul>
+              <p>The <strong>Animations</strong> card lets you enable any combination of <strong>Shift</strong>,
+              <strong>Rotation</strong>, and the active curve's <strong>Morph</strong> animation track, set durations,
+              speeds, and ranges, and toggle live playback directly on the canvas. Once an
+              animation looks right, click the download button (<span class="docutils literal">⇩</span>) in the <strong>Animations</strong>
+              header to export a compact animation JSON snapshot containing the compiled curve
+              evaluator, colors, canvas gradient, and active animation phases—the exact format
+              used to feed <a class="reference external" href="https://screensavers.raz.sg">Screensavers</a>.</p>
+              </section>
+              <section id="exporting-importing-and-merging-workspaces">
+              <h3>Exporting, importing, and merging workspaces</h3>
+              <p>Everything you build stays saved in your browser's <span class="docutils literal">localStorage</span>, so closing
+              the tab never loses work. When you want to back up a library, move to another
+              device, or share a set of curves:</p>
+              <ul class="simple">
+              <li><p>Click <strong>Export</strong> in the sidebar to download a <span class="docutils literal">.json</span> workspace file
+              containing all curves, their Blockly formula states, drawing styles, canvas
+              backgrounds, and animation settings.</p></li>
+              <li><p>Click <strong>Import</strong> and choose any exported workspace file. If you already have
+              curves open, the dialog lets you choose between <strong>Replace</strong> (clean slate) and
+              <strong>Merge</strong> (appends the imported curves alongside yours while remapping IDs and
+              renaming any collisions automatically).</p></li>
+              </ul>
+              </section>
+              <section id="download-the-example-workspace">
+              <h3>Download the example workspace</h3>
+              <p>Want to explore every single curve, inscribed circle, spliced polygon, star, and
+              morph from this chapter interactively? Download the workspace file below, open
+              <a class="reference external" href="https://curves.raz.sg">Curves Studio</a>, and load it via <strong>Import</strong>:</p>
+              <a class="curve-dl-card" href="/assets/curves/curves-workspace.json" download="curves-workspace.json">
+                <span class="curve-dl-title">Download Example Workspace</span>
+                <span class="curve-dl-file">curves-workspace.json</span>
+                <span class="curve-dl-desc">All 27 curves from this chapter—concentric inscribed circles, regular polygons, stars, <code>circle-wavy</code>, <code>circle-loopy</code>, and all three morph types ready to inspect and animate.</span>
+              </a></section>
               </section>
           </div>
         </article>

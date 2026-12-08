@@ -90,6 +90,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .chapter-content { font: clamp(0.8rem, 1.8vw, 1.2rem)/1.5 Georgia, "Times New Roman", serif; }
 .chapter-content h2 { margin: 1.4rem auto 3.3rem; max-width: 42rem; text-align: center; font: 520 clamp(1.5rem, 2.4vw, 2.5rem)/1.2 Georgia, serif; letter-spacing: -.04em; }
 .chapter-content h3 { margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font: 550 clamp(1.2rem, 1.6vw, 1.8rem)/1.2 Georgia, serif; letter-spacing: -.02em; }
+.chapter-content h4 { margin: 2rem 0 .7rem; font: 600 clamp(1.02rem, 1.3vw, 1.28rem)/1.3 Georgia, serif; color: var(--accent); }
 .chapter-content p { margin: 0 0 1.35rem; }
 .chapter-content section { margin: 0; }
 .chapter-content a { color: var(--accent); }
@@ -120,6 +121,86 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 }
 .chapter-content .shots { display: grid; grid-auto-flow: column; grid-auto-columns: auto !important; justify-content: center; gap: 1rem; margin: 1.6rem 0 2rem; }
 .chapter-content .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .9rem; }
+.chapter-content .shots.wide-fig { grid-auto-columns: min(100%, 48rem) !important; margin: 1.5rem 0 2rem; }
+.chapter-content .shots.wide-fig img { border-radius: .75rem; box-shadow: 0 10px 26px rgb(16 24 32 / 14%); }
+
+.chapter-content .curve-demo {
+  max-width: 20rem;
+  margin: 1.65rem auto 2rem;
+  text-align: center;
+}
+.chapter-content .curve-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem));
+  justify-content: center;
+  gap: 1.35rem;
+  margin: 1.65rem 0 2rem;
+}
+.chapter-content .curve-demo-grid .curve-demo {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+.chapter-content .curve-demo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  overflow: hidden;
+  background: #071227;
+  box-shadow: 0 10px 26px rgb(16 24 32 / 16%);
+}
+.chapter-content .curve-demo-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.chapter-content .curve-demo-toggle {
+  position: absolute;
+  right: .6rem;
+  bottom: .6rem;
+  padding: .28rem .62rem;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  background: rgb(9 12 18 / 72%);
+  color: #f2f5f8;
+  font: 600 .72rem/1 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.chapter-content .curve-demo-toggle:hover {
+  background: rgb(9 12 18 / 90%);
+  border-color: rgb(255 255 255 / 45%);
+}
+.chapter-content .curve-demo figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font: italic .84em/1.45 Georgia, serif;
+}
+.chapter-content .curve-dl-card {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  max-width: 24rem;
+  margin: 1.4rem 0 1.8rem;
+  padding: .95rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.chapter-content .curve-dl-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.chapter-content .curve-dl-title { font-weight: 700; color: var(--accent); }
+.chapter-content .curve-dl-file { font: .82em/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; opacity: .85; }
+.chapter-content .curve-dl-desc { font-size: .86em; line-height: 1.4; opacity: .82; }
 
 @media (max-width: 760px) {
   :root { --header-height: 7rem; }

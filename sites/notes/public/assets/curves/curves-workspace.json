@@ -1,0 +1,2726 @@
+{
+  "format": "curves-workspace",
+  "version": 1,
+  "workspace": {
+    "curves": [
+      {
+        "id": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "name": "circle90",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "c8~)Z)*t8|,X[a@2z/u4",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_num",
+                            "id": "{G_dUR/sk?WE_}DgE@yh",
+                            "fields": {
+                              "NUM": 90
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "90",
+            "message": ""
+          },
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "u?-8dS/r==P}pP:qqJmr",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "=@W?-./B*5;*96T[dMVY",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "e-WvKn_|dE@+2Kp#k@wx",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "rliVa_~jZOv[#=aeElH(",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": ".MI_MV=GJIhYVh{oAOT,",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "3Le=e8|[?fqg[~@Pw[#-",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "q4_;rT(/%yI.MLB%Yv^v",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "rT/7AoTQI#IY7W7kU93K",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "5f0599d554ac96aead37f3e6d1e4d051",
+        "name": "circle45",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "5_x1RCYg%l,lVyf#?TWz",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_num",
+                            "id": "ZQg%[cM+/[/|oO;~*L[P",
+                            "fields": {
+                              "NUM": 45
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "45",
+            "message": ""
+          },
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "8)g?/Fv(*@l*N6PH2T$X",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "Zxj7E)RwR=[TPIsMjmpV",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "4adAK@DKdP6v/fcQ|N*;",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "+C)OoM]~]q7t?,JlwjsQ",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "/,X]rIAD9}{rAxnIukF4",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "ia!oS6-EYoP^fu^/i5/3",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "`FuDmJ^G90_wE/uQhxh^",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "}1=2jID@{o|qRH6c{!%q",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "703b7b1a877f15d8d661a145655d7041",
+        "name": "star4-90",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "5f0599d554ac96aead37f3e6d1e4d051",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "8",
+        "epsilon": "0.125",
+        "dropStart": "0.0",
+        "dropEnd": "0.125"
+      },
+      {
+        "id": "4fe6209b0b49bb1c2733fad5017af972",
+        "name": "circle90-star4-morph",
+        "type": "morph",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "703b7b1a877f15d8d661a145655d7041",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0",
+        "morphFactor": "0.49",
+        "morphShift": "0"
+      },
+      {
+        "id": "f0bb7f1c7094075545481048ae95de76",
+        "name": "star4-circle90-smorph",
+        "type": "successiveMorph",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "703b7b1a877f15d8d661a145655d7041",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0.0730548406256187",
+        "dropStart": "0",
+        "dropEnd": "0",
+        "successiveStart": "0.309575661585165",
+        "successiveEnd": "0.829076750478453"
+      },
+      {
+        "id": "e2edf823348f25b0818362165156b5c6",
+        "name": "square",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0.0001",
+        "dropStart": "0.125",
+        "dropEnd": "0.125"
+      },
+      {
+        "id": "36c9b8c7634c8c48d9f1e6029b604152",
+        "name": "hexagon-corner",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "6",
+        "epsilon": "0.166",
+        "dropStart": "0.166",
+        "dropEnd": "0"
+      },
+      {
+        "id": "ee77f28382c5b0108480540127d78437",
+        "name": "hexagon-side",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "6",
+        "epsilon": "0.0001",
+        "dropStart": "0.08333",
+        "dropEnd": "0.08333"
+      },
+      {
+        "id": "7fd3bd28cb7662042c7f05f7fca31756",
+        "name": "polygon8-octagon-corner",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "8",
+        "epsilon": "0.0001",
+        "dropStart": "0.125",
+        "dropEnd": "0"
+      },
+      {
+        "id": "3d2629650fee151faa2409e848010e1a",
+        "name": "polygon8-octagon-side",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "8",
+        "epsilon": "0.0001",
+        "dropStart": "0.0625",
+        "dropEnd": "0.0625"
+      },
+      {
+        "id": "a6aa415f5eb608c91b49cf212e410800",
+        "name": "polygon10-corner",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "10",
+        "epsilon": "0.00001",
+        "dropStart": "0.10",
+        "dropEnd": "0"
+      },
+      {
+        "id": "313b3218aaaa623e6b30b4de0e13677c",
+        "name": "polygon3-equilateral",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "5f0599d554ac96aead37f3e6d1e4d051",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "6",
+        "epsilon": "0.01",
+        "dropStart": "0",
+        "dropEnd": "0.1666666666"
+      },
+      {
+        "id": "cafe0ba7c04256413a13907d640055d6",
+        "name": "circle-star5-2",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "$)sJ2ax*z09bQI$U?9#Z",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "iU|{T|D@:mEC;f1=fN~J",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "+-WCReu1P%`3vDfvi7ld",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "dhRJP9/hT=BU.fSDFEZ1",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "yD!URQWonSWQv`=nb2;c",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "upp/O$;`q~fHt^+v,*uK",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "TA/?~-YP)FXJS+O+sTq9",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "ciym+sblJ0b}Ub:;$VPZ",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          },
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "E}X5$pG=#J]E:jiqVQe9",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_div",
+                            "id": "boAF8AK;hyo*rN=M:U58",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_mul",
+                                  "id": "Q.FTt-U6{Z9QZ?Ey{HS|",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "IygdZ-]HiBzlr4r.6m#y",
+                                        "fields": {
+                                          "NUM": 90
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_cos",
+                                        "id": "T|MZCk$OvC{+qmBUkd|l",
+                                        "inputs": {
+                                          "X": {
+                                            "block": {
+                                              "type": "f_div",
+                                              "id": "aKRK8*n;{,:oH!SPvC*m",
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "f_const",
+                                                    "id": "hlu;PJ0]_Z:X;:#WM7Zs",
+                                                    "fields": {
+                                                      "C": "TAU"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "f_num",
+                                                    "id": "jL#i$}/bDKX!(w(i][p{",
+                                                    "fields": {
+                                                      "NUM": 5
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_cos",
+                                  "id": "W.zTYd9rr_z_*|X2PN-m",
+                                  "inputs": {
+                                    "X": {
+                                      "block": {
+                                        "type": "f_div",
+                                        "id": "!g~GnVBh4EjsdLNcHT2P",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_const",
+                                              "id": "lH`A,@lW%`S23lZg|d(s",
+                                              "fields": {
+                                                "C": "PI"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "McZgkPyR1^tRz[`R|cdX",
+                                              "fields": {
+                                                "NUM": 5
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(90 * Math.cos((2 * Math.PI) / 5)) / Math.cos(Math.PI / 5)",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "3c881064259759803e6cb58b334430f5",
+        "name": "star5-2-pentagram",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "cafe0ba7c04256413a13907d640055d6",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "10",
+        "epsilon": "0.001",
+        "dropStart": "0",
+        "dropEnd": "0.1"
+      },
+      {
+        "id": "fc3611fcd35ba38c4393e28747937c0a",
+        "name": "circle-polygon5",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "`66k]/nAl(fLfVNHg$/F",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "b,`{BIqW)[T1rTam!|Hc",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "c];7)o7A)4o#+~kmd[p8",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "Am@,r4J~)~^6$Mi[}d`q",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "aPf)W`Q2F]R{zRwp4BJ6",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "A!BAMIvEBL^96`X7qyf$",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "w]9XbX|]MqJGE7P2%GdU",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "Py}|wPR]2NXJCm.0A%42",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          },
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "roKVj?VS.wx2zOiz`O!_",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "~0@B(=nLP50|pex@fA-8",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_num",
+                                  "id": "N4Q$rVYBhFw}F6Tcta_e",
+                                  "fields": {
+                                    "NUM": 90
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_cos",
+                                  "id": "kKbu$4}GZCC3T,m#L[+$",
+                                  "inputs": {
+                                    "X": {
+                                      "block": {
+                                        "type": "f_div",
+                                        "id": "Eich%W*)4Jx,8R2hSaX`",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_const",
+                                              "id": "9J]c3F4jB[}Jh[UCbnm8",
+                                              "fields": {
+                                                "C": "PI"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "Bn*ej4H...e0v}5ZIpW!",
+                                              "fields": {
+                                                "NUM": 5
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "90 * Math.cos(Math.PI / 5)",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "1cc0bc9e432b2f304b2ca3a968182b06",
+        "name": "polygon5-pentagon",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "fc3611fcd35ba38c4393e28747937c0a",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "10",
+        "epsilon": "0.1",
+        "dropStart": "0",
+        "dropEnd": "0.1"
+      },
+      {
+        "id": "e67d7e7cfd2756b38a76b9d872cbd78a",
+        "name": "circle-polygon7",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "uAr`)5:1S%lmjkFgIUc+",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "EU5LQr$o97=odQi:%SO6",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_num",
+                                  "id": "S{KBAh$$fei7o9o!Di[B",
+                                  "fields": {
+                                    "NUM": 90
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_cos",
+                                  "id": "lYW?41AUx!Vw$+,:.]}S",
+                                  "inputs": {
+                                    "X": {
+                                      "block": {
+                                        "type": "f_div",
+                                        "id": "3o!];4*4q/Zw0fsLP[!b",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_const",
+                                              "id": "cfA!$Df$WMO+pmZ}z5bl",
+                                              "fields": {
+                                                "C": "PI"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "mDTU5/!7{@PZ/4}f}RZy",
+                                              "fields": {
+                                                "NUM": 7
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "90 * Math.cos(Math.PI / 7)",
+            "message": ""
+          },
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "_Hn08EgLa[800XwS-!`c",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "*WIqY/x4+a8(J7Ol|BW(",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "Uv#,aS=F!fpFN3L1cuzJ",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "L*j15*MEB%{5n:.*?xsA",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "7fb;T=2.aG1g^!wN9!(8",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": ";)%mO^gB^y8|mQajX2PK",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "iR`:H(pS^Y}~_G!-/#BX",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "CAzN[0I6A-?cyPF`YuzR",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "a2d3d7c045f7886be07f262ec00705da",
+        "name": "polygon7",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "e67d7e7cfd2756b38a76b9d872cbd78a",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "14",
+        "epsilon": "0.001",
+        "dropStart": "0",
+        "dropEnd": "0.07142"
+      },
+      {
+        "id": "8d40d84172e36ff272e5a51cd95560bb",
+        "name": "circle-star7-2",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "!Y[zWA#BF;8N%P8^Z%.Y",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "2Sz]W_M;|ne|ws`s-86R",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "[+Z6-qVr0?FQ6J[n[*fG",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "(#SL1k%pjJzO?0o?$u1G",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "D+b`wB!WeiKM_cda|*hp",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "t`,/L6yg*b8x$Vcu,7d9",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "NoCZ=V$jdCr~bsFRGbhf",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "0y=2~W+ux*y~z(R[9z!~",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          },
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "RE]oa:6t4y?7fbMOAy3_",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_div",
+                            "id": "24[_NLQCi7@zfWmJH.!Q",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_mul",
+                                  "id": "X32)8EdTc@/z%p.JiZ0V",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "tJtk|F0+aOJMz]nbU9)p",
+                                        "fields": {
+                                          "NUM": 90
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_cos",
+                                        "id": "X)(/Nxz]$#I^C1(zQn.O",
+                                        "inputs": {
+                                          "X": {
+                                            "block": {
+                                              "type": "f_div",
+                                              "id": "m^UvbUpdZm5^5+|$pVw`",
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "f_const",
+                                                    "id": "=H2^errG$.3}UvD@3Zva",
+                                                    "fields": {
+                                                      "C": "TAU"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "f_num",
+                                                    "id": "2m!EZNz#e9r;.$6phrwJ",
+                                                    "fields": {
+                                                      "NUM": 7
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_cos",
+                                  "id": "Wlml;,v*M5SRB+wL`IBt",
+                                  "inputs": {
+                                    "X": {
+                                      "block": {
+                                        "type": "f_div",
+                                        "id": "Pg-zL2H65lk.TgLZw/GJ",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_const",
+                                              "id": "Ts=Acb]#z{q5yR59{Jd2",
+                                              "fields": {
+                                                "C": "PI"
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "-:xkamZ-C4xcrD6E^^Ca",
+                                              "fields": {
+                                                "NUM": 7
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(90 * Math.cos((2 * Math.PI) / 7)) / Math.cos(Math.PI / 7)",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "eb0026619e6c861b04be46a2d8f00cd1",
+        "name": "star7-2",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "8d40d84172e36ff272e5a51cd95560bb",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "14",
+        "epsilon": "0.07142",
+        "dropStart": "0",
+        "dropEnd": "0.07142"
+      },
+      {
+        "id": "87a402006a356a9325f46da4dc06f752",
+        "name": "circle-star7-3",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "PYB=pi4z2hU+qf7m_]rH",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_div",
+                            "id": "m1`Aki3M8]|$|jk=NJzp",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_mul",
+                                  "id": "x_C@8,+LPXS-!4-MUfh.",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "x/?uE:_EYk61|8ZGZ|bJ",
+                                        "fields": {
+                                          "NUM": 90
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_sin",
+                                        "id": "y1uf99_wYQ%C0p;3]*/}",
+                                        "inputs": {
+                                          "X": {
+                                            "block": {
+                                              "type": "f_div",
+                                              "id": "{AM)s@eYLR2@WZC)B={^",
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "f_const",
+                                                    "id": "[!be:5D6}+2(#e0c;)x5",
+                                                    "fields": {
+                                                      "C": "PI"
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "f_num",
+                                                    "id": "11jnU!REdL:*wPehs30g",
+                                                    "fields": {
+                                                      "NUM": 14
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_sin",
+                                  "id": "vF[$a1[:!JABO[k=q{W9",
+                                  "inputs": {
+                                    "X": {
+                                      "block": {
+                                        "type": "f_div",
+                                        "id": "bJgp`t#tgfA2/`2yt=th",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_mul",
+                                              "id": "O?%p7P?4{A/UU.[|DhV=",
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "f_num",
+                                                    "id": ";(qD(%,i`w:UBbHXi+bH",
+                                                    "fields": {
+                                                      "NUM": 3
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "f_const",
+                                                    "id": "B#O8;#1`5w]5xD%.@=Uw",
+                                                    "fields": {
+                                                      "C": "PI"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "+|=D84(2H;DF2i3F}p;2",
+                                              "fields": {
+                                                "NUM": 14
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(90 * Math.sin(Math.PI / 14)) / Math.sin((3 * Math.PI) / 14)",
+            "message": ""
+          },
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "eMbI}o)nzFH4SDycc!d`",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "n0XvL}@3~S;1l[!s5;w(",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "7kO6gpHjGwQu=Q?aNJ[?",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "Y=lJyIS6`q9-]BFo.(U?",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "@RKZ|4AbgCor1@PsuSZ$",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "s$IZDd-iscah#}dlP5wf",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "50*{qI?lmMD_$LgdE[0f",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "*P|U.d)7R#W$hLH!-Q,S",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0",
+        "expression": "[(90 * Math.cos((3 * Math.PI) / 7)) / Math.cos((3 * Math.PI) / 14), (2 * (t) + 0.5) * Math.PI]"
+      },
+      {
+        "id": "f0deee0de9d5fff96976760982f4e9f0",
+        "name": "star7-3",
+        "type": "splice",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "fa24bd2ab7255a0e0a33b4785863f3c1",
+        "source2": "87a402006a356a9325f46da4dc06f752",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "14",
+        "epsilon": "0.0001",
+        "dropStart": "0",
+        "dropEnd": "0.07142"
+      },
+      {
+        "id": "4a0b06a5ec7a20e386d2ae5b603c2280",
+        "name": "pentagon-small",
+        "type": "scale",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "1cc0bc9e432b2f304b2ca3a968182b06",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0",
+        "factor": "0.5"
+      },
+      {
+        "id": "4f5ca19d788d4f1ef3471c520cdc664f",
+        "name": "circle-wavy",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "w-830`sUW)Ph0D^=L1R2",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "g}kX=_aIeYq!hPLG#iU_",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_num",
+                                  "id": "b~=/e0mwi3%:dBZb6Vat",
+                                  "fields": {
+                                    "NUM": 80
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "Uo|D7T8!rm49y@}]h-Cu",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "Yg:gpa^88ESwL,UFwbc.",
+                                        "fields": {
+                                          "NUM": 1
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "JeI*c)tgkJS+-ehhLPET",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "1!88k-;3.okkx=REr0Bj",
+                                              "fields": {
+                                                "NUM": 0.15
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_sin",
+                                              "id": "Ed!X8XPh*i)rqy_tPLAE",
+                                              "inputs": {
+                                                "X": {
+                                                  "block": {
+                                                    "type": "f_mul",
+                                                    "id": ")yj^.xq^P(P{NG,v,!G|",
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "f_mul",
+                                                          "id": "NP~O/,h2#=LMyOG/BzpZ",
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "f_num",
+                                                                "id": "#8U.+|M^E3#~JJC*u?N/",
+                                                                "fields": {
+                                                                  "NUM": 24
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "f_var",
+                                                                "id": "zHOXN1r:x*NVn*WYP7+K",
+                                                                "data": "v1",
+                                                                "fields": {
+                                                                  "NAME": "t"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "f_const",
+                                                          "id": "5X?5G~|d[7^EkY:|A^7N",
+                                                          "fields": {
+                                                            "C": "PI"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "80 * (1 + 0.15 * Math.sin(24 * t * Math.PI))",
+            "message": ""
+          },
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0"
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "vf{Ii#nY1}x]bb=)RgrN",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "CHHP]itZ~qudTCQMUMxu",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "wSM#dfZbRggK]*p/h@Ox",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "vmG~s|yZw%iE4s.J*MgA",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "lRP{+(7bk:Mf.Q]`AM1y",
+                                              "fields": {
+                                                "NUM": 2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_var",
+                                              "id": "nD(p:KGM+C8rTD4v:B,%",
+                                              "data": "v1",
+                                              "fields": {
+                                                "NAME": "t"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "mrg/W,o4ZEL6DA:qCrLt",
+                                        "fields": {
+                                          "NUM": 0.5
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_const",
+                                  "id": "*qRj%i4^sv!*.0@Qu)W*",
+                                  "fields": {
+                                    "C": "PI"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * t + 0.5) * Math.PI",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "8c6ee3d84f9429faee8142e66a8214da",
+        "name": "smorph-pentagon-wavy",
+        "type": "successiveMorph",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "4a0b06a5ec7a20e386d2ae5b603c2280",
+        "source2": "4f5ca19d788d4f1ef3471c520cdc664f",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0.0371543588728305",
+        "dropStart": "0",
+        "dropEnd": "0",
+        "successiveStart": "0.72348709826437",
+        "successiveEnd": "0.63479179040454"
+      },
+      {
+        "id": "8661c9a9e738bca7fe9f17dc8462cda1",
+        "name": "circle-loopy",
+        "type": "equation",
+        "mode": "polar",
+        "formulas": {
+          "r": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0",
+                  "workspace": null
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": ":^=]UKOLbVE#j_IirRMW",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_mul",
+                            "id": "woZClXciJaX+AwRK0SJB",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_num",
+                                  "id": "{:%_l4zNQ(~J,U3y^rNe",
+                                  "fields": {
+                                    "NUM": 80
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_add",
+                                  "id": "yDK9|@|E_tzboQmgdY12",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "stsMqPP6dMl4}L$nO~JO",
+                                        "fields": {
+                                          "NUM": 1
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_mul",
+                                        "id": "zF8XwJli{ZN2.a|6QJPA",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "F?!qfwArC7Y,n*J=n$ei",
+                                              "fields": {
+                                                "NUM": 0.2
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_sin",
+                                              "id": "h_Sl~B)eYP.:KtN24Af;",
+                                              "inputs": {
+                                                "X": {
+                                                  "block": {
+                                                    "type": "f_mul",
+                                                    "id": ")X.89ud:q_aJnoC+)(TJ",
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "f_mul",
+                                                          "id": "TUuZ,ws,!k|h3=:b3YT2",
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "f_num",
+                                                                "id": "ufm|n,Yp!DNZg;,U|gF_",
+                                                                "fields": {
+                                                                  "NUM": 48
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "f_var",
+                                                                "id": "],~3++xQM$Uh*^K*0ho~",
+                                                                "data": "v1",
+                                                                "fields": {
+                                                                  "NAME": "t"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "f_const",
+                                                          "id": "j|ggH(,/Ot=e8eOOEU2*",
+                                                          "fields": {
+                                                            "C": "PI"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "80 * (1 + 0.2 * sin(48 * t * PI))",
+            "message": ""
+          },
+          "theta": {
+            "state": {
+              "variables": [
+                {
+                  "id": "v1",
+                  "name": "t",
+                  "text": "0",
+                  "workspace": null
+                }
+              ],
+              "nextVarId": 2,
+              "stash": [],
+              "nextStashId": 1,
+              "activeTab": "num",
+              "graphSettings": {
+                "varId": null,
+                "from": "-10",
+                "to": "10"
+              },
+              "importDraft": "",
+              "graphImportDraft": "",
+              "workspace": {
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "f_root",
+                      "id": "JN^ht.LmCF$C#p=ZI.w.",
+                      "x": 0,
+                      "y": 0,
+                      "deletable": false,
+                      "movable": false,
+                      "inputs": {
+                        "EXPR": {
+                          "block": {
+                            "type": "f_add",
+                            "id": "3bb}crew7@n{bhf|GUi#",
+                            "inputs": {
+                              "A": {
+                                "block": {
+                                  "type": "f_mul",
+                                  "id": "f;[j*C)JnU8?bSFomw~V",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_add",
+                                        "id": ")=_#-KN_XkiT^,v~yDnL",
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "f_add",
+                                              "id": "|:}!O+j-.OzIimm`+$#_",
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "f_mul",
+                                                    "id": "8vcYU$tlH53S]p#0ekkz",
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "f_num",
+                                                          "id": "WzF04Zp|i]S$WqQKz~n=",
+                                                          "fields": {
+                                                            "NUM": 2
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "f_div",
+                                                          "id": "?{J7Pq}RRTeQt6^~,~Ra",
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "f_floor",
+                                                                "id": "Sd|LXADpEyw*mEXSjU2m",
+                                                                "inputs": {
+                                                                  "X": {
+                                                                    "block": {
+                                                                      "type": "f_mul",
+                                                                      "id": "C/LvNVA$I#?L49AyBY)H",
+                                                                      "inputs": {
+                                                                        "A": {
+                                                                          "block": {
+                                                                            "type": "f_var",
+                                                                            "id": "qae;b#]QH*2#O1ehP[c4",
+                                                                            "data": "v1",
+                                                                            "fields": {
+                                                                              "NAME": "t"
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "B": {
+                                                                          "block": {
+                                                                            "type": "f_num",
+                                                                            "id": "=7?n@x55J$}kfvs/snBM",
+                                                                            "fields": {
+                                                                              "NUM": 48
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "f_num",
+                                                                "id": ".Q-@_.[Y{nLNk+e5iIeT",
+                                                                "fields": {
+                                                                  "NUM": 48
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "f_mul",
+                                                    "id": "1Q_0}!7T3uMu[uX,{z[6",
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "f_num",
+                                                          "id": "*Cmk,fD{sx3VT,C5:w_@",
+                                                          "fields": {
+                                                            "NUM": 0.04
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "f_sub",
+                                                          "id": "qVywtp$$^.W($zn$`(Km",
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "f_mul",
+                                                                "id": "R%{@S[9RigQXEKDx[o4J",
+                                                                "inputs": {
+                                                                  "A": {
+                                                                    "block": {
+                                                                      "type": "f_var",
+                                                                      "id": "J@MA]x$6C(9@~h[fSSTZ",
+                                                                      "data": "v1",
+                                                                      "fields": {
+                                                                        "NAME": "t"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "B": {
+                                                                    "block": {
+                                                                      "type": "f_num",
+                                                                      "id": "Gc+lwetgsm(UH=-yp~:h",
+                                                                      "fields": {
+                                                                        "NUM": 48
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "f_floor",
+                                                                "id": "r%0@X721d:WOy}i)j4UA",
+                                                                "inputs": {
+                                                                  "X": {
+                                                                    "block": {
+                                                                      "type": "f_mul",
+                                                                      "id": "zpRFfg/Tn8Op_.ftl%a_",
+                                                                      "inputs": {
+                                                                        "A": {
+                                                                          "block": {
+                                                                            "type": "f_var",
+                                                                            "id": "2Mw:AkI$5Krqd4`;J3zD",
+                                                                            "data": "v1",
+                                                                            "fields": {
+                                                                              "NAME": "t"
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "B": {
+                                                                          "block": {
+                                                                            "type": "f_num",
+                                                                            "id": "`]qb`zGp_Y(3+VXD}Y:x",
+                                                                            "fields": {
+                                                                              "NUM": 48
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "block": {
+                                              "type": "f_num",
+                                              "id": "H9VuxP/7)mT|c:JNycu+",
+                                              "fields": {
+                                                "NUM": 0.5
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_const",
+                                        "id": "v3@.|Q*hC!A4!^k)9w%?",
+                                        "fields": {
+                                          "C": "PI"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "block": {
+                                  "type": "f_mul",
+                                  "id": "6C8=@_,*!x$^iJd;gvMf",
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "f_num",
+                                        "id": "#(c(S}6oF8qV}}HC?]TV",
+                                        "fields": {
+                                          "NUM": 0.1
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "f_sin",
+                                        "id": "9$x53U1U/K$M2+:x[_Df",
+                                        "inputs": {
+                                          "X": {
+                                            "block": {
+                                              "type": "f_mul",
+                                              "id": "@SRSW*E0R!!~bw7~Z{w9",
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "f_add",
+                                                    "id": "rGduRd8$,dPql;g`K3@-",
+                                                    "inputs": {
+                                                      "A": {
+                                                        "block": {
+                                                          "type": "f_mul",
+                                                          "id": "v3$)u.]FZeNfyut!iQ[d",
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "f_num",
+                                                                "id": "K_,B,]YwBZW66z?|o6?(",
+                                                                "fields": {
+                                                                  "NUM": 96
+                                                                }
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "f_var",
+                                                                "id": "g*fBEqb?yCcT1Omm1{AI",
+                                                                "data": "v1",
+                                                                "fields": {
+                                                                  "NAME": "t"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "f_num",
+                                                          "id": "LT2mtLs^pTns~b?LY/m,",
+                                                          "fields": {
+                                                            "NUM": 0
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "f_const",
+                                                    "id": "l+hgcH?dt?wk0=4Eh)PK",
+                                                    "fields": {
+                                                      "C": "PI"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "code": "(2 * (floor(t * 48) / 48) + 0.04 * (t * 48 - floor(t * 48)) + 0.5) * PI + 0.1 * sin((96 * t + 0) * PI)",
+            "message": ""
+          }
+        },
+        "source1": "",
+        "source2": "",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0",
+        "dropStart": "0",
+        "dropEnd": "0"
+      },
+      {
+        "id": "8ce0a977f3664c1490ac6492ba642dd5",
+        "name": "loopy-morph",
+        "type": "sweepMorph",
+        "mode": "cartesian",
+        "formulas": {},
+        "source1": "8661c9a9e738bca7fe9f17dc8462cda1",
+        "source2": "4f5ca19d788d4f1ef3471c520cdc664f",
+        "dx": "0",
+        "dy": "0",
+        "alpha": "0",
+        "from": "0",
+        "to": "1",
+        "n": "4",
+        "epsilon": "0.1",
+        "dropStart": "0",
+        "dropEnd": "0",
+        "sweepFactor": "0.348"
+      }
+    ],
+    "draft": {
+      "id": "8ce0a977f3664c1490ac6492ba642dd5",
+      "name": "loopy-morph",
+      "type": "sweepMorph",
+      "mode": "cartesian",
+      "formulas": {},
+      "source1": "8661c9a9e738bca7fe9f17dc8462cda1",
+      "source2": "4f5ca19d788d4f1ef3471c520cdc664f",
+      "dx": "0",
+      "dy": "0",
+      "alpha": "0",
+      "from": "0",
+      "to": "1",
+      "n": "4",
+      "epsilon": "0.1",
+      "dropStart": "0",
+      "dropEnd": "0",
+      "sweepFactor": "0.348"
+    },
+    "editing": "8ce0a977f3664c1490ac6492ba642dd5",
+    "dialog": null,
+    "drawing": {
+      "startColor": "#eddbb6",
+      "endColor": "#70cae1",
+      "thickness": "15"
+    },
+    "animations": {
+      "shift": {
+        "enabled": true,
+        "duration": "4.94",
+        "phase": 0.4667088000035846
+      },
+      "morph": {
+        "enabled": true,
+        "duration": "5",
+        "phase": 0.5332399999996101,
+        "min": 0,
+        "max": 1
+      },
+      "successive": {
+        "enabled": true,
+        "speed1": "9.29476670870114",
+        "speed2": "5",
+        "position1": 0.23611675047712682,
+        "position2": 0.6381581869372269,
+        "relative": 0.4020414364601001,
+        "swapped": true,
+        "trigger": 0.05,
+        "midpoint": 0.042686972548259,
+        "amplitude": 0.00364973615287614,
+        "period": "5",
+        "phase": 0.957039999998965
+      },
+      "rotation": {
+        "speed": 0.00733112330851584,
+        "phase": 0.8005542168046695
+      },
+      "sweep": {
+        "enabled": true,
+        "duration": "5.95",
+        "phase": 0.7067272779032198,
+        "swapped": false,
+        "epsilon": 0.0713
+      }
+    },
+    "canvas": {
+      "grid": false,
+      "startColor": "#89a3d7",
+      "endColor": "#071227",
+      "type": "radial",
+      "angle": 0
+    }
+  }
+}

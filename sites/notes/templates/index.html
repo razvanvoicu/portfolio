@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" defer></script>
+    <script type="module" src="/assets/curves/curves-demos.mjs"></script>
   </head>
   <body>
     <header class="site-header" id="site-header">
@@ -28,16 +29,53 @@
       <div class="nav-backdrop" id="nav-backdrop" hidden></div>
       <nav class="book-nav" id="book-nav" aria-label="Table of contents">
         <p class="nav-heading" id="nav-heading">Table of contents</p>
-        <div class="book" id="book-a-point-and-click-calculator">
-          <button class="book-toggle" id="book-toggle-a-point-and-click-calculator" type="button" aria-expanded="true" aria-controls="chapters-a-point-and-click-calculator">
-            <span class="book-title" id="book-title-a-point-and-click-calculator">A Point-And-Click Calculator</span><span class="chevron" aria-hidden="true"></span>
+        <div class="book" id="book-playing-with-curves-and-math">
+          <button class="book-toggle" id="book-toggle-playing-with-curves-and-math" type="button" aria-expanded="true" aria-controls="chapters-playing-with-curves-and-math">
+            <span class="book-title" id="book-title-playing-with-curves-and-math">Playing with Curves and Math</span><span class="chevron" aria-hidden="true"></span>
           </button>
-          <div class="chapter-list" id="chapters-a-point-and-click-calculator">
+          <div class="chapter-list" id="chapters-playing-with-curves-and-math">
             <a
               class="chapter-link is-active"
-              id="link-formula-builder"
-              href="#formula-builder"
+              id="link-curves-parametric-theory"
+              href="#curves-parametric-theory"
               aria-current="page">
+                Parametric Curves on [0, 1]
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-combinations"
+              href="#curves-combinations">
+                Combining and Transforming Curves
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-morphing"
+              href="#curves-morphing">
+                Morphing Between Curves
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-animations"
+              href="#curves-animations">
+                Bringing Curves to Life
+            </a>
+            <a
+              class="chapter-link"
+              id="link-curves-app-guide"
+              href="#curves-app-guide">
+                A Practical Guide to Curves Studio
+            </a>
+          </div>
+        </div>
+        <div class="book" id="book-a-point-and-click-calculator">
+          <button class="book-toggle" id="book-toggle-a-point-and-click-calculator" type="button" aria-expanded="false" aria-controls="chapters-a-point-and-click-calculator">
+            <span class="book-title" id="book-title-a-point-and-click-calculator">A Point-And-Click Calculator</span><span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="chapter-list" id="chapters-a-point-and-click-calculator" hidden>
+            <a
+              class="chapter-link"
+              id="link-formula-builder"
+              href="#formula-builder">
                 Point-and-Click Basic Algebra
             </a>
             <a
@@ -292,7 +330,7 @@
             <!-- ||free-qr-gen.rst|| -->
           </div>
         </article>
-        <article class="chapter" id="article-formula-builder" data-chapter="formula-builder">
+        <article class="chapter" id="article-formula-builder" data-chapter="formula-builder" hidden>
           <div class="chapter-heading" id="heading-formula-builder">
             <span class="chapter-book-title" id="chapter-book-formula-builder">A Point-And-Click Calculator</span>
             <span class="chapter-date" id="date-formula-builder">October 10<sup>th</sup>, 2026</span>
@@ -335,6 +373,51 @@
           </div>
           <div class="chapter-content" id="content-data-mapper">
             <!-- ||data-mapper.rst|| -->
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-parametric-theory" data-chapter="curves-parametric-theory">
+          <div class="chapter-heading" id="heading-curves-parametric-theory">
+            <span class="chapter-book-title" id="chapter-book-curves-parametric-theory">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-parametric-theory">December 4<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-parametric-theory">
+            <!-- ||curves-parametric-theory.rst|| -->
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-combinations" data-chapter="curves-combinations" hidden>
+          <div class="chapter-heading" id="heading-curves-combinations">
+            <span class="chapter-book-title" id="chapter-book-curves-combinations">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-combinations">December 5<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-combinations">
+            <!-- ||curves-combinations.rst|| -->
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-morphing" data-chapter="curves-morphing" hidden>
+          <div class="chapter-heading" id="heading-curves-morphing">
+            <span class="chapter-book-title" id="chapter-book-curves-morphing">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-morphing">December 6<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-morphing">
+            <!-- ||curves-morphing.rst|| -->
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-animations" data-chapter="curves-animations" hidden>
+          <div class="chapter-heading" id="heading-curves-animations">
+            <span class="chapter-book-title" id="chapter-book-curves-animations">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-animations">December 7<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-animations">
+            <!-- ||curves-animations.rst|| -->
+          </div>
+        </article>
+        <article class="chapter" id="article-curves-app-guide" data-chapter="curves-app-guide" hidden>
+          <div class="chapter-heading" id="heading-curves-app-guide">
+            <span class="chapter-book-title" id="chapter-book-curves-app-guide">Playing with Curves and Math</span>
+            <span class="chapter-date" id="date-curves-app-guide">December 8<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-curves-app-guide">
+            <!-- ||curves-app-guide.rst|| -->
           </div>
         </article>
       </main>
