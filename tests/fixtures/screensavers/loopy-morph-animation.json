@@ -1,0 +1,78 @@
+{
+  "format": "curves-animation",
+  "version": 1,
+  "curve": {
+    "name": "loopy-morph",
+    "expression": "[((1-(sw ? 1-((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e)))) : ((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e))))))*((80 * (1 + 0.2 * Math.sin(48 * (t) * Math.PI)))*Math.cos((2 * (Math.floor((t) * 48) / 48) + 0.04 * ((t) * 48 - Math.floor((t) * 48)) + 0.5) * Math.PI + 0.1 * Math.sin((96 * (t) + 0) * Math.PI)))+(sw ? 1-((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e)))) : ((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e)))))*((80 * (1 + 0.15 * Math.sin(24 * (t) * Math.PI)))*Math.cos((2 * (t) + 0.5) * Math.PI))), ((1-(sw ? 1-((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e)))) : ((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e))))))*((80 * (1 + 0.2 * Math.sin(48 * (t) * Math.PI)))*Math.sin((2 * (Math.floor((t) * 48) / 48) + 0.04 * ((t) * 48 - Math.floor((t) * 48)) + 0.5) * Math.PI + 0.1 * Math.sin((96 * (t) + 0) * Math.PI)))+(sw ? 1-((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e)))) : ((e===0 ? (p===1 ? 1 : (t<p ? 1 : 0)) : Math.max(0,Math.min(1,(p*(1+e)-t)/e)))))*((80 * (1 + 0.15 * Math.sin(24 * (t) * Math.PI)))*Math.sin((2 * (t) + 0.5) * Math.PI))), p=0.348, e=0.1, sw=0]",
+    "definition": {
+      "id": "8ce0a977f3664c1490ac6492ba642dd5",
+      "name": "loopy-morph",
+      "type": "sweepMorph",
+      "mode": "cartesian",
+      "formulas": {},
+      "source1": "8661c9a9e738bca7fe9f17dc8462cda1",
+      "source2": "4f5ca19d788d4f1ef3471c520cdc664f",
+      "dx": "0",
+      "dy": "0",
+      "alpha": "0",
+      "from": "0",
+      "to": "1",
+      "n": "4",
+      "epsilon": "0.1",
+      "dropStart": "0",
+      "dropEnd": "0",
+      "sweepFactor": "0.348"
+    }
+  },
+  "animations": {
+    "shift": {
+      "enabled": true,
+      "duration": "4.94",
+      "phase": 0.942
+    },
+    "morph": {
+      "enabled": true,
+      "duration": "5",
+      "phase": 0.533,
+      "min": 0,
+      "max": 1
+    },
+    "successive": {
+      "enabled": true,
+      "speed1": "9.29",
+      "speed2": "5",
+      "position1": 0.236,
+      "position2": 0.638,
+      "relative": 0.402,
+      "swapped": true,
+      "trigger": 0.05,
+      "midpoint": 0.0427,
+      "amplitude": 0.00365,
+      "period": "5",
+      "phase": 0.957
+    },
+    "rotation": {
+      "speed": 0.00733,
+      "phase": 0.942
+    },
+    "sweep": {
+      "enabled": true,
+      "duration": "5.95",
+      "phase": 0.533,
+      "swapped": false,
+      "epsilon": 0.0713
+    }
+  },
+  "drawing": {
+    "startColor": "#eddbb6",
+    "endColor": "#70cae1",
+    "thickness": "15"
+  },
+  "canvas": {
+    "grid": false,
+    "startColor": "#89a3d7",
+    "endColor": "#071227",
+    "type": "radial",
+    "angle": 0
+  }
+}

@@ -138,9 +138,9 @@ test('Wheely rotates uniformly every nine seconds with 80% trails above the rod'
   }
 });
 
-test('curve screensavers are registered after the existing screensavers', () => {
+test('loopyMorph is registered first followed by the existing screensavers', () => {
   const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../sites/screensavers/static/app.mjs'), 'utf8');
-  assert.match(source, /\[wheely, pillows, star, pentagram, sineflower, morph, pentagonWavy, wavyHeptagonSweep\]/);
+  assert.match(source, /\[loopyMorph, wheely, pillows, star, pentagram, sineflower, morph, pentagonWavy, wavyHeptagonSweep\]/);
 });
 
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -348,5 +348,40 @@ test('wavy-heptagon-sweep reproduces the supplied export across segment boundari
   }
   for (const [p, e, sw] of [[0, 0.248, false], [0.5, 0.248, false], [0.77, 0.248, true], [1, 0.248, true]]) {
     assert.ok(distance(sweepPoint(wavyHeptagonSweepPieces, 0, p, e, sw), sweepPoint(wavyHeptagonSweepPieces, 1, p, e, sw)) < 1e-9);
+  }
+});
+
+test('loopy-morph reproduces the supplied export across animated states', async () => {
+  const { loopyMorph, loopyMorphPieces, loopyMorphAnimations } = await import('../../sites/screensavers/static/animations/curve-loopy-morph.mjs');
+  const { sweepPoint } = await import('../../sites/screensavers/static/animations/curve-saver.mjs');
+  const exported = require('../fixtures/screensavers/loopy-morph-animation.json');
+  const CurveAnimation = require('../../sites/curves/static/animation.js');
+  const reference = Function('t', 'p', 'e', 'sw', `return (${exported.curve.expression});`);
+  assert.deepEqual(loopyMorphAnimations, exported.animations);
+  const saver = loopyMorph.create();
+  saver.resize(1920, 1080);
+  assert.deepEqual(saver.spec.drawing, exported.drawing);
+  assert.deepEqual(saver.spec.canvas, exported.canvas);
+  const motion = structuredClone(exported.animations);
+  const parameters = Array.from({ length: 1001 }, (_, i) => i / 1000);
+  for (let frame = 0; frame < 1440; frame++) {
+    if (frame % 120 === 0) {
+      const state = motion.sweep;
+      const actual = saver.curveFunction();
+      for (const t of parameters) {
+        const expected = reference(t, state.phase, state.epsilon, state.swapped ? 1 : 0);
+        assert.ok(distance(actual(t), expected) < 1e-6, `export mismatch at frame=${frame}, t=${t}: ${actual(t)} vs ${expected}`);
+      }
+      assert.deepEqual(saver.sweep, state);
+      assert.equal(saver.rotation.phase, motion.rotation.phase);
+      assert.equal(saver.shift.phase, motion.shift.phase);
+    }
+    saver.update(1 / 120);
+    CurveAnimation.advanceSweep(motion.sweep, 1000 / 120);
+    motion.rotation.phase = CurveAnimation.advanceRotation(motion.rotation.phase, 1000 / 120, motion.rotation.speed);
+    motion.shift.phase = CurveAnimation.advance(motion.shift.phase, 1000 / 120, Number(motion.shift.duration));
+  }
+  for (const [p, e, sw] of [[0, 0.0713, false], [0.533, 0.0713, false], [0.533, 0.0713, true], [1, 0.0713, false]]) {
+    assert.ok(distance(sweepPoint(loopyMorphPieces, 0, p, e, sw), sweepPoint(loopyMorphPieces, 1, p, e, sw)) < 1e-9);
   }
 });

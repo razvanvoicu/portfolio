@@ -1,3 +1,4 @@
+import { loopyMorph } from './animations/curve-loopy-morph.mjs';
 import { wheely } from './animations/wheely.mjs';
 import { pillows } from './animations/lissajous.mjs';
 import { star } from './animations/curve-star.mjs';
@@ -8,7 +9,7 @@ import { pentagonWavy } from './animations/curve-pentagon-wavy.mjs';
 import { wavyHeptagonSweep } from './animations/curve-wavy-heptagon-sweep.mjs';
 
 // Reorder or extend this array to change the screensaver sequence.
-export const screensavers = [wheely, pillows, star, pentagram, sineflower, morph, pentagonWavy, wavyHeptagonSweep];
+export const screensavers = [loopyMorph, wheely, pillows, star, pentagram, sineflower, morph, pentagonWavy, wavyHeptagonSweep];
 
 const canvas = document.querySelector('canvas');
 const context = canvas.getContext('2d');
