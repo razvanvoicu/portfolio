@@ -171,6 +171,12 @@
               href="#speed-limit-warning">
                 A Speed Limit Warning App for Singapore
             </a>
+            <a
+              class="chapter-link"
+              id="link-data-mapper"
+              href="#data-mapper">
+                Point-and-Click Spreadsheet Conversion
+            </a>
           </div>
         </div>
         <p class="nav-footnote" id="nav-footnote">A small collection of thoughts, observations, and experiments.</p>
@@ -3583,6 +3589,211 @@ cc(200, &quot;50,20,10,5&quot;) // =&gt; 242 ways to make $2.00</pre>
               <p>Coverage is incomplete, and GPS or sign data can be wrong. Follow the posted
               signs and make settings changes before setting off. When finished, tap
               <strong>Stop drive</strong>.</p>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-data-mapper" data-chapter="data-mapper" hidden>
+          <div class="chapter-heading" id="heading-data-mapper">
+            <span class="chapter-book-title" id="chapter-book-data-mapper">Freebies</span>
+            <span class="chapter-date" id="date-data-mapper">December 3<sup>rd</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-data-mapper">
+            <!-- ||data-mapper.rst|| -->
+              <style>
+                .chapter-content .shots.desktop {
+                  grid-auto-columns: min(100%, 54rem) !important;
+                  margin: 1.4rem 0 1.9rem;
+                }
+                .chapter-content .shots.desktop img {
+                  border-radius: .65rem;
+                  box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+                }
+                .chapter-content .dm-downloads {
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+                  gap: .85rem;
+                  margin: 1.4rem 0 1.8rem;
+                }
+                .chapter-content .dm-dl-card {
+                  display: flex;
+                  flex-direction: column;
+                  gap: .3rem;
+                  padding: .9rem 1.05rem;
+                  border: 1px solid var(--line);
+                  border-radius: .65rem;
+                  background: var(--paper);
+                  text-decoration: none;
+                  color: inherit;
+                  transition: border-color 140ms ease, transform 140ms ease;
+                }
+                .chapter-content .dm-dl-card:hover {
+                  border-color: var(--accent);
+                  transform: translateY(-1px);
+                }
+                .chapter-content .dm-dl-title {
+                  font-weight: 700;
+                  color: var(--accent);
+                }
+                .chapter-content .dm-dl-file {
+                  font: .82em/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+                  opacity: .85;
+                }
+                .chapter-content .dm-dl-desc {
+                  font-size: .86em;
+                  line-height: 1.35;
+                  opacity: .8;
+                }
+              </style><section id="point-and-click-spreadsheet-conversion">
+              <h2>Point-and-Click Spreadsheet Conversion</h2>
+              <p>Years ago, while working in a bank, I built an app to solve a quiet but
+              persistent operational headache. The bank offered <em>straight-through processing</em>
+              (STP): corporate clients could upload a single CSV file to execute bulk
+              transactions—monthly salary payouts to employees, supplier runs, and the like—
+              without manual re-keying on the bank's side.</p>
+              <p>In theory, STP saved everyone time. In practice, many corporate clients kept
+              their internal payroll in ordinary spreadsheets whose layout looked nothing like
+              the bank's specification. Columns were in the wrong order, dates used the wrong
+              format, account numbers contained hyphens, and net amounts needed simple
+              calculations before upload. Producing the exact target CSV every month without a
+              slip-up turned out to be surprisingly difficult, especially for smaller finance
+              teams without dedicated IT support.</p>
+              <p>So the bank created a standalone configurable converter. Implementation staff
+              could sit with a client once, configure the mapping from their internal
+              spreadsheet to the bank's target CSV, test it on real sample values, and leave
+              the client with a reliable, repeatable process. Keeping the tool separate from
+              STP also avoided legal and operational entanglements around accepting raw client
+              files on the bank's servers. Even so, the bank's version required user logins
+              and kept central audit logs of every run—ceremony I always felt was unnecessary.</p>
+              <p><strong>Data Mapper</strong> is a clean, simplified version of that idea. It runs entirely in
+              your browser, asks for no account, sends no files over the network, and keeps no
+              central logs.</p>
+              <section id="easier-than-excel">
+              <h3>Easier than Excel</h3>
+              <p>Anyone who has tried to maintain a conversion workbook in Excel knows how
+              fragile it gets: formulas reference opaque cell coordinates like <span class="docutils literal">C2</span> and
+              <span class="docutils literal">$D$15</span>, nested <span class="docutils literal">IF</span> statements grow forests of parentheses, a stray space
+              breaks a text transformation, and one accidental drag-fill ruins row 17.</p>
+              <p>Data Mapper replaces typed formulas with a <strong>point-and-click block builder</strong>
+              borrowed from the <a class="reference external" href="https://formulas.raz.sg">Formula Builder</a>. You never write
+              JavaScript or count parentheses:</p>
+              <ul class="simple">
+              <li><p>Click a formula field to open the visual editor and snap color-coded blocks
+              together—numbers, arithmetic, conditionals, text manipulation, and date math.</p></li>
+              <li><p>Input columns appear as named blocks directly (even when headers contain
+              spaces or symbols like <span class="docutils literal">Gross Salary</span> or <span class="docutils literal">Pay Date</span>), alongside their live
+              sample values.</p></li>
+              <li><p>Date literals use a built-in calendar picker rather than fragile date strings.</p></li>
+              <li><p>Once you close the editor, the formula is displayed in a clean, Excel-like
+              summary alongside its computed sample result—never raw code.</p></li>
+              </ul>
+              <p>Because blocks only snap into compatible slots, non-technical users can build
+              and verify multi-step rules visually, without worrying about syntax errors.</p>
+              </section>
+              <section id="step-1-define-a-reusable-template">
+              <h3>Step 1: Define a reusable template</h3>
+              <p>A transformation lives in a <strong>template</strong> saved on your own drive as
+              <span class="docutils literal"><span class="pre">&lt;name&gt;.tmpl.json</span></span>. You configure it once in the <strong>Template</strong> tab, which is
+              organized into three full-width bands:</p>
+              <ol class="arabic simple">
+              <li><p><strong>Template</strong>: Give the template a name, save it to disk, or load an existing
+              <span class="docutils literal">.tmpl.json</span> file for editing. Keeping the name editable makes it easy to
+              save a new variant without overwriting the previous version.</p></li>
+              <li><p><strong>Input Spreadsheet Specification</strong>: List the expected columns with their
+              names, types (<span class="docutils literal">Numeric</span>, <span class="docutils literal">String</span>, or <span class="docutils literal">Date</span>), and unquoted sample
+              values. You can also skip header or footer rows at the top and bottom, and
+              toggle <strong>Match columns by header name</strong> so that column order—and any extra
+              columns in the source sheet—are ignored automatically.</p></li>
+              <li><p><strong>Output Spreadsheet Specification</strong>: List the output columns in the exact
+              order they should be generated, choose whether to emit a header row, and
+              click each row's <strong>Formula</strong> field to build its calculation.</p></li>
+              </ol>
+              <p>Columns can be reordered by dragging their handles and deleted by dropping them
+              into the <strong>Bin</strong>. Editable fields validate on every keystroke so mistakes are
+              caught immediately before they reach a production run.</p>
+              <p>To illustrate a full run, consider a typical monthly payroll file with 5 input
+              columns (<span class="docutils literal">Employee Name</span>, <span class="docutils literal">Bank Account</span>, <span class="docutils literal">Gross Salary</span>, <span class="docutils literal">Bonus</span>, and
+              <span class="docutils literal">Pay Date</span>) mapped into 4 bank STP columns:</p>
+              <ul class="simple">
+              <li><p><span class="docutils literal">BENEFICIARY</span> (<em>String</em>): <span class="docutils literal"><span class="pre">UPPER(TRIM([Employee</span> <span class="pre">Name]))</span></span> — trims stray
+              spaces and uppercases the name.</p></li>
+              <li><p><span class="docutils literal">ACCOUNT_NO</span> (<em>String</em>): <span class="docutils literal"><span class="pre">REPLACE([Bank</span> Account], <span class="pre">&quot;-&quot;,</span> &quot;&quot;, &quot;g&quot;)</span> — strips
+              hyphens from the account number.</p></li>
+              <li><p><span class="docutils literal">NET_PAY</span> (<em>Numeric</em>):
+              <span class="docutils literal"><span class="pre">ROUND(([Gross</span> Salary] + [Bonus]) * <span class="pre">IF([Gross</span> Salary] &gt;= 5000, 80, 85)) / 100</span>
+              — applies a tiered deduction (20% at 5,000 and above, 15% below) and rounds to
+              two decimal places.</p></li>
+              <li><p><span class="docutils literal">VALUE_DATE</span> (<em>String</em>):
+              <span class="docutils literal"><span class="pre">FORMATDATE(DATEADD([Pay</span> Date], <span class="pre">DAYS(2)),</span> &quot;yyyyMMdd&quot;)</span> — shifts the pay date
+              forward by two settlement days and formats it as <span class="docutils literal">yyyyMMdd</span>.</p></li>
+              </ul>
+              <div class="shots desktop docutils container">
+              <img alt="Data Mapper Template tab configured with payroll-stp.tmpl.json, showing the 5 input columns with sample values and the 4 output columns with sanitized Excel-like formulas and computed sample results." class="align-center" src="/assets/datamapper/template-spec.png" />
+              </div>
+              <p>Clicking the <span class="docutils literal">NET_PAY</span> formula field opens the point-and-click Formula Editor.
+              All five input columns appear across the top with their live sample values, and
+              the calculation evaluates immediately at the bottom (<span class="docutils literal">= 4505</span> for the sample
+              row):</p>
+              <div class="shots desktop docutils container">
+              <img alt="The point-and-click Formula Editor showing the NET_PAY block formula using Gross Salary and Bonus, with live input column sample values and the computed preview result 4505." class="align-center" src="/assets/datamapper/formula-editor.png" />
+              </div>
+              </section>
+              <section id="step-2-map-spreadsheets-in-seconds">
+              <h3>Step 2: Map spreadsheets in seconds</h3>
+              <p>Once a template is saved, day-to-day execution happens in the <strong>Map</strong> tab. The
+              browser remembers your last active template and opens directly on the <strong>Map</strong>
+              tab on repeat visits, so running next month's payroll takes only a few clicks:</p>
+              <ol class="arabic simple">
+              <li><p>Verify the active template (or load a <span class="docutils literal">.tmpl.json</span> file from disk).</p></li>
+              <li><p>Drop or choose your single-sheet input spreadsheet (<span class="docutils literal">.xlsx</span>, <span class="docutils literal">.xls</span>,
+              <span class="docutils literal">.ods</span>, <span class="docutils literal">.csv</span>, or <span class="docutils literal">.tsv</span>).</p></li>
+              <li><p>Inspect both the <strong>Input Preview</strong> and the live <strong>Output Preview</strong>—each
+              supports vertical and horizontal scrolling as well as mouse drag-to-pan.</p></li>
+              <li><p>Pick an output file name and format (<span class="docutils literal">.csv</span> by default, or <span class="docutils literal">.xlsx</span>,
+              <span class="docutils literal">.tsv</span>, <span class="docutils literal">.ods</span>, or <span class="docutils literal">.xls</span>) and click <strong>Save</strong>.</p></li>
+              </ol>
+              <p>If an input spreadsheet has multiple sheets, a missing header, a wrong column
+              count in positional mode, or a non-numeric value in a numeric column, Data
+              Mapper rejects the file with a pop-up listing the exact row and column of every
+              problem—preventing silent corruption before a file ever reaches the bank.</p>
+              <p>Here is the <strong>Map</strong> tab running <span class="docutils literal"><span class="pre">payroll-stp.tmpl.json</span></span> on our 5-column,
+              20-row sample payroll Excel workbook, showing the input rows above and the
+              converted STP output below:</p>
+              <div class="shots desktop docutils container">
+              <img alt="Data Mapper Map tab with payroll-stp loaded and payroll-input.xlsx mapped into 20 output rows in the Output Preview, ready to save as payroll-stp-output.csv." class="align-center" src="/assets/datamapper/map-execution.png" />
+              </div>
+              </section>
+              <section id="sample-files-to-try-yourself">
+              <h3>Sample files to try yourself</h3>
+              <p>Download all three files from the walkthrough below. You can load
+              <span class="docutils literal"><span class="pre">payroll-stp.tmpl.json</span></span> into Data Mapper, inspect or tweak its formulas in the
+              <strong>Template</strong> tab, then drop <span class="docutils literal"><span class="pre">payroll-input.xlsx</span></span> into the <strong>Map</strong> tab to
+              reproduce <span class="docutils literal"><span class="pre">payroll-stp-output.csv</span></span> row for row:</p>
+              <div class="dm-downloads">
+                <a class="dm-dl-card" href="/assets/datamapper/payroll-input.xlsx" download="payroll-input.xlsx">
+                  <span class="dm-dl-title">Input Spreadsheet</span>
+                  <span class="dm-dl-file">payroll-input.xlsx</span>
+                  <span class="dm-dl-desc">5 columns × 20 employee payroll rows with a header row at the top.</span>
+                </a>
+                <a class="dm-dl-card" href="/assets/datamapper/payroll-stp.tmpl.json" download="payroll-stp.tmpl.json">
+                  <span class="dm-dl-title">Mapping Template</span>
+                  <span class="dm-dl-file">payroll-stp.tmpl.json</span>
+                  <span class="dm-dl-desc">Reusable template with input/output specs and block formulas.</span>
+                </a>
+                <a class="dm-dl-card" href="/assets/datamapper/payroll-stp-output.csv" download="payroll-stp-output.csv">
+                  <span class="dm-dl-title">Output CSV</span>
+                  <span class="dm-dl-file">payroll-stp-output.csv</span>
+                  <span class="dm-dl-desc">Resulting 4-column STP CSV produced by running the template on the input file.</span>
+                </a>
+              </div></section>
+              <section id="try-it">
+              <h3>Try it</h3>
+              <p>Data Mapper lives at <a class="reference external" href="https://datamapper.raz.sg">datamapper.raz.sg</a>. Download
+              the sample files above, load the template, and run a conversion—or build a
+              template for one of your own recurring spreadsheets. Everything runs locally on
+              your computer, with no sign-up and no central logging. If you run into a snag or
+              have an idea for a new block, find me on
+              <a class="reference external" href="https://www.linkedin.com/in/razvan-voicu-89061711/">LinkedIn</a>.</p>
               </section>
               </section>
           </div>

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "name": "payroll-stp",
+  "input": {
+    "ignoreTopRows": 0,
+    "ignoreBottomRows": 0,
+    "hasHeaderRow": true,
+    "matchByName": true,
+    "columns": [
+      {
+        "id": "in_1",
+        "name": "Employee Name",
+        "type": "string",
+        "sample": "  Alice Tan ",
+        "sampleExpr": null
+      },
+      {
+        "id": "in_2",
+        "name": "Bank Account",
+        "type": "string",
+        "sample": "012-345678-9",
+        "sampleExpr": null
+      },
+      {
+        "id": "in_3",
+        "name": "Gross Salary",
+        "type": "numeric",
+        "sample": "4800",
+        "sampleExpr": null
+      },
+      {
+        "id": "in_4",
+        "name": "Bonus",
+        "type": "numeric",
+        "sample": "500",
+        "sampleExpr": null
+      },
+      {
+        "id": "in_5",
+        "name": "Pay Date",
+        "type": "date",
+        "sample": "2026-12-25",
+        "sampleExpr": null
+      }
+    ]
+  },
+  "output": {
+    "generateHeaderRow": true,
+    "columns": [
+      {
+        "id": "out_1",
+        "name": "BENEFICIARY",
+        "type": "string",
+        "expression": {
+          "js": "toUpper(trim(__get(\"Employee Name\")))",
+          "display": "UPPER(TRIM([Employee Name]))",
+          "blockly": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "f_root",
+                  "x": 24,
+                  "y": 24,
+                  "inputs": {
+                    "EXPR": {
+                      "block": {
+                        "type": "f_str_upper",
+                        "inputs": {
+                          "S": {
+                            "block": {
+                              "type": "f_str_trim",
+                              "inputs": {
+                                "S": {
+                                  "block": {
+                                    "type": "f_var",
+                                    "data": "in_1",
+                                    "fields": {
+                                      "NAME": "Employee Name"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "out_2",
+        "name": "ACCOUNT_NO",
+        "type": "string",
+        "expression": {
+          "js": "replace(__get(\"Bank Account\"), \"-\", \"\", \"g\")",
+          "display": "REPLACE([Bank Account], \"-\", \"\", \"g\")",
+          "blockly": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "f_root",
+                  "x": 24,
+                  "y": 24,
+                  "inputs": {
+                    "EXPR": {
+                      "block": {
+                        "type": "f_str_replace_flags",
+                        "inputs": {
+                          "S": {
+                            "block": {
+                              "type": "f_var",
+                              "data": "in_2",
+                              "fields": {
+                                "NAME": "Bank Account"
+                              }
+                            }
+                          },
+                          "RE": {
+                            "block": {
+                              "type": "f_str",
+                              "fields": {
+                                "TEXT": "-"
+                              }
+                            }
+                          },
+                          "REP": {
+                            "block": {
+                              "type": "f_str",
+                              "fields": {
+                                "TEXT": ""
+                              }
+                            }
+                          },
+                          "FLAGS": {
+                            "block": {
+                              "type": "f_str",
+                              "fields": {
+                                "TEXT": "g"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "out_3",
+        "name": "NET_PAY",
+        "type": "numeric",
+        "expression": {
+          "js": "round((__get(\"Gross Salary\") + __get(\"Bonus\")) * ((__cmp(__get(\"Gross Salary\"), 5000, \">=\") ? 80 : 85))) / 100",
+          "display": "ROUND(([Gross Salary] + [Bonus]) * IF([Gross Salary] >= 5000, 80, 85)) / 100",
+          "blockly": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "f_root",
+                  "x": 24,
+                  "y": 24,
+                  "inputs": {
+                    "EXPR": {
+                      "block": {
+                        "type": "f_div",
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "f_round",
+                              "inputs": {
+                                "X": {
+                                  "block": {
+                                    "type": "f_mul",
+                                    "inputs": {
+                                      "A": {
+                                        "block": {
+                                          "type": "f_add",
+                                          "inputs": {
+                                            "A": {
+                                              "block": {
+                                                "type": "f_var",
+                                                "data": "in_3",
+                                                "fields": {
+                                                  "NAME": "Gross Salary"
+                                                }
+                                              }
+                                            },
+                                            "B": {
+                                              "block": {
+                                                "type": "f_var",
+                                                "data": "in_4",
+                                                "fields": {
+                                                  "NAME": "Bonus"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "B": {
+                                        "block": {
+                                          "type": "f_if",
+                                          "inputs": {
+                                            "C": {
+                                              "block": {
+                                                "type": "f_ge",
+                                                "inputs": {
+                                                  "A": {
+                                                    "block": {
+                                                      "type": "f_var",
+                                                      "data": "in_3",
+                                                      "fields": {
+                                                        "NAME": "Gross Salary"
+                                                      }
+                                                    }
+                                                  },
+                                                  "B": {
+                                                    "block": {
+                                                      "type": "f_num",
+                                                      "fields": {
+                                                        "NUM": 5000
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "T": {
+                                              "block": {
+                                                "type": "f_num",
+                                                "fields": {
+                                                  "NUM": 80
+                                                }
+                                              }
+                                            },
+                                            "F": {
+                                              "block": {
+                                                "type": "f_num",
+                                                "fields": {
+                                                  "NUM": 85
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "f_num",
+                              "fields": {
+                                "NUM": 100
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "out_4",
+        "name": "VALUE_DATE",
+        "type": "string",
+        "expression": {
+          "js": "formatDate(dateAdd(__get(\"Pay Date\"), days(2)), \"yyyyMMdd\")",
+          "display": "FORMATDATE(DATEADD([Pay Date], DAYS(2)), \"yyyyMMdd\")",
+          "blockly": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "f_root",
+                  "x": 24,
+                  "y": 24,
+                  "inputs": {
+                    "EXPR": {
+                      "block": {
+                        "type": "f_format_date_fmt",
+                        "inputs": {
+                          "D": {
+                            "block": {
+                              "type": "f_date_add",
+                              "inputs": {
+                                "D": {
+                                  "block": {
+                                    "type": "f_var",
+                                    "data": "in_5",
+                                    "fields": {
+                                      "NAME": "Pay Date"
+                                    }
+                                  }
+                                },
+                                "DUR": {
+                                  "block": {
+                                    "type": "f_dur_days",
+                                    "inputs": {
+                                      "N": {
+                                        "block": {
+                                          "type": "f_num",
+                                          "fields": {
+                                            "NUM": 2
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "FMT": {
+                            "block": {
+                              "type": "f_str",
+                              "fields": {
+                                "TEXT": "yyyyMMdd"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

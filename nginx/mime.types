@@ -10,6 +10,8 @@ types {
     image/x-icon                          ico;
     application/javascript               js mjs;
     application/json                     json;
+    text/csv                             csv;
+    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet xlsx;
     application/pdf                      pdf;
     application/wasm                     wasm;
     font/woff                             woff;

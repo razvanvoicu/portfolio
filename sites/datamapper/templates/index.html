@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090c12" />
+    <meta
+      name="description"
+      content="Configure reusable spreadsheet transformation templates and convert spreadsheets entirely in your browser."
+    />
+    <title>Data Mapper</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/vendor/blockly_compressed.js"></script>
+    <script src="/vendor/blockly_msg_en.js"></script>
+    <script src="/vendor/javascript_compressed.js"></script>
+    <script src="/vendor/luxon.min.js"></script>
+    <script src="/vendor/xlsx.full.min.js"></script>
+    <script src="/runtime.js" defer></script>
+    <script src="/formula-codegen.js" defer></script>
+    <script src="/mapper.js" defer></script>
+    <script src="/blocks.js" defer></script>
+    <script src="/formula-modal.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <h1>Data <span>Mapper</span></h1>
+          <span class="brand-subtitle">Client-side spreadsheet transformation</span>
+        </div>
+        <a
+          class="about-link"
+          href="https://notes.raz.sg/#data-mapper"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          About
+        </a>
+      </header>
+
+      <nav class="tab-bar" role="tablist" aria-label="Workspace views">
+        <div class="tab-group">
+          <button
+            class="view-tab"
+            id="tab-btn-template"
+            type="button"
+            role="tab"
+            data-tab="template"
+            aria-controls="panel-template"
+            aria-selected="true"
+          >
+            Template
+          </button>
+          <button
+            class="view-tab"
+            id="tab-btn-map"
+            type="button"
+            role="tab"
+            data-tab="map"
+            aria-controls="panel-map"
+            aria-selected="false"
+          >
+            Map
+          </button>
+        </div>
+        <div class="active-template-badge" id="active-template-badge" aria-live="polite"></div>
+      </nav>
+
+      <main class="tab-viewport" id="tab-viewport">
+        <!-- ===================== TEMPLATE TAB ===================== -->
+        <section
+          class="tab-panel"
+          id="panel-template"
+          role="tabpanel"
+          aria-labelledby="tab-btn-template"
+        >
+          <!-- Band 1: Template Management -->
+          <section class="band" aria-labelledby="band-template-title">
+            <div class="band-head">
+              <div>
+                <h2 class="band-title" id="band-template-title">Template</h2>
+                <p class="band-subtitle">
+                  Name, save, or load a transformation template (<code>&lt;name&gt;.tmpl.json</code>).
+                  Only the last active template is cached locally; always save your template files to disk.
+                </p>
+              </div>
+              <div class="band-actions">
+                <button class="btn btn-secondary" id="tmpl-new" type="button">New Template</button>
+                <button class="btn btn-secondary" id="tmpl-load" type="button">Load from Disk…</button>
+                <button class="btn btn-primary" id="tmpl-save" type="button">Save to Disk</button>
+                <input type="file" id="tmpl-file-input" accept=".json,.tmpl.json" hidden />
+              </div>
+            </div>
+
+            <div class="template-meta-row">
+              <div class="field-wrap field-wrap-wide">
+                <label class="field-label" for="tmpl-name">Template name</label>
+                <div class="name-suffix-box">
+                  <input
+                    class="text-input"
+                    id="tmpl-name"
+                    type="text"
+                    placeholder="e.g. payroll-stp"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <span class="name-suffix">.tmpl.json</span>
+                </div>
+                <p class="field-error" id="tmpl-name-error" aria-live="polite" hidden></p>
+              </div>
+              <div class="template-status-box">
+                <span class="field-label">Status</span>
+                <p class="status-text" id="tmpl-status">Ready</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Band 2: Input Spreadsheet Spec -->
+          <section class="band" aria-labelledby="band-input-title">
+            <div class="band-head">
+              <div>
+                <h2 class="band-title" id="band-input-title">Input Spreadsheet Specification</h2>
+                <p class="band-subtitle" id="input-mode-hint">
+                  Define the columns expected in the input spreadsheet and unquoted sample values for live previewing.
+                </p>
+              </div>
+              <div class="band-actions">
+                <button class="btn btn-accent" id="add-input-col" type="button">+ Add Column</button>
+                <div
+                  class="bin-zone"
+                  id="input-bin"
+                  role="region"
+                  aria-label="Drop an input column here to delete it"
+                  title="Drag any input column row here to delete it"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z" />
+                  </svg>
+                  <span>Bin</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-options">
+              <div class="field-wrap field-wrap-num">
+                <label class="field-label" for="opt-ignore-top">Ignore top rows</label>
+                <input
+                  class="text-input text-input-compact"
+                  id="opt-ignore-top"
+                  type="text"
+                  inputmode="numeric"
+                  value="0"
+                  autocomplete="off"
+                />
+                <p class="field-error" id="opt-ignore-top-error" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="field-wrap field-wrap-num">
+                <label class="field-label" for="opt-ignore-bottom">Ignore bottom rows</label>
+                <input
+                  class="text-input text-input-compact"
+                  id="opt-ignore-bottom"
+                  type="text"
+                  inputmode="numeric"
+                  value="0"
+                  autocomplete="off"
+                />
+                <p class="field-error" id="opt-ignore-bottom-error" aria-live="polite" hidden></p>
+              </div>
+
+              <label class="check-option">
+                <input type="checkbox" id="opt-has-header" checked />
+                <span>Input has a header row</span>
+              </label>
+
+              <label class="check-option" id="opt-match-name-wrap">
+                <input type="checkbox" id="opt-match-name" />
+                <span>Match columns by header name <small>(order &amp; extra columns ignored)</small></span>
+              </label>
+            </div>
+
+            <div class="spec-table">
+              <div class="spec-header spec-grid-input" aria-hidden="true">
+                <span></span>
+                <span>#</span>
+                <span>Column Name</span>
+                <span>Type</span>
+                <span>Sample Value</span>
+              </div>
+              <div class="spec-rows" id="input-cols-list"></div>
+            </div>
+          </section>
+
+          <!-- Band 3: Output Spreadsheet Spec -->
+          <section class="band" aria-labelledby="band-output-title">
+            <div class="band-head">
+              <div>
+                <h2 class="band-title" id="band-output-title">Output Spreadsheet Specification</h2>
+                <p class="band-subtitle">
+                  Output columns are always generated in the exact order listed below. Click any Formula field to build an expression with blocks.
+                </p>
+              </div>
+              <div class="band-actions">
+                <button class="btn btn-accent" id="add-output-col" type="button">+ Add Column</button>
+                <div
+                  class="bin-zone"
+                  id="output-bin"
+                  role="region"
+                  aria-label="Drop an output column here to delete it"
+                  title="Drag any output column row here to delete it"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z" />
+                  </svg>
+                  <span>Bin</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-options">
+              <label class="check-option">
+                <input type="checkbox" id="opt-gen-header" checked />
+                <span>Generate header row from output column names</span>
+              </label>
+            </div>
+
+            <div class="spec-table">
+              <div class="spec-header spec-grid-output" aria-hidden="true">
+                <span></span>
+                <span>#</span>
+                <span>Column Name</span>
+                <span>Type</span>
+                <span>Formula (click to edit)</span>
+                <span>Sample Result</span>
+              </div>
+              <div class="spec-rows" id="output-cols-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ===================== MAP TAB ===================== -->
+        <section
+          class="tab-panel"
+          id="panel-map"
+          role="tabpanel"
+          aria-labelledby="tab-btn-map"
+          hidden
+        >
+          <section class="map-controls-grid">
+            <!-- Card 1: Template -->
+            <div class="map-card">
+              <div class="map-card-head">
+                <h2 class="map-card-title">1. Template</h2>
+                <button class="btn btn-secondary btn-sm" id="map-load-tmpl" type="button">
+                  Load .tmpl.json…
+                </button>
+                <input type="file" id="map-tmpl-input" accept=".json,.tmpl.json" hidden />
+              </div>
+              <div class="map-template-summary" id="map-template-summary"></div>
+            </div>
+
+            <!-- Card 2: Input Spreadsheet -->
+            <div class="map-card" id="map-drop-zone">
+              <div class="map-card-head">
+                <h2 class="map-card-title">2. Input Spreadsheet</h2>
+                <button class="btn btn-accent btn-sm" id="map-pick-input" type="button">
+                  Choose File…
+                </button>
+                <input
+                  type="file"
+                  id="map-file-input"
+                  accept=".xlsx,.xls,.ods,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/tab-separated-values"
+                  hidden
+                />
+              </div>
+              <p class="map-file-info" id="map-input-info">
+                Drop or select a single-sheet spreadsheet (.xlsx, .xls, .ods, .csv, .tsv).
+              </p>
+            </div>
+
+            <!-- Card 3: Output Spreadsheet -->
+            <div class="map-card">
+              <div class="map-card-head">
+                <h2 class="map-card-title">3. Output File</h2>
+                <button class="btn btn-primary btn-sm" id="map-save-output" type="button" disabled>
+                  Save
+                </button>
+              </div>
+              <div class="map-output-controls">
+                <div class="field-wrap">
+                  <label class="field-label" for="map-output-name">File name</label>
+                  <input
+                    class="text-input text-input-compact"
+                    id="map-output-name"
+                    type="text"
+                    placeholder="e.g. payroll-output"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <p class="field-error" id="map-output-name-error" aria-live="polite" hidden></p>
+                </div>
+                <div class="field-wrap">
+                  <label class="field-label" for="map-output-type">Format</label>
+                  <select class="select-input select-input-compact" id="map-output-type"></select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Input Preview -->
+          <section class="band preview-band">
+            <div class="preview-head">
+              <div>
+                <h2 class="band-title">Input Preview</h2>
+                <p class="band-subtitle" id="input-preview-meta">
+                  Select an input spreadsheet to inspect its contents. Drag inside the table to pan.
+                </p>
+              </div>
+              <span class="pan-hint">Drag to pan • Scroll H/V</span>
+            </div>
+            <div class="preview-scroller" id="input-preview-scroller" tabindex="0" aria-label="Input spreadsheet preview">
+              <div class="preview-empty">No input spreadsheet loaded yet.</div>
+            </div>
+          </section>
+
+          <!-- Output Preview -->
+          <section class="band preview-band">
+            <div class="preview-head">
+              <div>
+                <h2 class="band-title">Output Preview</h2>
+                <p class="band-subtitle" id="output-preview-meta">
+                  Computed output rows appear here automatically once a template and compliant input file are loaded.
+                </p>
+              </div>
+              <span class="pan-hint">Drag to pan • Scroll H/V</span>
+            </div>
+            <div class="preview-scroller" id="output-preview-scroller" tabindex="0" aria-label="Output spreadsheet preview">
+              <div class="preview-empty">Load a valid template and input spreadsheet to see the mapped output.</div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================== FORMULA EDITOR MODAL ===================== -->
+    <div
+      class="fm-backdrop"
+      id="formula-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="fm-title"
+      hidden
+    >
+      <div class="fm-dialog">
+        <header class="fm-header">
+          <div>
+            <h2 class="fm-title" id="fm-title">Edit Formula</h2>
+            <p class="fm-subtitle" id="fm-subtitle"></p>
+          </div>
+          <div class="fm-header-actions">
+            <button class="btn btn-secondary btn-sm" id="fm-clear" type="button">Clear</button>
+            <button class="btn btn-secondary btn-sm" id="fm-cancel" type="button">Cancel</button>
+            <button class="btn btn-primary btn-sm" id="fm-done" type="button">Apply Formula</button>
+          </div>
+        </header>
+
+        <nav class="fm-palette" id="fm-palette" aria-label="Formula blocks">
+          <div class="fm-tabs" id="fm-palette-tabs" role="tablist"></div>
+          <div class="fm-items" id="fm-palette-items"></div>
+        </nav>
+
+        <section class="fm-vars" id="fm-vars" aria-label="Input columns and sample values">
+          <span class="fm-vars-label">Input Columns</span>
+          <div class="fm-vars-list" id="fm-vars-list" data-empty="No named input columns yet."></div>
+        </section>
+
+        <section class="fm-workbench">
+          <div class="fm-editor" id="fm-editor">
+            <div id="fm-blockly"></div>
+          </div>
+          <div class="fm-dock">
+            <button class="fm-tool" id="fm-undo" type="button" aria-label="Undo" title="Undo">&#8630;</button>
+            <button class="fm-tool" id="fm-redo" type="button" aria-label="Redo" title="Redo">&#8631;</button>
+            <div class="fm-stash" id="fm-stash">
+              <span class="fm-stash-label">Stash</span>
+              <div class="fm-chips" id="fm-stash-chips" data-empty="Drop a block here to keep it for reuse"></div>
+            </div>
+            <button class="fm-trash" id="fm-trash" type="button" aria-label="Trash" title="Drop a block here to delete it">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <footer class="fm-preview">
+          <div class="fm-preview-row">
+            <span class="fm-preview-label">Formula</span>
+            <code class="fm-preview-formula" id="fm-preview-formula">—</code>
+          </div>
+          <div class="fm-preview-row">
+            <span class="fm-preview-label">Preview</span>
+            <span class="fm-preview-result" id="fm-preview-result"></span>
+          </div>
+          <p class="fm-preview-note" id="fm-preview-note" aria-live="polite"></p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ===================== ERROR POPUP MODAL ===================== -->
+    <div
+      class="err-backdrop"
+      id="error-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="err-modal-title"
+      hidden
+    >
+      <div class="err-dialog">
+        <header class="err-header">
+          <h2 class="err-title" id="err-modal-title">Spreadsheet Validation Error</h2>
+          <button class="err-close" id="err-modal-close" type="button" aria-label="Close">×</button>
+        </header>
+        <p class="err-summary" id="err-modal-summary"></p>
+        <ul class="err-list" id="err-modal-list"></ul>
+        <footer class="err-footer">
+          <button class="btn btn-primary" id="err-modal-ok" type="button">OK</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Floating Date Picker Popover (for Input Spec date sample values) -->
+    <div class="cal-popover" id="cal-popover" hidden></div>
+
+    <!-- Toast notifications -->
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>
