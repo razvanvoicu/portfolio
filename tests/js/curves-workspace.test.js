@@ -157,3 +157,19 @@ test('sweep morph tracks source dependencies and validates sweep animation setti
  const bad=structuredClone(incoming);bad.animations.sweep.duration='0.1';assert.throws(()=>Workspace.validate({format:'curves-workspace',version:1,workspace:bad}),/animation settings/);
  const badEps=structuredClone(incoming);badEps.animations.sweep.epsilon=1.5;assert.throws(()=>Workspace.validate({format:'curves-workspace',version:1,workspace:badEps}),/animation settings/);
 });
+test('curves index.html loads luxon and runtime before jsformula so browser imports work without require',()=>{
+ const fs=require('node:fs'), vm=require('node:vm');
+ const html=fs.readFileSync('sites/curves/templates/index.html','utf8');
+ const luxonIdx=html.indexOf('/formula/vendor/luxon.min.js');
+ const runtimeIdx=html.indexOf('/formula/runtime.js');
+ const jsfIdx=html.indexOf('/formula/jsformula.js');
+ assert.ok(luxonIdx>=0 && runtimeIdx>luxonIdx && jsfIdx>runtimeIdx);
+ const ctx=vm.createContext({});
+ vm.runInContext(fs.readFileSync('sites/formulas/static/vendor/luxon.min.js','utf8'),ctx);
+ vm.runInContext(fs.readFileSync('sites/formulas/static/runtime.js','utf8'),ctx);
+ vm.runInContext(fs.readFileSync('sites/formulas/static/jsformula.js','utf8'),ctx);
+ vm.runInContext(fs.readFileSync('sites/curves/static/curve-formula.js','utf8'),ctx);
+ vm.runInContext(fs.readFileSync('sites/curves/static/workspace.js','utf8'),ctx);
+ assert.equal(vm.runInContext('typeof JsFormula.compile',ctx),'function');
+ assert.doesNotThrow(()=>vm.runInContext(`CurveWorkspace.validate(${JSON.stringify(file)})`,ctx));
+});
