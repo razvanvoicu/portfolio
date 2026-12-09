@@ -5,6 +5,7 @@ import {
   carMetrics,
   sanitizeCarConfig,
   sanitizeParkingTolerance,
+  worldToLocal,
 } from './physics.mjs';
 import {
   PUZZLES_PER_DIFFICULTY,
@@ -13,7 +14,14 @@ import {
   randomSeed,
 } from './generator.mjs';
 import { STATIC_LEVEL_COUNT, getStaticLevel } from './static-levels.mjs';
-import { renderGame } from './renderer.mjs';
+import {
+  computeGrabDragMeters,
+  computeSteerDragDelta,
+  computeViewport,
+  isPointInCarContour,
+  renderGame,
+  screenToWorld,
+} from './renderer.mjs';
 import { GameState } from './game-state.mjs';
 import { SoundEffects } from './audio.mjs';
 import {
@@ -121,6 +129,8 @@ let solveSpeed = 1;
 let solveTickFn = null;
 let showCompletedInStatus = false;
 let pendingCarChangeOnClose = false;
+let activeGesture = null;
+let dragDrawRaf = null;
 
 const sound = new SoundEffects(uiPrefs.soundEnabled);
 
@@ -329,6 +339,7 @@ function flushRecordingIfActive() {
 
 function loadLevelIntoGame(level, { restoreState = null, markCompletedInBar = false, persist = true } = {}) {
   cancelSolve();
+  cancelCanvasGesture();
   clearSuccessBanner();
   flushRecordingIfActive();
 
@@ -983,6 +994,7 @@ function finishSolveAsRevealed() {
 
 function startSolveCurrentLevel() {
   if (solving || anyDialogOpen()) return;
+  cancelCanvasGesture();
   const solution = resolveSolutionForLevel(game.level);
   if (!solution) {
     showToast('Solution unavailable for this level.', 2600);
@@ -1113,6 +1125,204 @@ bindAcceleratingButton(btnLeft, (mult) => handleSteer(-mult));
 bindAcceleratingButton(btnRight, (mult) => handleSteer(mult));
 bindAcceleratingButton(btnGo, (mult) => handleMoveStep(mult));
 btnDir.addEventListener('click', () => { btnDir.blur(); handleToggleDirection(); });
+
+// --- Canvas Touch / Drag Gestures ---
+// Drag starting outside the car contour => steer (swivel follows drag & trajectory curvature).
+// Drag starting inside the car contour  => move car along trajectory (selected direction only).
+// Uses pure Pointer Events with setPointerCapture + CSS touch-action: none (no touchstart/touchmove
+// preventDefault() cross-API conflicts on Windows touchscreens) and rAF-coalesced redraws.
+const STEER_DRAG_PX_PER_STEP = 3.0;
+
+function scheduleDragDraw() {
+  if (dragDrawRaf !== null) return;
+  dragDrawRaf = requestAnimationFrame(() => {
+    dragDrawRaf = null;
+    draw();
+  });
+}
+
+function cancelCanvasGesture() {
+  if (dragDrawRaf !== null) {
+    cancelAnimationFrame(dragDrawRaf);
+    dragDrawRaf = null;
+    draw();
+  }
+  if (activeGesture) {
+    if (activeGesture.dirty) {
+      persistSessionNow();
+    }
+    try {
+      if (canvas.hasPointerCapture?.(activeGesture.pointerId)) {
+        canvas.releasePointerCapture(activeGesture.pointerId);
+      }
+    } catch {}
+  }
+  activeGesture = null;
+}
+
+function getCanvasViewport() {
+  const cssW = canvas.clientWidth || 800;
+  const cssH = canvas.clientHeight || 450;
+  return computeViewport(cssW, cssH, game.level.world);
+}
+
+// Suppress browser long-press context menu on the canvas.
+canvas.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+});
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (anyDialogOpen() || game.isFinished() || solving) return;
+
+  // If a previous touch didn't fire pointerup cleanly, finish it before starting the new touch.
+  if (activeGesture) {
+    cancelCanvasGesture();
+  }
+
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left;
+  const sy = e.clientY - rect.top;
+  const vp = getCanvasViewport();
+  const worldPt = screenToWorld(sx, sy, vp);
+  const insideCar = isPointInCarContour(worldPt.x, worldPt.y, game.pose, game.carConfig);
+
+  activeGesture = {
+    pointerId: e.pointerId,
+    mode: insideCar ? 'move' : 'steer',
+    lastX: sx,
+    lastY: sy,
+    grabLocal: insideCar ? worldToLocal(game.pose, worldPt.x, worldPt.y) : null,
+    steerAccumPx: 0,
+    moveAccumMeters: 0,
+    dirty: false,
+  };
+  try {
+    canvas.setPointerCapture(e.pointerId);
+  } catch {}
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+  if (anyDialogOpen() || game.isFinished() || solving) {
+    cancelCanvasGesture();
+    return;
+  }
+
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left;
+  const sy = e.clientY - rect.top;
+  const dx = sx - activeGesture.lastX;
+  const dy = sy - activeGesture.lastY;
+  activeGesture.lastX = sx;
+  activeGesture.lastY = sy;
+
+  if (dx === 0 && dy === 0) return;
+  const vp = getCanvasViewport();
+
+  if (activeGesture.mode === 'steer') {
+    const projPx = computeSteerDragDelta(dx, dy, game.pose, vp);
+    activeGesture.steerAccumPx += projPx;
+    const clicks = Math.trunc(activeGesture.steerAccumPx / STEER_DRAG_PX_PER_STEP);
+    if (clicks !== 0) {
+      activeGesture.steerAccumPx -= clicks * STEER_DRAG_PX_PER_STEP;
+      const res = game.steer(clicks);
+      if (res.collided) {
+        sound.playBump();
+        showToast('Wheel blocked by obstacle', 1500);
+        activeGesture.steerAccumPx = 0;
+      } else if (!res.changed) {
+        activeGesture.steerAccumPx = 0;
+      }
+      if (res.changed || res.collided) {
+        activeGesture.dirty = true;
+        recorder.recordMove({
+          action: clicks < 0 ? 'steer-left' : 'steer-right',
+          direction: game.direction,
+          steerDeg: game.steerDeg,
+          pose: game.pose,
+          moved: res.changed,
+          collided: res.collided,
+          tokens: game.tokens,
+          directionChanges: game.directionChanges,
+        });
+        scheduleDragDraw();
+      }
+      if (res.completed) {
+        activeGesture.dirty = false;
+        persistSessionNow();
+        cancelCanvasGesture();
+        handleLevelCompleted();
+      }
+    }
+  } else if (activeGesture.mode === 'move') {
+    const { alongMeters, stepMeters } = computeGrabDragMeters(
+      dx,
+      dy,
+      activeGesture.grabLocal,
+      game.pose,
+      game.steerDeg,
+      game.direction,
+      game.carConfig,
+      vp
+    );
+    // Only move in the currently selected direction; dragging opposite does nothing.
+    if (alongMeters > 0) {
+      activeGesture.moveAccumMeters += alongMeters;
+      let movedAny = false;
+      let lastRes = null;
+      let stepsDone = 0;
+      while (activeGesture.moveAccumMeters >= stepMeters && stepsDone < 24) {
+        activeGesture.moveAccumMeters -= stepMeters;
+        stepsDone += 1;
+        lastRes = game.stepMove();
+        recorder.recordMove({
+          action: 'move',
+          direction: game.direction,
+          steerDeg: game.steerDeg,
+          pose: game.pose,
+          moved: lastRes.moved,
+          collided: lastRes.collided,
+          tokens: game.tokens,
+          directionChanges: game.directionChanges,
+        });
+        if (lastRes.moved) movedAny = true;
+        if (lastRes.collided || lastRes.completed) {
+          activeGesture.moveAccumMeters = 0;
+          break;
+        }
+      }
+
+      if (lastRes?.collided) {
+        sound.playBump();
+        const partLabel = lastRes.hit?.partId && lastRes.hit.partId !== 'body'
+          ? `Wheel (${lastRes.hit.partId}) hit obstacle`
+          : 'Car hit obstacle';
+        showToast(`${partLabel} — steer or reverse`, 1500);
+      }
+
+      if (movedAny || lastRes?.collided) {
+        activeGesture.dirty = true;
+        scheduleDragDraw();
+      }
+
+      if (lastRes?.completed) {
+        activeGesture.dirty = false;
+        persistSessionNow();
+        cancelCanvasGesture();
+        handleLevelCompleted();
+      }
+    }
+  }
+});
+
+function endCanvasGesture(e) {
+  if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+  cancelCanvasGesture();
+}
+
+canvas.addEventListener('pointerup', endCanvasGesture);
+canvas.addEventListener('pointercancel', endCanvasGesture);
 
 window.addEventListener('keydown', (e) => {
   if (anyDialogOpen()) return;

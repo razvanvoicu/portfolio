@@ -12,7 +12,8 @@ function loadMods() {
       import('../../sites/parkingskill/static/game-state.mjs'),
       import('../../sites/parkingskill/static/storage.mjs'),
       import('../../sites/parkingskill/static/recording.mjs'),
-    ]).then(([physics, geometry, generator, staticLevels, gameState, storage, recording]) => ({
+      import('../../sites/parkingskill/static/renderer.mjs'),
+    ]).then(([physics, geometry, generator, staticLevels, gameState, storage, recording, renderer]) => ({
       ...physics,
       ...geometry,
       ...generator,
@@ -20,6 +21,7 @@ function loadMods() {
       ...gameState,
       ...storage,
       ...recording,
+      ...renderer,
     }));
   }
   return modsPromise;
@@ -590,4 +592,103 @@ test('clearAllSavedData wipes levels, session, and performance while preserving 
   assert.deepEqual(loadPerformanceMap(storage), {});
   assert.equal(loadCarConfig(storage).length, 4.8);
   assert.equal(loadUiPrefs(storage).theme, 'dark');
+});
+
+test('spotLabelRotation keeps PARK HERE strictly upright in both landscape and portrait across all 50 static levels', async () => {
+  const { STATIC_LEVEL_COUNT, getStaticLevel, spotLabelRotation } = await loadMods();
+
+  const checkAngle = (spotAngle, rotated, label) => {
+    const flip = spotLabelRotation(spotAngle, rotated);
+    const finalScreen = spotAngle + (rotated ? Math.PI / 2 : 0) + flip;
+    const norm = Math.atan2(Math.sin(finalScreen), Math.cos(finalScreen));
+    assert.ok(
+      norm >= -Math.PI / 2 - 2e-3 && norm < Math.PI / 2 - 1e-4,
+      `${label} (rotated=${rotated}): expected upright angle in [-pi/2, pi/2), got ${(norm * 180 / Math.PI).toFixed(2)} deg`
+    );
+  };
+
+  for (let i = 1; i <= STATIC_LEVEL_COUNT; i++) {
+    const lvl = getStaticLevel(i);
+    checkAngle(lvl.spot.angle, false, `Level ${i}`);
+    checkAngle(lvl.spot.angle, true, `Level ${i}`);
+  }
+  for (const a of [0, Math.PI, -Math.PI, Math.PI / 2, -Math.PI / 2, 1.5708, -1.5708, (3 * Math.PI) / 4, -(3 * Math.PI) / 4]) {
+    checkAngle(a, false, `Angle ${a}`);
+    checkAngle(a, true, `Angle ${a}`);
+  }
+});
+
+test('touch gesture helpers handle car hit-testing, orientation-aware steering drag, and grabbed-point single-direction car drag', async () => {
+  const {
+    DEFAULT_CAR_CONFIG,
+    MOVE_STEP_M,
+    advancePose,
+    localToWorld,
+    computeViewport,
+    screenToWorld,
+    isPointInCarContour,
+    computeSteerDragDelta,
+    computeGrabDragMeters,
+  } = await loadMods();
+
+  const world = { width: 24, height: 13.5 };
+  const vpLand = computeViewport(1280, 720, world);
+  const vpPort = computeViewport(390, 780, world);
+  assert.equal(vpLand.rotated, false);
+  assert.equal(vpPort.rotated, true);
+
+  // Car hit-testing inside vs outside contour
+  const poseCenter = { x: 10, y: 6, theta: 0 };
+  assert.equal(isPointInCarContour(11.2, 6.0, poseCenter, DEFAULT_CAR_CONFIG), true);
+  assert.equal(isPointInCarContour(2.0, 2.0, poseCenter, DEFAULT_CAR_CONFIG), false);
+
+  // Screen-to-world round-trip in portrait-rotated viewport
+  const pWorld = screenToWorld(vpPort.offsetX + (world.height - 6) * vpPort.scale, vpPort.offsetY + 10 * vpPort.scale, vpPort);
+  assert.ok(Math.abs(pWorld.x - 10) < 1e-6);
+  assert.ok(Math.abs(pWorld.y - 6) < 1e-6);
+
+  // Steering drag: car facing UP on landscape screen (theta = -pi/2) -> drag RIGHT steers RIGHT (+), drag LEFT steers LEFT (-)
+  const poseUp = { x: 10, y: 6, theta: -Math.PI / 2 };
+  assert.ok(computeSteerDragDelta(30, 0, poseUp, vpLand) > 29);
+  assert.ok(computeSteerDragDelta(-30, 0, poseUp, vpLand) < -29);
+
+  // Steering drag: car UPSIDE-DOWN on landscape screen (theta = +pi/2) -> drag LEFT steers RIGHT (+) so trajectory follows drag!
+  const poseDown = { x: 10, y: 6, theta: Math.PI / 2 };
+  assert.ok(computeSteerDragDelta(-30, 0, poseDown, vpLand) > 29);
+  assert.ok(computeSteerDragDelta(30, 0, poseDown, vpLand) < -29);
+
+  // Steering drag on portrait phone: Level 1 car (theta = 0) is rotated 90 deg CW -> faces DOWN (upside-down on phone!)
+  assert.ok(computeSteerDragDelta(-30, 0, poseCenter, vpPort) > 29);
+  assert.ok(computeSteerDragDelta(30, 0, poseCenter, vpPort) < -29);
+
+  // Grabbed-point drag along straight path: FWD advances right, ignores left; REV advances left, ignores right
+  const grabHood = { x: 2.5, y: 0 };
+  const fwdRight = computeGrabDragMeters(50, 0, grabHood, poseCenter, 0, 1, DEFAULT_CAR_CONFIG, vpLand);
+  const fwdLeft = computeGrabDragMeters(-50, 0, grabHood, poseCenter, 0, 1, DEFAULT_CAR_CONFIG, vpLand);
+  assert.ok(fwdRight.alongMeters > 0.5 && fwdLeft.alongMeters < -0.5);
+
+  const revLeft = computeGrabDragMeters(-50, 0, grabHood, poseCenter, 0, -1, DEFAULT_CAR_CONFIG, vpLand);
+  const revRight = computeGrabDragMeters(50, 0, grabHood, poseCenter, 0, -1, DEFAULT_CAR_CONFIG, vpLand);
+  assert.ok(revLeft.alongMeters > 0.5 && revRight.alongMeters < -0.5);
+
+  // Curved full-lock drag: dragging the hood incrementally along a 30-deg turn tracks 1:1 without stopping mid-drag
+  let curPose = { ...poseCenter };
+  let prevPt = localToWorld(curPose, grabHood.x, grabHood.y);
+  let accum = 0;
+  let totalSteps = 0;
+  for (let i = 1; i <= 30; i++) {
+    const idealPose = advancePose(poseCenter, 30, i * MOVE_STEP_M, DEFAULT_CAR_CONFIG);
+    const idealPt = localToWorld(idealPose, grabHood.x, grabHood.y);
+    const dxScr = (idealPt.x - prevPt.x) * vpLand.scale;
+    const dyScr = (idealPt.y - prevPt.y) * vpLand.scale;
+    prevPt = idealPt;
+    const { alongMeters, stepMeters } = computeGrabDragMeters(dxScr, dyScr, grabHood, curPose, 30, 1, DEFAULT_CAR_CONFIG, vpLand);
+    if (alongMeters > 0) accum += alongMeters;
+    while (accum >= stepMeters) {
+      accum -= stepMeters;
+      curPose = advancePose(curPose, 30, MOVE_STEP_M, DEFAULT_CAR_CONFIG);
+      totalSteps++;
+    }
+  }
+  assert.ok(totalSteps >= 29 && totalSteps <= 31, `Expected ~30 curved steps, got ${totalSteps}`);
 });

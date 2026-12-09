@@ -12,7 +12,15 @@
  * - Optional swept-path breadcrumb trail behind the car.
  */
 
-import { ackermannState, advancePose, extremeTrajectories } from './physics.mjs';
+import {
+  MOVE_STEP_M,
+  ackermannState,
+  advancePose,
+  carMetrics,
+  extremeTrajectories,
+  localToWorld,
+  worldToLocal,
+} from './physics.mjs';
 import { findFirstCollisionAlongArc, getParkingAlignmentHint } from './geometry.mjs';
 
 const THEMES = {
@@ -110,6 +118,83 @@ function worldToScreen(wx, wy, vp) {
   };
 }
 
+export function screenToWorld(sx, sy, vp) {
+  if (!vp.rotated) {
+    return {
+      x: (sx - vp.offsetX) / vp.scale,
+      y: (sy - vp.offsetY) / vp.scale,
+    };
+  }
+  return {
+    x: (sy - vp.offsetY) / vp.scale,
+    y: vp.world.height - (sx - vp.offsetX) / vp.scale,
+  };
+}
+
+export function screenDeltaToWorld(dx, dy, vp) {
+  if (!vp.rotated) {
+    return { x: dx / vp.scale, y: dy / vp.scale };
+  }
+  return { x: dy / vp.scale, y: -dx / vp.scale };
+}
+
+/**
+ * Extra local rotation (0 or Math.PI) applied to the "PARK HERE" text inside
+ * drawParkingSpot so that its final on-screen angle always stays upright in
+ * [-pi/2, pi/2) in both landscape and 90-deg rotated portrait modes.
+ */
+export function spotLabelRotation(spotAngle, rotated = false) {
+  const screenAngle = spotAngle + (rotated ? Math.PI / 2 : 0);
+  const normScreen = Math.atan2(Math.sin(screenAngle), Math.cos(screenAngle));
+  return normScreen > Math.PI / 2 - 1e-3 || normScreen < -Math.PI / 2 - 1e-3 ? Math.PI : 0;
+}
+
+/**
+ * Hit-test whether a world-space point lies within the car's contour
+ * (padded slightly for comfortable finger grabs on touch screens).
+ */
+export function isPointInCarContour(wx, wy, pose, carConfig, pad = 0.65) {
+  const metrics = carMetrics(carConfig);
+  const local = worldToLocal(pose, wx, wy);
+  return (
+    local.x >= metrics.xMin - pad &&
+    local.x <= metrics.xMax + pad &&
+    Math.abs(local.y) <= metrics.halfWidth + pad
+  );
+}
+
+/**
+ * Project a screen-space drag delta onto the car's on-screen right-hand vector
+ * (the direction front wheels swivel and trajectories curve when steerDeg increases).
+ * Positive result => steer right (+); negative result => steer left (-).
+ */
+export function computeSteerDragDelta(dxScreen, dyScreen, pose, vp) {
+  const rWorldX = -Math.sin(pose.theta);
+  const rWorldY = Math.cos(pose.theta);
+  const rx = vp.rotated ? -rWorldY : rWorldX;
+  const ry = vp.rotated ? rWorldX : rWorldY;
+  return dxScreen * rx + dyScreen * ry;
+}
+
+/**
+ * Project an incremental screen-space drag delta onto the exact 1-step Ackermann
+ * displacement vector of the grabbed local point on the car in the selected travel
+ * direction (+1 forward / -1 reverse).
+ * Returns { alongMeters, stepMeters } where alongMeters > 0 advances the car 1:1
+ * with the finger along straight or curved arcs, and <= 0 is ignored.
+ */
+export function computeGrabDragMeters(dxScreen, dyScreen, grabLocal, pose, steerDeg, direction, carConfig, vp) {
+  const curPt = localToWorld(pose, grabLocal.x, grabLocal.y);
+  const nextPose = advancePose(pose, steerDeg, direction * MOVE_STEP_M, carConfig);
+  const nextPt = localToWorld(nextPose, grabLocal.x, grabLocal.y);
+  const vx = nextPt.x - curPt.x;
+  const vy = nextPt.y - curPt.y;
+  const stepMeters = Math.hypot(vx, vy) || MOVE_STEP_M;
+  const dw = screenDeltaToWorld(dxScreen, dyScreen, vp);
+  const alongMeters = (dw.x * vx + dw.y * vy) / stepMeters;
+  return { alongMeters, stepMeters };
+}
+
 function drawPolygon(ctx, points) {
   if (!points.length) return;
   ctx.beginPath();
@@ -174,10 +259,11 @@ function drawParkingSpot(ctx, spot, parked, vp, theme) {
   ctx.strokeStyle = parked ? '#86efac' : theme.spotStroke;
   ctx.strokeRect(-hl + inset, -hw + inset, spot.length - strokeW, spot.width - strokeW);
 
-  // Keep "PARK HERE" readable and gently faded when the car is parked inside so it doesn't clash.
-  const normA = Math.atan2(Math.sin(spot.angle), Math.cos(spot.angle));
-  if (normA > Math.PI / 2 || normA < -Math.PI / 2) {
-    ctx.rotate(Math.PI);
+  // Keep "PARK HERE" upright in both landscape and rotated portrait views,
+  // and gently faded when the car is parked inside so it doesn't clash.
+  const labelFlip = spotLabelRotation(spot.angle, vp.rotated);
+  if (labelFlip) {
+    ctx.rotate(labelFlip);
   }
   const fontSize = Math.min(spot.width * 0.34, spot.length * 0.17);
   ctx.fillStyle = theme.spotText;
