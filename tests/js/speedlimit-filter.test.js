@@ -81,17 +81,70 @@ test('a corner recheck cannot confirm the candidate using the same passed sign',
   assert.equal(t.limit,80);assert.equal(t.candidate.limit,50);
 });
 
-test('mapped limits clear pending candidates; a stored fallback can become a candidate at coverage end',async()=>{
+test('mapped limits follow sign candidate rules without extra weight and clear stale road source on exit',async()=>{
   const [{},{CONFIG}]=await modules;
   const {RoadDriveTracker}=await import('../../sites/speedlimit/static/roads.mjs');
   const features=[[0,80,1,[point(0,-200),point(0,0)]],[0,null,2,[point(0,0),point(0,200)]],[0,60,3,[point(0,200),point(0,400)]]];
   const t=new RoadDriveTracker([sign(-100,50,1)],CONFIG,[],features,[['A','Road A']]);
-  for(let y=-150;y<=0;y+=10)t.update(point(0,y));
-  assert.equal(t.limit,80);assert.equal(t.candidate,null);
+  for(let y=-150;y<=-120;y+=10)t.update(point(0,y));
+  // From default 50, mapped 80 (>=20 diff) becomes a candidate rather than overriding silently.
+  assert.equal(t.limit,50);assert.equal(t.candidate.limit,80);assert.equal(t.candidate.kind,'road');
+  assert.equal(t.acceptCandidate(),true);
+  assert.equal(t.limit,80);assert.equal(t.sign.kind,'road');assert.equal(t.candidate,null);
+  // Passing a 50 sign while on mapped 80 proposes 50 as a candidate immediately.
+  for(let y=-110;y<=0;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.candidate.limit,50);assert.equal(t.candidate.id,1);
+  // Leaving mapped coverage clears the stale mapped-road source while keeping the candidate tappable.
   for(let y=10;y<=100;y+=10)t.update(point(0,y));
-  assert.equal(t.limit,80);assert.equal(t.candidate.limit,50,'fallback is offered without silently changing the actual limit');
+  assert.equal(t.limit,80);assert.equal(t.sign,null);assert.equal(t.candidate.limit,50);
+  // Entering mapped 60 replaces the 50 candidate with 60 (third value).
   for(let y=110;y<=250;y+=10)t.update(point(0,y));
-  assert.equal(t.limit,60);assert.equal(t.candidate,null);
+  assert.equal(t.limit,80);assert.equal(t.candidate.limit,60);assert.equal(t.candidate.kind,'road');
+});
+
+test('parallel mapped 70 road proposes candidate without overriding active 80 sign or self-confirming on flicker',async()=>{
+  const [{},{CONFIG}]=await modules;
+  const {RoadDriveTracker}=await import('../../sites/speedlimit/static/roads.mjs');
+  const features=[
+    [0,null,1,[point(0,-200),point(0,20)]],
+    [1,70,2,[point(0,20),point(0,120)]],
+    [0,null,3,[point(0,120),point(0,160)]],
+    [1,70,4,[point(0,160),point(0,240)]],
+    [0,null,5,[point(0,240),point(0,400)]],
+  ];
+  const t=new RoadDriveTracker([sign(-100,80,1),sign(300,80,2)],{...CONFIG,defaultLimitKph:80},[],features,[['PIE','PIE'],['WHI','Whitley Road']]);
+  for(let y=-150;y<=0;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.sign.id,1);assert.equal(t.candidate,null);
+  // Entering mapped Whitley 70 offers 70 as a candidate while keeping 80 active.
+  for(let y=10;y<=100;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.sign.id,1);assert.equal(t.candidate.limit,70);assert.equal(t.candidate.kind,'road');
+  // Flickering back onto PIE and onto Whitley 70 again must not self-confirm 70.
+  for(let y=110;y<=230;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.candidate.limit,70);
+  // Passing the next 80 sign on PIE dismisses the 70 candidate.
+  for(let y=240;y<=350;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.sign.id,2);assert.equal(t.candidate,null);
+});
+
+test('fallback-exit bug: unaccepted stray sign does not overwrite fallbackSign and leaving mapped road clears road source',async()=>{
+  const [{},{CONFIG}]=await modules;
+  const {RoadDriveTracker}=await import('../../sites/speedlimit/static/roads.mjs');
+  const features=[
+    [0,null,1,[point(0,-200),point(0,0)]],
+    [1,70,2,[point(0,0),point(0,100)]],
+    [0,null,3,[point(0,100),point(0,300)]],
+  ];
+  // Active 80 sign, then stray 40 ramp sign (candidate only), then mapped 70, then back to unmapped.
+  const t=new RoadDriveTracker([sign(-150,80,1),sign(-60,40,2)],{...CONFIG,defaultLimitKph:80},[],features,[['PIE','PIE'],['WHI','Whitley Road']]);
+  for(let y=-180;y<=-10;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.candidate.limit,40);assert.equal(t.fallbackSign.id,1);
+  // Touching mapped 70 replaces the 40 candidate with 70; if user accepts 70 and later exits coverage, fallback restores accepted 80 (not stray 40).
+  for(let y=0;y<=40;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.candidate.limit,70);
+  t.acceptCandidate();
+  assert.equal(t.limit,70);assert.equal(t.sign.kind,'road');assert.equal(t.fallbackSign.id,1);
+  for(let y=50;y<=140;y+=10)t.update(point(0,y));
+  assert.equal(t.limit,80);assert.equal(t.sign.id,1);assert.notEqual(t.sign.kind,'road');
 });
 
 test('explicit school entry clears candidates and restores the actual limit on exit',async()=>{

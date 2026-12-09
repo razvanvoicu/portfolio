@@ -36,11 +36,16 @@ Approved runtime rules (all driving thresholds are in static/config.mjs):
   either direction. Compare distinct road identities by nearest eligible segment.
 - If different roads are within 10 m of the best distance, retain the previous
   road only if it remains eligible; otherwise label the match uncertain.
-- Use the mapped statutory limit only for that matched line part. Uncertain or
-  unresolved stretches use the last qualifying sign, including a sign passed
-  while displaying a mapped limit. The candidate-confirmation rules below apply
-  when the fallback differs from the active limit. If no qualifying sign is
-  retained, use the 50 km/h default.
+- Mapped statutory limits are evaluated on the same level as ordinary speed
+  limit signs, with no extra weight. Entering a mapped road emits its limit once
+  (not on every fix), and ordinary speed signs remain active while on a mapped
+  road. When a non-default limit is already active, a differing mapped road limit
+  becomes a tappable candidate rather than silently overriding the active limit,
+  and a mapped road never self-confirms its own candidate on GPS flicker. When
+  leaving mapped coverage while a mapped limit is active, the tracker restores
+  the last accepted sign (or the 50 km/h default) and clears the stale
+  `mapped-road` source. Unaccepted candidate signs never overwrite the retained
+  fallback sign.
 - School-zone entry/end behavior takes precedence and retains the agreed saved
   pre-zone limit. GPS fixes below the existing movement threshold preserve the
   road/heading history while stopped.
@@ -119,6 +124,12 @@ before the West Coast Way split and overhead pedestrian bridge) is updated from
 location; the source position (1.3127019, 103.7618491) and 315.57872557-degree
 traffic-flow bearing are preserved.
 
+On the user's instruction (2026-12-09), westbound PIE records 55855 and 55856
+near Aljunied Road / Jalan Kolam Ayer (1.32080, 103.88140 and 1.32058, 103.88145,
+bearing 246.04 degrees) are updated from 70 to 80 km/h. PIE carries only 80 and
+90 km/h limits, matching the opposite eastbound 80 km/h records 52331, 52332,
+101605 and 101699.
+
 After editing corrections, run `python scripts/speedlimit_data.py` using the
 cached downloads (or add `--download` to refresh), then rebuild the repository.
 
@@ -170,10 +181,11 @@ candidate. From 50/80, an 80 sign gives 80/50, and another 80 clears the candida
 A third value replaces the candidate without changing the active limit.
 Encounter expiry and turns do not dismiss a pending
 candidate or change its active limit, and a turn does not rearm previously
-handled signs while a candidate is pending. Mapped limits and explicit school
-zones take precedence and clear pending candidates. Stop/Start clears state.
-An ordinary sign encountered under a mapped limit is retained for fallback;
-when coverage ends, a difference of at least 20 km/h becomes a candidate.
+handled signs while a candidate is pending. Explicit school zones take
+precedence and clear pending candidates; mapped limits participate in the same
+candidate flow as ordinary signs. Stop/Start clears state.
+When mapped coverage ends while a mapped limit is active, the last accepted sign
+(or default 50 km/h) is restored without leaving a stale mapped-road limit.
 Recorded fixes include the active limit and optional candidate limit/sign ID;
 the backend continues accepting pending uploads from older versions.
 

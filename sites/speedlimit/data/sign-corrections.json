@@ -98,6 +98,22 @@
       "sign": [103.7618491, 1.3127019, 50, 315.57872557, 68377],
       "reason": "The sign on the westbound AYE exit slip road toward Clementi Avenue 6 / PIE (before the West Coast Way split and overhead pedestrian bridge) shows 50 km/h, rather than the inventory's 70 km/h. Preserve the source position and traffic-flow bearing.",
       "evidence": "User supplied a Google Maps Street View image on 2026-11-27 showing the 50 km/h sign on the left of the westbound AYE exit slip road just before the West Coast Way / Clementi Ave 6 / PIE gore sign and pedestrian bridge lift. The user's 2026-11-26 trip (fix 1080) passed within 0.6 m of source record 68377 (1.3127019, 103.7618491, bearing 315.57872557 degrees)."
+    },
+    {
+      "operation": "update",
+      "id": 55855,
+      "expected": [103.8814007, 1.3207962, 70, 246.03751103, 55855],
+      "sign": [103.8814007, 1.3207962, 80, 246.03751103, 55855],
+      "reason": "Correct the westbound PIE inventory limit near Aljunied Road / Jalan Kolam Ayer from 70 to 80 km/h, retaining the source position and traffic-flow bearing.",
+      "evidence": "User confirmed on 2026-12-09 that PIE has only 80 and 90 km/h limits and no 70 km/h signs. Source records 55855 and 55856 form a westbound pair at (1.32080, 103.88140) and (1.32058, 103.88145) with bearing 246.04 degrees, directly opposite eastbound 80 km/h PIE records 52331, 52332, 101605, and 101699."
+    },
+    {
+      "operation": "update",
+      "id": 55856,
+      "expected": [103.881448, 1.3205785, 70, 246.03751103, 55856],
+      "sign": [103.881448, 1.3205785, 80, 246.03751103, 55856],
+      "reason": "Correct the westbound PIE inventory limit near Aljunied Road / Jalan Kolam Ayer from 70 to 80 km/h, retaining the source position and traffic-flow bearing.",
+      "evidence": "User confirmed on 2026-12-09 that PIE has only 80 and 90 km/h limits and no 70 km/h signs. Source records 55855 and 55856 form a westbound pair at (1.32080, 103.88140) and (1.32058, 103.88145) with bearing 246.04 degrees, directly opposite eastbound 80 km/h PIE records 52331, 52332, 101605, and 101699."
     }
   ]
 }

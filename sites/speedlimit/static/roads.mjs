@@ -79,11 +79,18 @@ export class RoadDriveTracker extends DriveTracker {
     this.previousRoad=this.roadMatch.road?.code??null;
     const road=this.roadMatch.road;
     if (Number.isFinite(road?.limit)) return road;
-    // Mapped limits end at the edge of coverage. Use the last qualifying sign
-    // even if it was passed while a mapped limit took precedence.
-    if (!this.schoolZone && !this.candidate && this.sign?.kind==='road') {
-      if (this.fallbackSign) this.considerSign(this.fallbackSign);
-      else { this.sign=null; this.limit=this.config.defaultLimitKph; }
+    // Mapped limits end at the edge of coverage. Restore the last accepted sign
+    // (or default), and never leave a stale mapped-road source active.
+    if (!this.schoolZone && this.sign?.kind==='road') {
+      if (!this.candidate) {
+        if (this.fallbackSign) {
+          if (!this.considerSign(this.fallbackSign)) this.sign = null;
+        } else {
+          this.sign=null; this.limit=this.config.defaultLimitKph;
+        }
+      } else {
+        this.sign = null;
+      }
     }
     return null;
   }

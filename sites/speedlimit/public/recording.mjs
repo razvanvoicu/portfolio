@@ -69,6 +69,16 @@ export class TripRecorder {
     }
     this.trip.fixes.push(fix);
   }
+  stash(stoppedAt = Date.now()) {
+    if (!this.enabled || !this.trip) return false;
+    const trip = this.trip;
+    this.trip = null;
+    if (!trip.fixes.length) return false;
+    this.pending.push({ ...trip, stoppedAt });
+    const stored = this.persistPending();
+    this.onStatus(stored ? 'Unsaved recorded rides on this device. Retry the save with Record on.' : 'Browser storage unavailable; keep this page open and retry the save.', true);
+    return stored;
+  }
   stop(stoppedAt = Date.now()) {
     if (!this.enabled || !this.trip) return;
     this.pending.push({ ...this.trip, stoppedAt });

@@ -93,3 +93,26 @@ test('limit and inference are captured at each fix and survive failed-save stora
   assert.equal(fixes[0].inference.signId,18019);
   assert.equal(fixes[1].speedLimitKph,40); assert.equal(fixes[1].inference.source,'school-zone');
 });
+
+test('stash persists a non-empty active ride synchronously without uploading and ignores empty rides', async () => {
+  const { recorder: r, calls, statuses, saved } = await setup();
+  await r.enable('correct'); calls.length = 0;
+  r.start(1000);
+  assert.equal(r.stash(1500), false);
+  assert.equal(r.trip, null);
+  assert.equal(r.pending.length, 0);
+  assert.equal(calls.length, 0);
+  r.start(2000); r.record(fix(2100)); r.record(fix(2200));
+  assert.equal(r.stash(2500), true);
+  assert.equal(r.trip, null);
+  assert.equal(calls.length, 0);
+  assert.equal(r.pending.length, 1);
+  assert.equal(statuses.at(-1)[1], true);
+  const reopened = await setup(saved);
+  assert.equal(reopened.recorder.pending.length, 1);
+  await reopened.recorder.savePending();
+  assert.equal(reopened.calls.length, 1);
+  assert.equal(reopened.calls[0].body.fixes.length, 2);
+  assert.equal(reopened.calls[0].body.stoppedAt, 2500);
+  assert.equal(reopened.recorder.pending.length, 0);
+});

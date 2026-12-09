@@ -71,6 +71,7 @@ export class DriveTracker {
     this.schoolZone = null;
     this.encounters = new Map();
     this.appliedSignId = null;
+    this.activeMappedRoad = null;
   }
   rememberSigns(point, previous) {
     const c = this.config;
@@ -127,11 +128,22 @@ export class DriveTracker {
     this.candidate = null;
     return true;
   }
+  considerRoad(roadSign) {
+    if (this.candidate?.kind === 'road' && this.candidate.roadCode === roadSign.roadCode && this.candidate.limit === roadSign.limit) {
+      return false;
+    }
+    if (this.candidate) return this.considerSign(roadSign);
+    if (this.sign && roadSign.limit !== this.limit) {
+      this.candidate = roadSign;
+      return false;
+    }
+    return this.considerSign(roadSign);
+  }
   acceptCandidate() {
     if (!this.candidate) return false;
     this.limit = this.candidate.limit;
     this.sign = this.candidate.kind === 'default' ? null : this.candidate;
-    this.fallbackSign = this.sign;
+    if (this.sign?.kind !== 'road') this.fallbackSign = this.sign;
     this.candidate = null;
     this.appliedSignId = this.sign?.id ?? null;
     return true;
@@ -160,9 +172,10 @@ export class DriveTracker {
         this.schoolZone = null;
       } else if (!zone.sign[5] && !this.schoolZone &&
           ![...zonePassages].some(passedAt => Math.abs(passedAt - zone.passedAt) < 1e-8)) {
-        this.fallbackSign = { limit: zone.sign[2], meters: zone.meters, id: zone.sign[4] };
-        if (!useSignLimit) continue;
-        if (!this.considerSign(this.fallbackSign)) continue;
+        const sign = { limit: zone.sign[2], meters: zone.meters, id: zone.sign[4] };
+        if (!useSignLimit) { this.fallbackSign = sign; continue; }
+        if (!this.considerSign(sign)) continue;
+        this.fallbackSign = sign;
       } else continue;
       if (zone.sign[5]) zonePassages.add(zone.passedAt);
       this.appliedSignId = zone.sign[4];
@@ -196,17 +209,22 @@ export class DriveTracker {
       this.positions = this.positions.slice(-2);
       this.heading = directions.at(-1);
       this.headings = [];
+      this.activeMappedRoad = null;
     }
     this.headings.push({ heading: this.heading, at: this.travelled });
     this.rememberSigns(point, last);
     const road = this.resolveRoad(point);
     const roadLimitKnown = Number.isFinite(road?.limit);
-    if (roadLimitKnown && !this.schoolZone) {
-      this.candidate = null;
-      this.limit = road.limit;
-      this.sign = { kind: 'road', limit: road.limit, id: road.featureId, roadCode: road.code };
+    if (roadLimitKnown) {
+      const changed = !this.activeMappedRoad || this.activeMappedRoad.code !== road.code || this.activeMappedRoad.limit !== road.limit;
+      this.activeMappedRoad = { code: road.code, limit: road.limit };
+      if (changed && !this.schoolZone) {
+        this.considerRoad({ kind: 'road', limit: road.limit, id: road.featureId, roadCode: road.code });
+      }
+    } else {
+      this.activeMappedRoad = null;
     }
-    this.applySigns(!roadLimitKnown);
+    this.applySigns(true);
   }
 }
 export function shouldSound(speed, limit, tolerance, config) {

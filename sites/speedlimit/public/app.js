@@ -26,6 +26,7 @@ $('record-status').textContent = recorder.pending.length ? 'Unsaved recorded rid
 $('retry-recording').hidden = !recorder.pending.length;
 $('retry-recording').disabled = !recorder.enabled;
 $('retry-recording').onclick = () => recorder.savePending();
+if (recorder.enabled && recorder.pending.length) void recorder.savePending();
 function askRecordingPassword() {
   return new Promise(resolve => {
     const dialog = $('record-password-dialog'), input = $('record-password');
@@ -177,6 +178,7 @@ function stop(saveRecording = true) {
   running = false; attempt++;
   $('record').disabled = false;
   if (saveRecording) void recorder.stop();
+  else recorder.stash();
   if (watch !== null) navigator.geolocation.clearWatch(watch);
   watch = null; fix = null; testUntil = 0; tracker.reset();
   if (wake) { wake.release().catch(() => {}); wake = null; }
@@ -327,6 +329,9 @@ document.addEventListener('visibilitychange', () => {
   else { fix = null; testUntil = 0; alarm('off'); }
 });
 window.addEventListener('pagehide', () => stop(false));
+window.addEventListener('pageshow', () => {
+  if (recorder.enabled && recorder.pending.length) void recorder.savePending();
+});
 setInterval(() => { if (running || testUntil) render(); }, 500);
 setTolerance(tolerance);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {
