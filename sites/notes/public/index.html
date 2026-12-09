@@ -29,16 +29,41 @@
       <div class="nav-backdrop" id="nav-backdrop" hidden></div>
       <nav class="book-nav" id="book-nav" aria-label="Table of contents">
         <p class="nav-heading" id="nav-heading">Table of contents</p>
-        <div class="book" id="book-playing-with-curves-and-math">
-          <button class="book-toggle" id="book-toggle-playing-with-curves-and-math" type="button" aria-expanded="true" aria-controls="chapters-playing-with-curves-and-math">
-            <span class="book-title" id="book-title-playing-with-curves-and-math">Playing with Curves and Math</span><span class="chevron" aria-hidden="true"></span>
+        <div class="book" id="book-a-theory-of-steering">
+          <button class="book-toggle" id="book-toggle-a-theory-of-steering" type="button" aria-expanded="true" aria-controls="chapters-a-theory-of-steering">
+            <span class="book-title" id="book-title-a-theory-of-steering">A Theory of Steering?</span><span class="chevron" aria-hidden="true"></span>
           </button>
-          <div class="chapter-list" id="chapters-playing-with-curves-and-math">
+          <div class="chapter-list" id="chapters-a-theory-of-steering">
             <a
               class="chapter-link is-active"
-              id="link-curves-parametric-theory"
-              href="#curves-parametric-theory"
+              id="link-steering-ackermann"
+              href="#steering-ackermann"
               aria-current="page">
+                Ackermann Steering
+            </a>
+            <a
+              class="chapter-link"
+              id="link-steering-challenges"
+              href="#steering-challenges">
+                Generating Challenges
+            </a>
+            <a
+              class="chapter-link"
+              id="link-steering-parkingskill-game"
+              href="#steering-parkingskill-game">
+                The &ldquo;Parking Skill&rdquo; Game
+            </a>
+          </div>
+        </div>
+        <div class="book" id="book-playing-with-curves-and-math">
+          <button class="book-toggle" id="book-toggle-playing-with-curves-and-math" type="button" aria-expanded="false" aria-controls="chapters-playing-with-curves-and-math">
+            <span class="book-title" id="book-title-playing-with-curves-and-math">Playing with Curves and Math</span><span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="chapter-list" id="chapters-playing-with-curves-and-math" hidden>
+            <a
+              class="chapter-link"
+              id="link-curves-parametric-theory"
+              href="#curves-parametric-theory">
                 Parametric Curves on [0, 1]
             </a>
             <a
@@ -3836,7 +3861,7 @@ cc(200, &quot;50,20,10,5&quot;) // =&gt; 242 ways to make $2.00</pre>
               </section>
           </div>
         </article>
-        <article class="chapter" id="article-curves-parametric-theory" data-chapter="curves-parametric-theory">
+        <article class="chapter" id="article-curves-parametric-theory" data-chapter="curves-parametric-theory" hidden>
           <div class="chapter-heading" id="heading-curves-parametric-theory">
             <span class="chapter-book-title" id="chapter-book-curves-parametric-theory">Playing with Curves and Math</span>
             <span class="chapter-date" id="date-curves-parametric-theory">December 4<sup>th</sup>, 2026</span>
@@ -4649,6 +4674,601 @@ w(t)     = 1 − w_raw(t)   if swapped, else w_raw(t)</code></pre>
                 <span class="curve-dl-file">curves-workspace.json</span>
                 <span class="curve-dl-desc">All 27 curves from this chapter—concentric inscribed circles, regular polygons, stars, <code>circle-wavy</code>, <code>circle-loopy</code>, and all three morph types ready to inspect and animate.</span>
               </a></section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-steering-ackermann" data-chapter="steering-ackermann">
+          <div class="chapter-heading" id="heading-steering-ackermann">
+            <span class="chapter-book-title" id="chapter-book-steering-ackermann">A Theory of Steering?</span>
+            <span class="chapter-date" id="date-steering-ackermann">December 9<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-steering-ackermann">
+            <!-- ||steering-ackermann.rst|| -->
+              <section id="ackermann-steering">
+              <h2>Ackermann Steering</h2>
+              <p>On an open highway, steering a car feels almost trivially linear: turn the wheel
+              a little to the left, and the car drifts gently to the left. Because highway
+              curves have radii measured in hundreds of meters, all four wheels follow nearly
+              identical paths, and the few centimeters separating the front and rear tracks
+              barely register.</p>
+              <p>Pull into a cramped multi-storey parking garage, however, and that intuition
+              breaks down immediately. Suddenly the back of the car refuses to follow the
+              front, the side mirror clears a concrete column while the rear door scrapes it,
+              and backing out with the wheel turned swings the nose sideways into a wall that
+              was safely beside you a second ago.</p>
+              <p>What looks like black magic to a beginner is simply <strong>Ackermann steering
+              geometry</strong>—and once you see the circles underneath the motion, every tight-space
+              maneuver stops being guesswork.</p>
+              <section id="four-wheels-one-center-of-rotation">
+              <h3>Four wheels, one center of rotation</h3>
+              <p>When a four-wheeled car rolls around a bend without skidding its tires sideways,
+              every wheel must travel perpendicular to its own axle. Since the two rear wheels
+              do not steer, they share a single fixed axle line extending outward to the left
+              and right of the car.</p>
+              <p>For all four wheels to roll smoothly together, the perpendicular axes of the two
+              <em>front</em> wheels must meet the rear-axle line at the exact same point—the
+              <strong>Instantaneous Center of Rotation (ICR)</strong>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Top-down Ackermann steering diagram showing all four dotted red wheel axes meeting at the ICR on the rear-axle line, the inner front wheel angled more sharply than the outer front wheel, four dotted purple concentric wheel paths, and pink inner and outer clearance arcs defining a 2.72 m swept width for a 1.85 m wide car." class="align-center" src="/assets/parkingskill/diagram-ackermann-icr.png" />
+              </div>
+              <p>That single geometric requirement has an immediate consequence: <strong>when turning,
+              the front wheels are not parallel.</strong> Because the inner front wheel sits closer
+              to the ICR than the outer front wheel, it must turn at a sharper angle. For a
+              car with wheelbase <span class="docutils literal">L</span>, track width <span class="docutils literal">T</span>, and rear-axle center turning radius
+              <span class="docutils literal">R = L / tan(δ)</span>:</p>
+              <pre class="code text literal-block"><code>tan(δ_inner) = L / (R − T / 2)
+tan(δ_outer) = L / (R + T / 2)</code></pre>
+              <p>In the diagram above—a typical <span class="docutils literal">4.50 m × 1.85 m</span> sedan with a <span class="docutils literal">2.70 m</span>
+              wheelbase at a <span class="docutils literal">28°</span> center steering angle—the outer front wheel turns
+              <span class="docutils literal">24.7°</span> while the inner front wheel turns <span class="docutils literal">32.3°</span>. Every wheel, and every
+              corner of the bodywork, then rides on its own concentric circle centered at the
+              ICR.</p>
+              <p>Notice the pink shaded band in the diagram. Even though the car is only
+              <span class="docutils literal">1.85 m</span> wide when driving straight, while turning at <span class="docutils literal">28°</span> its innermost
+              point (on the inner flank right beside the rear axle, <span class="docutils literal">r_min = 4.15 m</span>) and
+              its outermost point (the outer front bumper corner, <span class="docutils literal">r_max = 6.87 m</span>) carve a
+              swept corridor <strong>2.72 meters wide</strong>—almost a full meter wider than the car
+              itself. At full lock (<span class="docutils literal">36°</span>), the swept band swells wider still.</p>
+              </section>
+              <section id="why-tight-spaces-feel-counterintuitive">
+              <h3>Why tight spaces feel counterintuitive</h3>
+              <p>Static driving-school sketches rarely convey how aggressively those concentric
+              circles diverge at full steering lock. Two effects catch almost every beginner
+              off guard—one moving forward, and an even trickier one moving backward:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Two-panel top-down comparison. Panel A shows a forward right turn around a corner wall where the front clears the obstacle while the inner rear flank cuts inward and clips the corner. Panel B shows a reverse right turn beside a wall where backing the rear to the right swings the outer front bumper sharply left into the adjacent pillar." class="align-center" src="/assets/parkingskill/diagram-offtracking-tight.png" />
+              </div>
+              <ol class="arabic simple">
+              <li><p><strong>Forward inner rear cut-in (off-tracking).</strong> In Panel A, the driver turns
+              tightly around a corner wall. From the driver's seat, the hood and front
+              wheels swing cleanly past the gray corner—yet the inner rear wheel and the
+              inner flank alongside the rear axle sit on the smallest circle <span class="docutils literal">r_min</span> and
+              cut straight across the corner. To clear a sharp turn moving forward, you
+              must either start wider or delay steering until the rear axle has nearly
+              drawn level with the corner.</p></li>
+              <li><p><strong>Reverse outer front swing-out.</strong> Panel B shows the classic multi-storey
+              car-park scrape—and the single most counterintuitive maneuver in everyday
+              driving. The car sits parallel to a pillar on its left with comfortable side
+              clearance. The driver shifts into Reverse, turns the steering wheel to the
+              right, and starts backing away. Because the rear of the car moves down and
+              to the right around the ICR, the entire rigid body rotates counter-clockwise:
+              <strong>the outer front corner swings sharply to the left</strong>, slicing straight into
+              the pillar you were trying to leave behind.</p></li>
+              <li><p><strong>Protruding angled tires.</strong> There is one more detail beginners rarely think
+              about: a front wheel sits close to the edge of the fender. When you turn the
+              wheel sharply around its steering pivot, its leading and trailing edges swing
+              <em>outside</em> the rectangular silhouette of the car body—meaning an angled front
+              tire can strike a curb or low wall even when the bodywork itself would clear.</p></li>
+              </ol>
+              </section>
+              <section id="why-backing-in-fits-tighter-parking-spots">
+              <h3>Why backing in fits tighter parking spots</h3>
+              <p>Ask experienced drivers why they almost always reverse into tight perpendicular
+              or garage spots, and many will mention better visibility when leaving. That is
+              true—but there is a much deeper <strong>purely geometric</strong> reason: <strong>backing in lets a
+              car fit into spaces that are physically unreachable nose-first in a single
+              sweep.</strong></p>
+              <p>The difference comes down to where the steerable wheels sit relative to the
+              narrowest part of the environment:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Side-by-side simulation of the exact same tight perpendicular parking bay and narrow 5.1 m aisle. Panel A shows driving forward nose-in at full lock hitting the far adjacent vehicle crooked before straightening. Panel B shows backing in at full lock placing the ICR near the bay corner so the rear enters first while the front sweeps freely in the open aisle, completing the park in one smooth arc." class="align-center" src="/assets/parkingskill/diagram-forward-vs-reverse-parking.png" />
+              </div>
+              <p>Both panels above use the exact same <span class="docutils literal">4.50 m</span> car, the exact same <span class="docutils literal">2.04 m</span>
+              wide bay flanked by parked obstacles, and the exact same narrow <span class="docutils literal">5.1 m</span> aisle:</p>
+              <ul class="simple">
+              <li><p><strong>Nose-in (Panel A).</strong> When you drive forward into the bay, the <em>steerable</em>
+              front wheels enter the narrow gap first, while the <em>unsteerable</em> rear axle
+              remains out in the aisle. As you turn sharply to align with the bay, the rear
+              cuts inward toward the near flanking vehicle while the outer front bumper
+              sweeps across the far side of the bay. Because the aisle is too narrow to
+              swing wide beforehand, the ICR is trapped inside the bay wall and the car
+              wedges crooked against the opposite corner before it can finish turning. You
+              are forced to stop, reverse, realign, and try again.</p></li>
+              <li><p><strong>Backing in (Panel B).</strong> Reversing flips the roles of the two ends. Now the
+              <em>fixed rear pivot</em> enters the tight bay first, while the <em>steerable front
+              wheels</em> stay out in the open aisle where there is plenty of lateral room. By
+              placing the ICR right beside the near bay corner, the inner rear flank hugs
+              that corner on a tiny radius <span class="docutils literal">r_min</span>, the wide-swinging front end sweeps
+              harmlessly across the open aisle, and the car straightens neatly into the
+              green bay in <strong>one continuous arc</strong>.</p></li>
+              </ul>
+              <p>The exact same principle applies to <strong>parallel parking</strong>: backing into a tight
+              curbside gap puts the fixed rear axle near the curb first and uses the open
+              traffic lane outside to swing the front end smoothly into line. Attempting to
+              pull nose-first into a gap only slightly longer than the car leaves the rear
+              sticking out into the lane with nowhere left ahead to pull forward and
+              straighten it.</p>
+              <p>Understanding this geometry on paper is a useful first step—but building real
+              spatial intuition takes watching the ICR, the four wheel circles, and the inner
+              and outer car sweeps respond live as you steer and inch forward or backward.
+              That is what led to the next question: how do you automatically generate tight,
+              guaranteed-solvable challenges to practice on?</p>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-steering-challenges" data-chapter="steering-challenges" hidden>
+          <div class="chapter-heading" id="heading-steering-challenges">
+            <span class="chapter-book-title" id="chapter-book-steering-challenges">A Theory of Steering?</span>
+            <span class="chapter-date" id="date-steering-challenges">December 9<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-steering-challenges">
+            <!-- ||steering-challenges.rst|| -->
+              <section id="generating-challenges">
+              <h2>Generating Challenges</h2>
+              <p>Once you understand the concentric circles of Ackermann steering, the natural
+              way to internalize them is practice—lots of tight corners, narrow bays, awkward
+              pillars, and restricted clearances where you have to plan your turns ahead of
+              time rather than relying on brute-force trial and error.</p>
+              <p>Building a great progression of parking puzzles raises three practical design
+              questions: how do you guarantee every tight layout is physically solvable, how
+              do you structure difficulty so players build intuition step by step, and how do
+              you make static levels work identically across wide desktop monitors and tall
+              portrait phones?</p>
+              <section id="why-random-mazes-do-not-work-for-cars">
+              <h3>Why random mazes do not work for cars</h3>
+              <p>If you were building a grid puzzle for a character that can step north, south,
+              east, or west on the spot, generating a solvable maze would be textbook: drop
+              obstacles, run a breadth-first search, and check whether the goal is reachable.</p>
+              <p>A car is <strong>non-holonomic</strong>—it cannot slide sideways, and its turning radius is
+              strictly bounded from below by its wheelbase and maximum steering lock. If you
+              scatter walls and pillars at random across a canvas and drop a parking spot in
+              the corner, two bad things happen almost immediately:</p>
+              <ol class="arabic simple">
+              <li><p><strong>Most dense layouts are unsolvable.</strong> A gap slightly wider than the car
+              itself might look open, yet be physically impossible to round because the
+              swept annular width <span class="docutils literal">r_max − r_min</span> exceeds the corridor width.</p></li>
+              <li><p><strong>Verifying solvability after the fact is expensive.</strong> Checking whether <em>any</em>
+              sequence of Ackermann arcs and reversals gets from start to goal requires a
+              continuous motion planner (such as Hybrid A* over <span class="docutils literal">(x, y, θ)</span>), which is
+              heavy to run synchronously in a browser every time a new level starts—and
+              still offers no clean way to control how many direction changes or steering
+              adjustments a human ought to need.</p></li>
+              </ol>
+              </section>
+              <section id="a-canonical-16-9-arena-across-every-device">
+              <h3>A canonical 16:9 arena across every device</h3>
+              <p>Early prototypes sized each parking lot directly to the player's browser window.
+              That filled the screen nicely, but it made <strong>shared static levels</strong> impossible:
+              a puzzle sculpted for a <span class="docutils literal">16:9</span> laptop monitor would either squash into tiny
+              letterboxed strips on a phone or leave half of a desktop display empty.</p>
+              <p>The solution in <a class="reference external" href="https://parkingskill.raz.sg">Parking Skill</a> is a <strong>canonical
+              16:9 parking lot</strong> (<span class="docutils literal">24.0 m × 13.5 m</span> for a standard <span class="docutils literal">4.50 m</span> sedan, scaled
+              proportionally if the player configures a longer or shorter car):</p>
+              <ul class="simple">
+              <li><p>On <strong>landscape screens</strong> (desktops, laptops, tablets), the <span class="docutils literal">16:9</span> arena
+              scales proportionally to fill the usable playfield.</p></li>
+              <li><p>On <strong>tall portrait phones</strong>, the renderer automatically rotates the arena
+              <strong>90° clockwise</strong> so the long axis runs vertically down the display—using the
+              entire phone screen edge to edge while keeping the exact same puzzle geometry,
+              car-relative steering controls, and upright <span class="docutils literal">ICR</span> labels.</p></li>
+              </ul>
+              <p>Because every device renders the exact same <span class="docutils literal">16:9</span> coordinate space, static
+              levels play identically whether you practice at a desk or on a phone.</p>
+              </section>
+              <section id="difficulty-tiers-classics-first-then-stretches">
+              <h3>Difficulty tiers: classics first, then stretches</h3>
+              <p>To guide a beginner from familiar maneuvers into multi-reversal obstacle
+              courses, difficulty increases <strong>every 10 puzzles</strong>:</p>
+              <ul>
+              <li><p><strong>Difficulty 0 (Levels 1–10): Classic driving-school scenarios.</strong> The first
+              ten levels cover timeless real-world drills—wide and tight-aisle 90°
+              perpendicular bays (forward and reverse), curbside parallel parking, angled
+              <span class="docutils literal">45°</span> mall bays, pillar-flanked garage stalls, and narrow driveway turn-ins.
+              Each starts with <strong>1 initial token</strong>.</p></li>
+              <li><p><strong>Difficulty ``n ≥ 1`` (Levels 11–20, 21–30, …): Stretch-based challenges.</strong>
+              Define a <strong>stretch</strong> as a continuous sequence of moves in one travel
+              direction—between the start and the first direction change, between two
+              consecutive direction changes, or between the last direction change and the
+              final park. Within a single stretch, the driver can adjust the steering angle
+              multiple times without reversing.</p>
+              <p>For Difficulty <span class="docutils literal">n</span> (where <span class="docutils literal">n ≥ 1</span>), the generator carves puzzles that
+              require:</p>
+              <ul class="simple">
+              <li><p><strong>``n + 1`` stretches</strong> (meaning <span class="docutils literal">n</span> direction reversals along the carved
+              solution),</p></li>
+              <li><p><strong>at most ``n + 3`` steering changes per stretch</strong>, and</p></li>
+              <li><p><strong>``n + 1`` initial tokens</strong> (so Difficulty 1 starts with 2 tokens,
+              Difficulty 2 with 3, Difficulty 3 with 4, Difficulty 4 with 5, and so on).</p></li>
+              </ul>
+              </li>
+              </ul>
+              <p>Completing the 10th puzzle of any difficulty tier celebrates with a flashing
+              <strong>LEVEL UP</strong> banner alongside <strong>SUCCESS!</strong> before stepping into the next tier.</p>
+              </section>
+              <section id="carving-backwards-from-the-solution">
+              <h3>Carving backwards from the solution</h3>
+              <p>For every procedural puzzle (Difficulty <span class="docutils literal">n ≥ 1</span>), solvability relies on a
+              single physical symmetry of Ackermann kinematics: <strong>motion along any circular
+              arc is strictly time-reversible.</strong></p>
+              <p>If you start at pose <span class="docutils literal">P</span> with steering angle <span class="docutils literal">δ</span>, advance forward by
+              <span class="docutils literal">+Δs</span> to reach <span class="docutils literal">P'</span>, and then reverse by <span class="docutils literal">−Δs</span> at the exact same steering
+              angle <span class="docutils literal">δ</span>, you land back at <span class="docutils literal">P</span> down to floating-point precision.</p>
+              <p>That turns level generation inside out. Instead of building an obstacle course
+              and hoping a car can squeeze through it, we <strong>start with the car already parked
+              cleanly inside the parking spot and drive it out</strong>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Three-stage level generation pipeline on a 16:9 arena. Stage 1 places the bay and carves n+1 stretches (with at most n+3 steering changes per stretch) outward from the bay to a distant start pose while granting n+1 initial tokens. Stage 2 inflates every sampled pose and full-lock reversal junction by +0.15 m to form a protected safety tube. Stage 3 places shortcut blockers, bay walls, dividers, and freehand pillars strictly outside that corridor with zero overlap." class="align-center" src="/assets/parkingskill/diagram-corridor-carving.png" />
+              </div>
+              <p>Here is how each stage works:</p>
+              <ol class="arabic simple">
+              <li><p><strong>Anchor the bay toward one end of the 16:9 arena.</strong> The parking spot—sized
+              <span class="docutils literal">1.10×</span> larger than the car in both length and width—is placed near one end
+              of the <span class="docutils literal">24.0 m × 13.5 m</span> lot across four bay archetypes (<strong>parallel</strong>,
+              <strong>perpendicular</strong>, <strong>angled/diagonal</strong>, or <strong>chicane</strong>), leaving the full
+              length of the arena open for the approach.</p></li>
+              <li><p><strong>Carve ``n + 1`` stretches outward.</strong> Starting neatly parked inside the bay,
+              the generator alternates forward and reverse stretches <span class="docutils literal">n + 1</span> times. Each
+              stretch consists of <span class="docutils literal">1</span> to <span class="docutils literal">n + 3</span> legal Ackermann arcs chosen from
+              candidate steering angles that push away from the bay, stay well clear of the
+              perimeter walls, and leave enough room at every reversal junction to swing
+              the front wheels cleanly to full left and right lock. Across candidate
+              rollouts, it picks a route with a wide start-to-bay span.</p></li>
+              <li><p><strong>Inflate a human-playable safety tube.</strong> Placing walls flush against the
+              exact carved path would make a level solvable only by a robot matching exact
+              floating-point angles. Instead, the generator samples poses along every
+              stretch (roughly every <span class="docutils literal">0.65 m</span>) plus every reversal junction and wraps
+              each sample in an <strong>inflated safety car</strong> padded by <span class="docutils literal">+0.15 m</span> on every
+              side, while also protecting full-lock steering sweeps at the start pose and
+              inside the parking spot.</p></li>
+              </ol>
+              </section>
+              <section id="blocking-shortcuts-and-packing-non-overlapping-obstacles">
+              <h3>Blocking shortcuts and packing non-overlapping obstacles</h3>
+              <p>Everything outside that protected safety tube is available for geometry. To keep
+              players from ignoring an interesting multi-stretch route and cutting straight
+              across an empty lot, the generator populates the arena in <strong>five layered
+              passes</strong>:</p>
+              <ol class="arabic simple">
+              <li><p><strong>Concave corner fillets</strong> at the four perimeter corners with randomized
+              radii, softening the bounding box into realistic curved garage corners.</p></li>
+              <li><p><strong>Shortcut-blocking walls and pillars</strong> placed deliberately along the direct
+              line of sight between the start pose and the parking bay (and between
+              consecutive reversal cusps), forcing the player to engage with the geometry
+              of the carved route rather than driving straight across open space.</p></li>
+              <li><p><strong>Parking bay flanking walls</strong>—rounded blocks positioned beside the parking
+              spot to recreate neighboring parked cars or structural bay dividers.</p></li>
+              <li><p><strong>Structural dividing walls</strong>—horizontal and vertical rounded rectangles with
+              independently randomized corner radii that create aisles, bends, and tight
+              corridors.</p></li>
+              <li><p><strong>Freehand organic pillars</strong>—smooth 28-vertex closed curves built from
+              harmonic radial modulation (combining 2nd, 3rd, and 4th angular harmonics
+              with random stretch and rotation), placed in primary and filler passes to
+              tuck irregular pillars into leftover open pockets.</p></li>
+              </ol>
+              <p>Every single candidate obstacle must pass <strong>two strict gates</strong> before it is
+              accepted:</p>
+              <ul class="simple">
+              <li><p><strong>Corridor clearance:</strong> none of the car's five rounded-rectangle collision
+              primitives (the car body plus all four independently rotated wheels) may touch
+              the obstacle at any sampled pose along the padded corridor, at any reversal
+              junction, at the start pose, or inside the parking spot.</p></li>
+              <li><p><strong>Zero overlap:</strong> an exact polygon-vs-polygon test (vertex containment, edge
+              intersection, and minimum boundary separation of <span class="docutils literal">0.10 m</span>) rejects any
+              obstacle that overlaps or grazes an already-placed obstacle, and keeps all
+              interior walls and pillars clear of the perimeter frame.</p></li>
+              </ul>
+              </section>
+              <section id="bundled-static-levelsplus-endless-procedural-tiers">
+              <h3>50 bundled static levels—plus endless procedural tiers</h3>
+              <p>Using this pipeline, we generated and end-to-end verified <strong>50 static 16:9
+              levels</strong>—10 classic drills for Difficulty 0 plus 10 curated stretch puzzles each
+              for Difficulties 1, 2, 3, and 4—and bundled them directly into the game's source
+              code:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Four-panel showcase of real bundled 16:9 static Parking Skill levels across four difficulty tiers: Level 1 (Difficulty 0 Classic Parallel Park, 7 obstacles, 1 token), Level 11 (Difficulty 1, 2 stretches, 28 obstacles, 2 tokens), Level 22 (Difficulty 2, 3 stretches, 32 obstacles, 3 tokens), and Level 32 (Difficulty 3, 4 stretches, 34 obstacles, 4 tokens)." class="align-center" src="/assets/parkingskill/diagram-archetypes.png" />
+              </div>
+              <p>Every one of the 50 bundled levels is automatically tested by replaying its
+              stored solution step by step through the live game engine at <strong>0 m parking
+              tolerance</strong>, guaranteeing zero collisions and a clean park on every device.</p>
+              <p>Beyond Level 50 (Difficulty 5 and higher)—or whenever you configure custom car
+              dimensions in Settings—the exact same <span class="docutils literal">16:9</span> generator runs live in the
+              browser in roughly <strong>50–100 milliseconds</strong>, producing fresh, dense,
+              non-overlapping challenges tailored to your custom vehicle.</p>
+              </section>
+              <section id="why-levels-and-progress-are-persisted-verbatim">
+              <h3>Why levels and progress are persisted verbatim</h3>
+              <p>Whether a level comes from the 50 bundled <span class="docutils literal">16:9</span> puzzles or from the live
+              procedural generator beyond Level 50, every played level—its exact polygon
+              vertices, parking spot, start pose, solution path, token allowance, and car
+              configuration—is serialized directly into browser <span class="docutils literal">localStorage</span>. Replaying a
+              previous level never re-generates it; it reloads the exact arena down to the
+              millimeter so every attempt to beat your best direction-change count and time is
+              a genuine apples-to-apples test of your steering skill.</p>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-steering-parkingskill-game" data-chapter="steering-parkingskill-game" hidden>
+          <div class="chapter-heading" id="heading-steering-parkingskill-game">
+            <span class="chapter-book-title" id="chapter-book-steering-parkingskill-game">A Theory of Steering?</span>
+            <span class="chapter-date" id="date-steering-parkingskill-game">December 9<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-steering-parkingskill-game">
+            <!-- ||steering-parkingskill-game.rst|| -->
+              <section id="the-parking-skill-game">
+              <h2>The &quot;Parking Skill&quot; Game</h2>
+              <p>All of the geometry and level design discussed in the previous two articles
+              comes together in <a class="reference external" href="https://parkingskill.raz.sg">Parking Skill</a>, a top-down 2D
+              browser game and installable Progressive Web App (PWA) designed to make
+              Ackermann steering visible, interactive, and tactile on both desktop and mobile
+              screens.</p>
+              <p>Unlike arcade driving games built around speed and drifting, Parking Skill is
+              deliberately <strong>step-based</strong>. You alternate between adjusting the steering angle
+              and nudging the car forward or backward in small, precise increments, watching
+              the instantaneous center of rotation, wheel paths, and predicted contact points
+              update live before you commit to the next move.</p>
+              <section id="classic-driving-school-levels-and-progressive-difficulty">
+              <h3>Classic driving-school levels and progressive difficulty</h3>
+              <p>Parking Skill ships with <strong>50 curated 16:9 static levels</strong> stored directly in
+              the app, organized into difficulty tiers that step up every 10 puzzles (with
+              endless procedural tiers continuing seamlessly from Level 51 onward):</p>
+              <ul class="simple">
+              <li><p><strong>Difficulty 0 (Levels 1–10)</strong> opens with ten familiar driving-school drills—
+              curbside parallel parking, wide and tight-aisle perpendicular bays, angled
+              <span class="docutils literal">45°</span> mall spots, and pillar-flanked garage stalls—each granting <strong>1 initial
+              token</strong>:</p></li>
+              </ul>
+              <div class="shots wide-fig docutils container">
+              <img alt="Parking Skill Level 5 (Difficulty 0) showing a classic tight-aisle perpendicular bay between parked cars, with the car steered 22 degrees left, haloed ICR marker, clipped purple and pink trajectories ending at a red X impact marker, and the rotating steering-wheel HUD pill." class="align-center" src="/assets/parkingskill/shot-classic-level.png" />
+              </div>
+              <ul class="simple">
+              <li><p><strong>Difficulty ``n ≥ 1`` (Levels 11–50 and beyond)</strong> introduces dense obstacle
+              courses carved from <span class="docutils literal">n + 1</span> stretches (at most <span class="docutils literal">n + 3</span> steering changes
+              per stretch) and grants <strong>``n + 1`` initial tokens</strong> (Difficulty 1 gives 2
+              tokens, Difficulty 2 gives 3, Difficulty 3 gives 4, and so on).</p></li>
+              </ul>
+              </section>
+              <section id="the-main-arena-live-overlays-and-collision-preview">
+              <h3>The main arena, live overlays, and collision preview</h3>
+              <p>Every arena uses a <strong>canonical 16:9 parking lot</strong> rendered in a calm,
+              high-contrast architectural palette: a warm light-stone grid floor, raised
+              medium-gray walls and freehand pillars with subtle drop shadows, a dark-green
+              <strong>PARK HERE</strong> bay, and a translucent light-blue sedan whose four dark-gray
+              grooved tires remain visible as they pivot around their own centers:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Parking Skill Level 11 (Difficulty 1) showing the car steered 28 degrees right with dotted red wheel axes meeting at the haloed ICR inside the arena, soft dotted lavender wheel paths, vivid pink extreme-point clearance arcs clipped cleanly at a red X collision marker on the bottom wall, raised gray walls and freehand pillars, the green PARK HERE spot, top status bar, and bottom 4-button control bar." class="align-center" src="/assets/parkingskill/shot-desktop-icr.png" />
+              </div>
+              <p>As soon as you turn the front wheels off <span class="docutils literal">0°</span>, four visual cues make the
+              underlying geometry unmistakable:</p>
+              <ul class="simple">
+              <li><p><strong>Dotted red lines and a haloed ICR badge</strong> appear whenever the instantaneous
+              center of rotation falls inside the arena, visually demonstrating that all
+              four wheel axes stay strictly concurrent on the rear-axle line.</p></li>
+              <li><p><strong>Soft dotted lavender arcs</strong> trace the circular trajectories of all four
+              wheels.</p></li>
+              <li><p><strong>Vivid pink arcs</strong> trace the exact nearest and furthest points on the car
+              (including any protruding angled front tire), showing immediately whether your
+              current steering angle will clear an upcoming pillar or clip it.</p></li>
+              <li><p><strong>Predicted collision preview (red ``×``):</strong> rather than drawing trajectories
+              blindly through walls, the renderer clips the projected arcs at the <strong>first
+              obstacle contact</strong> along the current steering circle and marks that impact
+              point with a crisp red <strong>``×``</strong>.</p></li>
+              <li><p><strong>&quot;Almost in&quot; parking hint:</strong> once the car overlaps the green parking bay, any
+              corner or protruding angled wheel that still sits slightly outside the green
+              rectangle glows subtly <strong>amber</strong>, showing at a glance whether a small nudge or
+              straightening the wheels will finish the park.</p></li>
+              </ul>
+              </section>
+              <section id="direction-aware-trajectories-and-reverse-mode">
+              <h3>Direction-aware trajectories and Reverse mode</h3>
+              <p>Every trajectory—lavender wheel paths, pink clearance arcs, and the red <span class="docutils literal">×</span>
+              impact marker—is drawn <strong>strictly in the current direction of travel</strong>,
+              reinforcing whether the car is about to move forward or backward.</p>
+              <p>Pressing <span class="docutils literal">Space</span> (or tapping the back-and-forth arrow button on the right)
+              toggles between <strong>▲ FWD</strong> (blue) and <strong>▼ REV</strong> (orange). The car's reverse
+              lamps light up, the direction chevron flips, and all trajectories swing behind
+              the car along the exact reverse arcs:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Parking Skill Level 11 switched into Reverse mode showing the orange REV pill in the status bar, highlighted direction-toggle button, white reverse lamps on the car, and all lavender and pink trajectories extending behind the car to a red X impact marker on an adjacent vertical wall." class="align-center" src="/assets/parkingskill/shot-reverse-trajectories.png" />
+              </div>
+              <p>The scoring objective is to <strong>minimize direction changes</strong>:</p>
+              <ul class="simple">
+              <li><p>Each level starts with an initial <strong>token allowance</strong> of <span class="docutils literal">n + 1</span> for
+              Difficulty <span class="docutils literal">n</span> (<span class="docutils literal">1</span> token on Difficulty 0, <span class="docutils literal">2</span> on Difficulty 1, <span class="docutils literal">3</span> on
+              Difficulty 2, and so on).</p></li>
+              <li><p>Every time you actually <em>move</em> in the opposite direction of your previous
+              move, <strong>1 token is deducted</strong>.</p></li>
+              <li><p>Toggling direction back and forth <em>without</em> moving in between is never
+              penalized—so you can freely preview both forward and reverse trajectories from
+              any position before committing.</p></li>
+              <li><p>Tokens may drop below zero (highlighted in red); the game never kicks you out
+              of a level, letting you finish, learn from the maneuver, and replay to beat
+              your best score.</p></li>
+              </ul>
+              </section>
+              <section id="fine-grained-controls-one-tap-straighten-and-collision-feedback">
+              <h3>Fine-grained controls, one-tap straighten, and collision feedback</h3>
+              <p>Every tap or keypress adjusts the car in fine, controllable increments while
+              staying fast over longer open stretches:</p>
+              <ul class="simple">
+              <li><p><span class="docutils literal">←</span> / <span class="docutils literal">→</span> (or the left/right arrow buttons) turn the steering angle by
+              <strong>0.5°</strong> per press (up to full lock at <span class="docutils literal">±36°</span>).</p></li>
+              <li><p><span class="docutils literal">Enter</span> (or the blue upward-triangle button) pushes the car <strong>5 cm</strong>
+              (<span class="docutils literal">0.05 m</span>) along its Ackermann arc.</p></li>
+              <li><p><span class="docutils literal">Space</span> (or the back-and-forth button) toggles Forward / Reverse.</p></li>
+              <li><p><strong>One-tap straighten:</strong> the <strong>Steer</strong> pill in the status bar displays a live
+              rotating mini steering-wheel icon alongside the angle (such as <span class="docutils literal">R 28°</span>).
+              Clicking that pill—or pressing <span class="docutils literal">C</span>, <span class="docutils literal">0</span>, or <span class="docutils literal">↑</span>—immediately centers the
+              front wheels back to <span class="docutils literal">0°</span> (stopping cleanly if an obstacle blocks a tire).</p></li>
+              <li><p><strong>Hold acceleration &amp; coarse steps:</strong> press-and-holding any driving button
+              starts at a gentle cadence and smoothly accelerates after <span class="docutils literal">650 ms</span> for
+              gliding down straight aisles; on desktop keyboards, holding <span class="docutils literal">Shift</span> jumps in
+              coarse <strong>4°</strong> steering or <strong>25 cm</strong> driving increments.</p></li>
+              </ul>
+              <p>Collision checks test all five rounded-rectangle primitives—the car body plus
+              all four independently angled wheels—against every obstacle polygon using swept
+              sub-steps, stopping the car cleanly flush on contact. A subtle translucent
+              <strong>swept breadcrumb trail</strong> (toggleable in Settings) shows the exact corridor
+              your car has traced so far:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Car stopped flush against the bottom wall on Level 11 with a translucent blue swept path trail behind it, red contact outline around the car, and a bottom toast reading Car hit obstacle — steer or reverse." class="align-center" src="/assets/parkingskill/shot-collision-feedback.png" />
+              </div>
+              <p>There is no artificial point penalty for bumping a wall or pillar—the natural
+              penalty comes from having to change steering or reverse out, which costs a
+              token. If an angled front wheel itself contacts an obstacle while turning or
+              moving, the red outline highlights that specific tire.</p>
+              </section>
+              <section id="completing-a-level-and-leveling-up">
+              <h3>Completing a level and leveling up</h3>
+              <p>A level completes the instant the entire car—body and all four angled wheels—
+              lies inside the green <strong>PARK HERE</strong> rectangle (expanded by the configurable
+              parking tolerance). Containment is checked after <strong>every movement step and every
+              steering increment</strong>, so straightening a protruding front wheel inside the box
+              triggers completion immediately, and the <strong>PARK HERE</strong> label fades subtly into
+              the background once parked.</p>
+              <p>Rather than blocking the view with a modal pop-up, completion flashes a large
+              orange <strong>SUCCESS!</strong> banner directly over the parking lot for 3 seconds. When you
+              finish the 10th puzzle of a difficulty tier (Levels 10, 20, 30, …), a bold gold
+              <strong>LEVEL UP · DIFFICULTY N!</strong> banner flashes right alongside it:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Car neatly parked inside the green bay on Level 10 (last puzzle of Difficulty 0) with a large flashing orange SUCCESS! banner and a bold gold LEVEL UP DIFFICULTY 1! banner overlaid on the arena, with Next Level active in the top bar." class="align-center" src="/assets/parkingskill/shot-success-banner.png" />
+              </div>
+              <p>Once the 3-second celebration clears, a green <strong>Level Completed</strong> badge appears
+              in the status bar and the green <strong>Next Level →</strong> button stays active right next
+              to <strong>↺ Restart</strong> until you choose to move on:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Completed Level 10 state after the 3-second banner fades, showing the green Level Completed pill in the status bar, faded PARK HERE label beneath the parked car, and the green Next Level button next to Restart." class="align-center" src="/assets/parkingskill/shot-level-completed.png" />
+              </div>
+              <p>While playing an uncompleted current level, <strong>Next Level →</strong> stays hidden so the
+              top bar remains uncluttered.</p>
+              </section>
+              <section id="watching-the-solution-with-solve">
+              <h3>Watching the solution with &quot;Solve&quot;</h3>
+              <p>Because every bundled and procedural level stores a verified, time-reversible
+              Ackermann path, the app always knows a guaranteed collision-free solution. If
+              you ever get stuck—or simply want to study how a multi-stretch maneuver threads
+              through tight pillars—press the <strong>Solve</strong> button in the top-right corner next to
+              <strong>↺ Restart</strong>.</p>
+              <p>Pressing <strong>Solve</strong> resets the car to its starting pose and animates the complete
+              maneuver at an easy-to-follow pace while displaying a floating playback control
+              bar at the top of the arena with <strong>Pause / Resume</strong> and <strong>1× / 2×</strong> speed
+              controls:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Parking Skill mid-Solve animation on Level 1 with the floating Solving bar at the top of the arena offering Pause and 1x/2x speed controls, while the car curves smoothly along its swept trail toward the green bay." class="align-center" src="/assets/parkingskill/shot-solve-playback.png" />
+              </div>
+              <p>When playback finishes, the level is recorded with the status <strong>Revealed</strong>
+              rather than <strong>Completed</strong>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Level 1 after Solve completes, showing the car parked straight inside the green bay with its swept path trail behind it, the purple Level Revealed pill in the status bar, and Restart and Next Level active." class="align-center" src="/assets/parkingskill/shot-level-revealed.png" />
+              </div>
+              <ul class="simple">
+              <li><p>The status bar displays a purple <strong>Level Revealed</strong> pill (with no orange
+              <strong>SUCCESS!</strong> celebration), and the level selector marks it <strong>Revealed</strong>.</p></li>
+              <li><p><strong>Next Level →</strong> becomes active immediately so you can advance whenever you
+              like, while your <strong>Performance</strong> table only logs runs you completed yourself.</p></li>
+              <li><p>Pressing <strong>↺ Restart</strong> cancels playback at any time (or resets a revealed
+              level back to the start pose), and solving a <strong>Revealed</strong> level manually
+              upgrades its status to <strong>Completed</strong> and records your best performance.</p></li>
+              </ul>
+              </section>
+              <section id="replaying-previous-levels-and-tracking-performance">
+              <h3>Replaying previous levels and tracking performance</h3>
+              <p>Every level and your live progress are saved automatically to browser
+              <span class="docutils literal">localStorage</span>. Clicking the <strong>Lvl N · D# ▾</strong> pill in the status bar opens the
+              <strong>Select Level</strong> dialog listing all 50 curated 16:9 levels (plus any higher
+              procedural levels you have reached), showing each level's difficulty tier,
+              classic drill title, token budget, and status badge:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Select Level dialog opened from the Lvl 11 D1 pill showing Levels 9 through 13 across Difficulty 0 and Difficulty 1, with Level 10 marked Completed with best direction changes and time, and Level 11 marked Current." class="align-center" src="/assets/parkingskill/shot-level-selector.png" />
+              </div>
+              <p>Selecting a previously completed level loads the <strong>exact stored arena</strong> without
+              regenerating it and opens it in its <strong>Completed</strong> state so you can inspect your
+              finished park. From there, <strong>↺ Restart</strong> resets the car to the start pose to
+              attempt a better score, while <strong>Next Level →</strong> stays active at all times so you
+              can jump forward whenever you like without being forced to finish the replay.</p>
+              <p>Opening <strong>Performance</strong> from the hamburger menu shows your best recorded run on
+              every completed level—ranked first by <strong>fewest direction changes</strong> and broken on
+              ties by <strong>shortest completion time</strong>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Performance dialog showing summary stats and a table of completed levels with best direction changes, tokens remaining, best completion time, and an Open button." class="align-center" src="/assets/parkingskill/shot-performance-dialog.png" />
+              </div>
+              </section>
+              <section id="menu-settings-dark-night-asphalt-theme-and-audio">
+              <h3>Menu, settings, Dark Night Asphalt theme, and audio</h3>
+              <p>The top-right hamburger menu provides quick access to <strong>Settings</strong>,
+              <strong>Performance</strong>, <strong>Help ↗</strong> (linking straight here), <strong>About</strong>, <strong>↺ Restart
+              level</strong>, and <strong>New environment</strong>:</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Top-right hamburger menu expanded over the parking arena listing Settings, Performance, Help, About, Restart level, and New environment." class="align-center" src="/assets/parkingskill/shot-hamburger-menu.png" />
+              </div>
+              <p>Inside <strong>Settings</strong>, you can configure the exact physical dimensions of the
+              vehicle—<strong>car length</strong>, <strong>car width</strong>, <strong>front and rear wheel offsets</strong>, <strong>wheel
+              diameter</strong>, and <strong>wheel width</strong>—with a live preview of the resulting wheelbase
+              and <span class="docutils literal">1.10×</span> parking spot dimensions. Car dimensions are locked while a level
+              is underway and unlocked before your first move (or after completing the
+              frontier level); applying custom car dimensions immediately generates a fresh
+              <span class="docutils literal">16:9</span> environment tailored to your updated vehicle.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Settings dialog displaying editable Car Dimensions in meters with live wheelbase and parking-spot preview, Parking Check Tolerance input, and the Display and Audio section." class="align-center" src="/assets/parkingskill/shot-settings-dialog.png" />
+              </div>
+              <p>Settings also includes:</p>
+              <ul class="simple">
+              <li><p><strong>Parking Check Tolerance</strong> (default <span class="docutils literal">0.05 m</span>, editable at any time), which
+              expands the parking spot's checked length and width by the chosen margin.</p></li>
+              <li><p><strong>Display &amp; Audio</strong> preferences:</p>
+              <ul>
+              <li><p><strong>Arena theme:</strong> switch seamlessly between <strong>Light Architectural</strong> and
+              <strong>Dark Night Asphalt</strong> (shown below), which pairs a deep charcoal-asphalt
+              grid with luminous cyan bodywork, bright emerald bay markings, and glowing
+              pink/lavender trajectories for comfortable night play.</p></li>
+              <li><p><strong>Show swept path trail:</strong> toggles the subtle translucent path ribbon behind
+              the car.</p></li>
+              <li><p><strong>Subtle sound effects:</strong> optional synthesized Web Audio cues (soft steering
+              ticks, gear-shift clunk, muted obstacle thud, and completion chime) paired
+              with gentle mobile haptics—off by default so the game stays silent until
+              enabled.</p></li>
+              </ul>
+              </li>
+              <li><p>A password-protected <strong>Record moves</strong> switch used temporarily while
+              fine-tuning gameplay.</p></li>
+              </ul>
+              <div class="shots wide-fig docutils container">
+              <img alt="Parking Skill Level 21 (Difficulty 2) rendered in the Dark Night Asphalt theme with dark slate-blue asphalt grid, luminous light-blue car, raised dark slate obstacles, glowing pink and lavender trajectories clipped at a red X impact marker, and upright dark-pill ICR badge." class="align-center" src="/assets/parkingskill/shot-dark-theme.png" />
+              </div>
+              </section>
+              <section id="portrait-mobile-layout-and-installable-pwa">
+              <h3>Portrait mobile layout and installable PWA</h3>
+              <p>On phones and narrow portrait touch screens, the renderer automatically rotates
+              the canonical <span class="docutils literal">16:9</span> parking lot <strong>90° clockwise</strong> so the entire vertical
+              screen is used edge to edge—while keeping the <strong>ICR</strong> label upright, hiding
+              desktop keyboard hints, and placing all four driving controls on a single
+              thumb-friendly bottom row in exact order: <strong>left arrow</strong>, <strong>upwards triangle</strong>
+              (Go), <strong>right arrow</strong>, and <strong>back-and-forth arrow</strong> (direction change):</p>
+              <div class="shots docutils container">
+              <img alt="Parking Skill Level 11 running on a 390x780 portrait mobile viewport with the 16:9 parking lot automatically rotated 90 degrees clockwise to fill the tall screen, upright haloed ICR badge, clipped pink and lavender arcs with red X impact marker, and the single-line four-button touch bar at the bottom." class="align-center" src="/assets/parkingskill/shot-mobile-view.png" />
+              </div>
+              <p>Parking Skill is also packaged as an <strong>installable Progressive Web App (PWA)</strong>
+              with a web app manifest, offline service-worker caching, and a custom
+              <strong>side-view sedan profile icon</strong> centered inside Android's round adaptive icon
+              safe circle—so adding it to your home screen on a Pixel or other Android/iOS
+              phone gives you a crisp, unclipped standalone app icon and full-screen offline
+              play.</p>
+              <p>Give it a try at <a class="reference external" href="https://parkingskill.raz.sg">parkingskill.raz.sg</a>—work
+              through the ten classic drills in Difficulty 0, watch how the red <span class="docutils literal">×</span> collision
+              markers and pink sweep arcs behave around tight pillars, and see how many
+              difficulty tiers you can conquer without going negative on tokens.</p>
+              </section>
               </section>
           </div>
         </article>

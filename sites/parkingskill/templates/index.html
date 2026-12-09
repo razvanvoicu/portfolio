@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131c28">
+  <meta name="description" content="Interactive top-down Ackermann steering and tight-space parking trainer with 50 curated 16:9 levels.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>parkingskill · Ackermann Parking Trainer</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-row">
+        <a class="wordmark" href="./">parking<span>skill</span></a>
+        <div class="top-actions">
+          <button id="solve-btn" class="tool-btn" type="button" title="Watch the solution for this level">Solve</button>
+          <button id="restart-btn" class="tool-btn" type="button" title="Restart current level">
+            <span aria-hidden="true">↺</span> Restart
+          </button>
+          <button id="next-level-btn" class="next-btn" type="button" title="Go to next level" hidden>
+            Next Level <span aria-hidden="true">→</span>
+          </button>
+          <button id="menu-btn" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="status-line" role="status" aria-live="polite">
+        <button id="status-level" class="pill level-btn" type="button" title="Select a level">Lvl 1 · D0 ▾</button>
+        <span class="pill direction-pill forward" id="status-direction">▲ FWD</span>
+        <button id="status-steer" class="pill steer-btn" type="button" title="Click or press C / 0 to straighten wheels to 0°">
+          <svg id="steer-wheel-svg" class="steer-wheel-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            <path d="M12 3v6.8M4.2 16.5l5.9-3.4M19.8 16.5l-5.9-3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="status-steer-text">0°</span>
+        </button>
+        <span class="pill tokens-pill" id="status-tokens">Tokens 1</span>
+        <span class="pill" id="status-time">00:00</span>
+        <span class="pill completed-pill" id="status-completed" hidden>Level Completed</span>
+        <span class="pill revealed-pill" id="status-revealed" hidden>Level Revealed</span>
+      </div>
+    </header>
+
+    <nav id="nav-menu" class="nav-menu" aria-label="Game menu" hidden>
+      <button type="button" data-menu-action="settings">Settings</button>
+      <button type="button" data-menu-action="performance">Performance</button>
+      <a href="https://notes.raz.sg/#steering-parkingskill-game" target="_blank" rel="noopener" data-menu-action="help">Help ↗</a>
+      <button type="button" data-menu-action="about">About</button>
+      <hr>
+      <button type="button" data-menu-action="restart-level">↺ Restart level</button>
+      <button type="button" data-menu-action="new-level">New environment</button>
+    </nav>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" aria-label="Parking arena"></canvas>
+      <div id="solve-controls" class="solve-controls" hidden>
+        <span class="solve-label">Solving</span>
+        <button id="solve-pause-btn" type="button" class="solve-ctrl-btn">Pause</button>
+        <button id="solve-speed-btn" type="button" class="solve-ctrl-btn">1×</button>
+      </div>
+      <div id="success-banner" class="success-banner" role="status" aria-live="assertive" hidden>
+        <div class="success-main">SUCCESS!</div>
+        <div id="levelup-sub" class="levelup-sub" hidden>LEVEL UP!</div>
+      </div>
+      <div id="stage-toast" class="stage-toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <footer class="controls-bar" aria-label="Driving controls">
+      <button id="btn-left" class="ctrl-btn" type="button" aria-label="Steer left (Left Arrow)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m0 0l6-6m-6 6l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <kbd>←</kbd>
+      </button>
+      <button id="btn-go" class="ctrl-btn ctrl-go" type="button" aria-label="Go one step (Enter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 14H4z" fill="currentColor"/></svg>
+        <kbd>Enter</kbd>
+      </button>
+      <button id="btn-right" class="ctrl-btn" type="button" aria-label="Steer right (Right Arrow)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <kbd>→</kbd>
+      </button>
+      <button id="btn-dir" class="ctrl-btn ctrl-dir" type="button" aria-label="Toggle forward or reverse (Space)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h11m0 0l-3.5-3.5M18 8l-3.5 3.5M17 16H6m0 0l3.5-3.5M6 16l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <kbd>Space</kbd>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Settings Dialog (Apply & Cancel close it, so no redundant [X]) -->
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h2 id="settings-title">Settings</h2>
+    </div>
+    <form id="car-settings-form" class="dialog-body">
+      <section class="settings-section">
+        <h3>Car Dimensions (meters)</h3>
+        <p id="car-lock-note" class="hint lock-note" hidden>
+          Car settings can only be changed before the first move of the current level or after finishing it.
+        </p>
+        <div class="field-grid">
+          <label>
+            <span>Car length</span>
+            <input id="cfg-length" type="number" step="0.01" min="2.4" max="6.5" required>
+          </label>
+          <label>
+            <span>Car width</span>
+            <input id="cfg-width" type="number" step="0.01" min="1.2" max="2.6" required>
+          </label>
+          <label>
+            <span>Front wheel offset</span>
+            <input id="cfg-frontOverhang" type="number" step="0.01" min="0.35" max="1.8" required>
+          </label>
+          <label>
+            <span>Rear wheel offset</span>
+            <input id="cfg-rearOverhang" type="number" step="0.01" min="0.35" max="1.8" required>
+          </label>
+          <label>
+            <span>Wheel diameter</span>
+            <input id="cfg-wheelDiameter" type="number" step="0.01" min="0.35" max="1.1" required>
+          </label>
+          <label>
+            <span>Wheel width</span>
+            <input id="cfg-wheelWidth" type="number" step="0.01" min="0.12" max="0.45" required>
+          </label>
+        </div>
+        <p id="wheelbase-preview" class="hint"></p>
+      </section>
+      <hr>
+      <section class="settings-section">
+        <h3>Parking Check Tolerance (meters)</h3>
+        <label class="stack-field">
+          <span>Parking tolerance (added to each spot dimension)</span>
+          <input id="cfg-parkingTolerance" type="number" step="0.01" min="0" max="0.5" required>
+        </label>
+        <p class="hint">Increases the parking spot's checked length and width by this amount when verifying whether the car is parked inside.</p>
+      </section>
+      <hr>
+      <section class="settings-section">
+        <h3>Display &amp; Audio</h3>
+        <label class="stack-field">
+          <span>Arena theme</span>
+          <select id="cfg-theme">
+            <option value="light">Light Architectural</option>
+            <option value="dark">Dark Night Asphalt</option>
+          </select>
+        </label>
+        <label class="switch-row" for="cfg-show-trail">
+          <span>Show swept path trail</span>
+          <input id="cfg-show-trail" type="checkbox" role="switch">
+        </label>
+        <label class="switch-row" for="cfg-sound">
+          <span>Subtle sound effects</span>
+          <input id="cfg-sound" type="checkbox" role="switch">
+        </label>
+      </section>
+      <hr>
+      <section class="settings-section">
+        <h3>Move Recording (temporary)</h3>
+        <label class="switch-row" for="record-toggle">
+          <span>Record moves</span>
+          <input id="record-toggle" type="checkbox" role="switch">
+        </label>
+        <p id="record-status" class="hint" role="status" aria-live="polite"></p>
+        <button id="retry-record-btn" type="button" class="secondary-btn" hidden>Retry saving recorded moves</button>
+      </section>
+      <hr>
+      <section class="settings-section">
+        <h3>Saved Data</h3>
+        <p class="hint">Remove all stored levels, active progress, and performance records to start fresh from Level 1.</p>
+        <button id="clear-saved-data-btn" type="button" class="danger-btn">Clear saved data</button>
+      </section>
+      <div class="button-row dialog-actions">
+        <button id="save-car-btn" type="submit" class="primary-btn">Apply</button>
+        <button id="reset-car-btn" type="button" class="secondary-btn">Defaults</button>
+        <button id="cancel-settings-btn" type="button" class="secondary-btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Clear Saved Data Confirmation Dialog (Clear & Cancel close it, so no redundant [X]) -->
+  <dialog id="clear-data-dialog" aria-labelledby="clear-data-title">
+    <div class="dialog-header">
+      <h2 id="clear-data-title">Clear saved data?</h2>
+    </div>
+    <div class="dialog-body">
+      <p class="hint"><strong>Warning:</strong> All saved levels, current progress, and best performance scores will be permanently lost. You will restart from Level 1.</p>
+      <div class="button-row dialog-actions">
+        <button id="confirm-clear-data-btn" type="button" class="danger-btn">Clear saved data</button>
+        <button id="cancel-clear-data-btn" type="button" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Recording Password Dialog (Validate & Cancel close it, so no redundant [X]) -->
+  <dialog id="record-password-dialog" aria-labelledby="record-password-title">
+    <div class="dialog-header">
+      <h2 id="record-password-title">Recording password</h2>
+    </div>
+    <form id="record-password-form" class="dialog-body">
+      <label class="stack-field">
+        <span>Password</span>
+        <input id="record-password" type="password" autocomplete="current-password" required>
+      </label>
+      <label class="checkbox-row" for="show-record-password">
+        <input id="show-record-password" type="checkbox">
+        <span>Show password</span>
+      </label>
+      <p id="record-password-error" class="hint error-text" hidden></p>
+      <div class="button-row dialog-actions">
+        <button type="submit" class="primary-btn">Validate password</button>
+        <button type="button" id="cancel-record-password" class="secondary-btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Level Selection Dialog (Cancel closes it, so no redundant [X]) -->
+  <dialog id="level-select-dialog" aria-labelledby="level-select-title">
+    <div class="dialog-header">
+      <h2 id="level-select-title">Select Level</h2>
+    </div>
+    <div class="dialog-body">
+      <p class="hint">50 curated 16:9 levels (Difficulty 0–4) plus endless procedural tiers beyond Level 50. Difficulty increases every 10 puzzles.</p>
+      <div id="level-select-list" class="level-select-list"></div>
+      <div class="button-row dialog-actions">
+        <button id="cancel-level-select-btn" type="button" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Performance Dialog (info view — keeps [X]) -->
+  <dialog id="performance-dialog" aria-labelledby="performance-title">
+    <div class="dialog-header">
+      <h2 id="performance-title">Performance</h2>
+      <button class="icon-btn close-btn" type="button" data-close-dialog="performance-dialog" aria-label="Close performance">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p id="performance-summary" class="hint"></p>
+      <div class="table-wrap">
+        <table class="perf-table">
+          <thead>
+            <tr>
+              <th>Lvl</th>
+              <th>Changes</th>
+              <th>Tokens</th>
+              <th>Best time</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="performance-tbody"></tbody>
+        </table>
+      </div>
+      <div class="button-row">
+        <button id="clear-perf-btn" type="button" class="secondary-btn">Clear records</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- About Dialog (info view — keeps [X]) -->
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-header">
+      <h2 id="about-title">About ParkingSkill</h2>
+      <button class="icon-btn close-btn" type="button" data-close-dialog="about-dialog" aria-label="Close about">✕</button>
+    </div>
+    <div class="dialog-body prose">
+      <p>
+        <strong>ParkingSkill</strong> is an installable PWA top-down simulator built to make
+        <strong>Ackermann steering geometry</strong> intuitive in tight spaces.
+      </p>
+      <p>
+        Every arena uses a proportional 16:9 lot (automatically rotated on portrait phones) across
+        progressive difficulty tiers: <strong>Difficulty 0</strong> covers 10 classic driving-school
+        maneuvers, and each subsequent tier <em>n</em> (every 10 puzzles) features <em>n</em>+1
+        stretches, up to <em>n</em>+3 steering changes per stretch, and <em>n</em>+1 initial tokens.
+      </p>
+      <ul>
+        <li><span class="swatch red"></span> <strong>Dotted red lines &amp; ×</strong> — wheel axes meeting at the ICR and predicted first contact point.</li>
+        <li><span class="swatch purple"></span> <strong>Dotted purple paths</strong> — trajectories of all four wheels in your travel direction.</li>
+        <li><span class="swatch pink"></span> <strong>Pink paths</strong> — trajectories of the nearest and furthest points on the car.</li>
+        <li><span class="swatch amber"></span> <strong>Amber highlight</strong> — indicates a corner or angled wheel still poking outside the green bay.</li>
+      </ul>
+      <p>
+        <strong>Controls:</strong> <kbd>←</kbd>/<kbd>→</kbd> steer (0.5°), <kbd>Space</kbd> toggles Forward/Reverse,
+        <kbd>Enter</kbd> advances 5 cm, <kbd>C</kbd>/<kbd>0</kbd>/<kbd>↑</kbd> (or tapping the steering pill) straightens wheels to 0°,
+        and holding <kbd>Shift</kbd> steps faster on desktop.
+      </p>
+    </div>
+  </dialog>
+</body>
+</html>
