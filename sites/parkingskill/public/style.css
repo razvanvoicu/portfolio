@@ -35,6 +35,74 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Startup splash screen: 1s fade-in, 3s hold, 1s fade-out (5s total) */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vmin, 48px);
+  opacity: 0;
+  animation: splash-lifecycle 5s ease-in-out forwards;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.splash-screen[hidden] {
+  display: none;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%;
+}
+
+.splash-title {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-size: clamp(2rem, min(12.5vw, 11dvh), 6.5rem);
+  color: var(--text);
+  margin-bottom: 1em;
+  white-space: nowrap;
+}
+
+.splash-title span {
+  color: var(--accent);
+}
+
+.splash-tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Marker Felt", cursive;
+  font-weight: 700;
+  line-height: 1.24;
+  font-size: clamp(1.65rem, min(10.5vw, 9.2dvh), 5.2rem);
+  color: var(--accent-strong);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.splash-tagline span {
+  display: block;
+  white-space: nowrap;
+}
+
+@keyframes splash-lifecycle {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 .app-shell {
   display: flex;
   flex-direction: column;
@@ -217,6 +285,18 @@ html, body {
   background: var(--rev-bg);
   border-color: #9a5719;
   color: var(--rev-text);
+}
+
+.tokens-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tokens-arrow-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .tokens-pill.negative {

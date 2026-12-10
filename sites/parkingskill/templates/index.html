@@ -15,6 +15,18 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
+  <div id="splash-screen" class="splash-screen" role="status" aria-live="polite">
+    <div class="splash-content">
+      <div class="splash-title">parking<span>skill</span></div>
+      <div class="splash-tagline">
+        <span>park the car,</span>
+        <span>minimize</span>
+        <span>fwd - reverse</span>
+        <span>shifts</span>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <header class="top-bar">
       <div class="top-row">
@@ -43,7 +55,12 @@
           </svg>
           <span id="status-steer-text">0°</span>
         </button>
-        <span class="pill tokens-pill" id="status-tokens">Tokens 1</span>
+        <span class="pill tokens-pill" id="status-tokens" title="Remaining shift tokens" aria-label="Remaining shift tokens">
+          <svg class="tokens-arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v16m0-16l-4.5 4.5M12 4l4.5 4.5M12 20l-4.5-4.5M12 20l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="status-tokens-text">1</span>
+        </span>
         <span class="pill" id="status-time">00:00</span>
         <span class="pill completed-pill" id="status-completed" hidden>Level Completed</span>
         <span class="pill revealed-pill" id="status-revealed" hidden>Level Revealed</span>

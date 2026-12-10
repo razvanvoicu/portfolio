@@ -55,6 +55,8 @@ const statusSteer = $('status-steer');
 const statusSteerText = $('status-steer-text');
 const steerWheelSvg = $('steer-wheel-svg');
 const statusTokens = $('status-tokens');
+const statusTokensText = $('status-tokens-text');
+const splashScreen = $('splash-screen');
 const statusTime = $('status-time');
 const statusCompleted = $('status-completed');
 const statusRevealed = $('status-revealed');
@@ -219,6 +221,15 @@ function isOnOldLevel() {
   return game.level.levelNumber < session.highestLevelNumber;
 }
 
+// Splash screen cleanup after 1s fade-in + 3s hold + 1s fade-out (5s total)
+if (splashScreen) {
+  const hideSplash = () => {
+    splashScreen.hidden = true;
+  };
+  splashScreen.addEventListener('animationend', hideSplash, { once: true });
+  setTimeout(hideSplash, 5200);
+}
+
 // Initial boot: restore exact stored canonical level & saved progress.
 const initialLevel = ensureLevelExists(session.activeLevelNumber);
 const game = new GameState({
@@ -286,7 +297,7 @@ function updateStatusBar() {
   }
   steerWheelSvg.style.transform = `rotate(${(game.steerDeg * 3.2).toFixed(1)}deg)`;
 
-  statusTokens.textContent = `Tokens ${game.tokens}`;
+  statusTokensText.textContent = String(game.tokens);
   statusTokens.classList.toggle('negative', game.tokens < 0);
 
   statusTime.textContent = formatDuration(game.elapsedMs());
@@ -1374,6 +1385,15 @@ window.addEventListener('pageshow', () => {
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// Splash screen cleanup after 1s fade-in + 3s hold + 1s fade-out (5s total)
+if (splashScreen) {
+  const hideSplash = () => {
+    splashScreen.hidden = true;
+  };
+  splashScreen.addEventListener('animationend', hideSplash, { once: true });
+  setTimeout(hideSplash, 5200);
 }
 
 // Initial boot
