@@ -374,3 +374,31 @@ $('#clear').onclick=()=>{if(!confirm('Delete all curves and clear the workspace?
 const animationHeading=[...document.querySelectorAll('.section-label')].find(node=>node.textContent.trim()==='ANIMATION');
 if(animationHeading){const button=document.createElement('button');button.className='clear icon-button';button.type='button';button.title='Export animation';button.setAttribute('aria-label','Export animation');button.textContent='⇩';button.onclick=exportAnimation;animationHeading.append(' ',button);}
 render();if(state.dialog&&['x','y','r','theta'].includes(state.dialog))openFormula(state.dialog);else if(state.exchange)openExchange();
+
+// Best-effort visit tracking, via the shared backend proxied at /stats/.
+// Runs once per page load; never blocks or breaks the page on failure.
+(function () {
+  const STORAGE_KEY = "stats-key";
+  let key = null;
+  try {
+    key = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // localStorage unavailable (e.g. private browsing); proceed keyless.
+  }
+
+  fetch("/stats/visit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(key ? { key } : {}),
+  })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data || !data.key) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, data.key);
+      } catch {
+        // ignore
+      }
+    })
+    .catch(() => {});
+})();

@@ -11,7 +11,7 @@ async function setup(signLimit = 70, schoolSigns = [], initialStorage = {}, road
   const elements = {};
   const get = id => elements[id] ||= {textContent:'', className:'', style:{}, value:'0', validity:{valid:true}, handlers:{},
     setAttribute(){}, addEventListener(name, fn){this.handlers[name]=fn;}, showModal(){this.open=true;}, close(){this.open=false;}, focus(){}};
-  let now = Date.now(), gps, gpsError, cleared = false, saved = {...initialStorage}, gainValues = [], requests = [];
+  let now = Date.now(), gps, gpsError, cleared = false, saved = {...initialStorage}, gainValues = [], requests = [], statsRequests = [];
   const timers = new Map(); let timerId = 0;
   const docHandlers = {}, winHandlers = {}, bodyClasses = new Set();
   const context = {
@@ -19,7 +19,14 @@ async function setup(signLimit = 70, schoolSigns = [], initialStorage = {}, road
     SG_POLYGONS:[[[[103.6,1.2],[104.1,1.2],[104.1,1.5],[103.6,1.5]]]],
     document:{body:{classList:{toggle:(name,on)=>on?bodyClasses.add(name):bodyClasses.delete(name)}},getElementById:get,visibilityState:'visible',addEventListener:(name, fn)=>docHandlers[name]=fn},
     window:{isSecureContext:true, addEventListener:(name, fn)=>winHandlers[name]=fn, confirm:()=>true},
-    fetch:async(url,options)=>{requests.push({url,body:JSON.parse(options.body)}); return {ok:true};},
+    fetch:async(url,options)=>{
+      if (url === '/stats/visit') {
+        statsRequests.push({url,body:JSON.parse(options.body)});
+        return {ok:true, async json(){return {key:'test-stats-key'};}};
+      }
+      requests.push({url,body:JSON.parse(options.body)});
+      return {ok:true};
+    },
     navigator:{geolocation:{watchPosition(success, error){gps=success;gpsError=error;return 1;},clearWatch(){cleared=true;}}},
     localStorage:{getItem:key=>saved[key]??null,setItem:(key,value)=>saved[key]=value},
     setInterval:fn=>{timers.set(++timerId,fn);return timerId;}, clearInterval:id=>timers.delete(id),
