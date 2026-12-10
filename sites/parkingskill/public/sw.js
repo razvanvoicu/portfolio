@@ -1,4 +1,4 @@
-const CACHE = 'parkingskill-1.19.3';
+const CACHE = 'parkingskill-1.19.4';
 const SHELL = [
   './',
   './index.html',
