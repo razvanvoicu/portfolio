@@ -303,7 +303,7 @@ function updateStatusBar() {
   statusTime.textContent = formatDuration(game.elapsedMs());
 
   statusCompleted.hidden = !(game.completed && showCompletedInStatus);
-  statusRevealed.hidden = !game.revealed;
+  statusRevealed.hidden = !(game.revealed && !game.completed);
 
   nextLevelBtn.hidden = !(game.completed || game.revealed || isOnOldLevel());
 
@@ -394,7 +394,7 @@ function openStoredLevelByNumber(levelNumber) {
       restoreState: {
         ...savedState,
         completed: Boolean(stored.completed),
-        revealed: Boolean(stored.revealed),
+        revealed: Boolean(stored.revealed && !stored.completed),
       },
       markCompletedInBar: Boolean(stored.completed),
     });
@@ -985,15 +985,33 @@ function buildSolveQueue(solution) {
   return actions;
 }
 
+function isLevelAlreadyCompleted(levelNumber) {
+  const stored = loadStoredLevel(levelNumber);
+  if (stored?.completed) return true;
+  const perf = loadPerformanceMap();
+  return Boolean(perf[String(levelNumber)]);
+}
+
 function finishSolveAsRevealed() {
   solving = false;
   solvePaused = false;
   solveTickFn = null;
   solveTimer = null;
-  game.completed = false;
-  game.revealed = true;
   game.completedAt = Date.now();
   game.lastHit = null;
+
+  if (isLevelAlreadyCompleted(game.level.levelNumber)) {
+    game.completed = true;
+    game.revealed = false;
+    showCompletedInStatus = true;
+    persistSessionNow();
+    draw();
+    showToast('Solution demo finished', 2200);
+    return;
+  }
+
+  game.completed = false;
+  game.revealed = true;
   showCompletedInStatus = false;
 
   const snap = game.exportSnapshot();
