@@ -127,3 +127,68 @@ test('real Hillview Avenue main stretch gives 60 after joining mid-road in eithe
   assert.equal(data.NETWORK_INFO.verifiedRoadParts,data.ROAD_FEATURES.filter(f=>f[1]!==null).length);
   assert.ok(data.NETWORK_INFO.verifiedRoadParts>=1924);
 });
+
+test('sweeping turn resets to 50 only when leaving the matched road, not on a continuous curve or straight road change',async()=>{
+  const [m,{CONFIG:c}]=await modules;
+  // Build a gentle ~70 deg right curve over ~130 m (never exceeding ~18 deg per 40 m).
+  const arc=[];
+  let x=0,y=-80;
+  for(let i=0;i<=8;i++){arc.push(point(x,y));y+=10;}
+  for(let step=1;step<=13;step++){
+    const h=step*5.5*Math.PI/180;
+    x+=10*Math.sin(h);y+=10*Math.cos(h);
+    arc.push(point(x,y));
+  }
+  const sign60=[...point(0,-40),60,0,1];
+
+  // 1) Continuous road A follows the entire curve -> same road code -> must NOT reset.
+  const sameRoad=new m.RoadDriveTracker([sign60],c,[],[[0,null,1,arc]],[['A','Curve Rd']]);
+  for(const p of arc)sameRoad.update(p);
+  assert.equal(sameRoad.limit,60);
+  assert.equal(sameRoad.roadMatch.road.code,'A');
+
+  // 2) Road A stops at y=0 and the sweeping curve is an unmapped slip road -> leaves A -> resets to 50.
+  const slipRoad=new m.RoadDriveTracker([sign60],c,[],[[0,null,1,[point(0,-80),point(0,10)]]],[['A','Main Rd']]);
+  for(const p of arc)slipRoad.update(p);
+  assert.equal(slipRoad.limit,50);
+  assert.equal(slipRoad.sign,null);
+
+  // 3) Straight road-name change A -> B -> no heading change -> must NOT reset.
+  const straight=new m.RoadDriveTracker([sign60],c,[],
+    [[0,null,1,[point(0,-80),point(0,20)]],[1,null,2,[point(0,20),point(0,160)]]],
+    [['A','Road A'],['B','Road B']]);
+  for(let yy=-80;yy<=140;yy+=10)straight.update(point(0,yy));
+  assert.equal(straight.roadMatch.road.code,'B');
+  assert.equal(straight.limit,60);
+});
+
+test('Jalan Eunos southbound onto PIE West slip road resets 60 to 50 before the PIE 90 sign',async()=>{
+  const fs=require('node:fs');
+  const path=require('node:path');
+  const [m,{CONFIG:c}]=await modules;
+  const data=await import('../../sites/speedlimit/static/network.mjs');
+  const roadDataSource=fs.readFileSync(path.join(__dirname,'../../sites/speedlimit/static/road-data.js'),'utf8');
+  const signs=await import(`data:text/javascript;base64,${Buffer.from(roadDataSource,'utf8').toString('base64')}`);
+  const t=new m.RoadDriveTracker(signs.SPEED_SIGNS,c,signs.SCHOOL_SIGNS,data.ROAD_FEATURES,data.ROAD_IDENTITIES);
+  // Real GPS trace from Jalan Eunos (past 60 sign 10894) through the PIE West slip road to sign 83485.
+  const pts=[
+    [103.90519,1.32908],[103.90526,1.32896],[103.90534,1.32884],[103.90541,1.32872],
+    [103.90560,1.32834],[103.90574,1.32796],[103.90584,1.32755],[103.90589,1.32707],
+    [103.90588,1.32677],[103.90586,1.32651],[103.90583,1.32639],[103.90579,1.32628],
+    [103.90575,1.32616],[103.90568,1.32606],[103.90562,1.32596],[103.90555,1.32586],
+    [103.90548,1.32577],[103.90540,1.32570],[103.90530,1.32564],[103.90520,1.32559],
+    [103.90510,1.32554],[103.90499,1.32551],[103.90489,1.32550],[103.90480,1.32549],
+    [103.90469,1.32548],[103.90451,1.32546],[103.90429,1.32543],[103.90402,1.32542],
+    [103.90375,1.32539],[103.90349,1.32535],[103.90324,1.32531],[103.90296,1.32526],
+    [103.90282,1.32524],[103.90268,1.32521],
+  ];
+  for(let i=0;i<10;i++)t.update(pts[i]);
+  assert.equal(t.limit,60);
+  for(let i=10;i<26;i++)t.update(pts[i]);
+  assert.equal(t.limit,50);
+  assert.equal(t.sign,null);
+  for(let i=26;i<pts.length;i++)t.update(pts[i]);
+  assert.equal(t.limit,50);
+  assert.equal(t.candidate.limit,90);
+  assert.equal(t.candidate.id,83485);
+});

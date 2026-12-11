@@ -205,10 +205,15 @@ Legal basis: https://sso.agc.gov.sg/SL-Supp/S691-2025/Published/20251031?DocDate
 Heading is the circular mean of consecutive segment bearings across the last
 four accepted positions. A fix less than 5 m from the last accepted position
 is ignored for heading/sign processing; it can still update GPS speed.
-Smoothed headings are retained over the last 40 m travelled. A difference of
-at least 60 degrees from a heading in that history identifies a turn in either
-direction. Stops do not evict useful history. On a detected turn, smoothing
-begins again with the latest movement to avoid carrying the old road direction.
+Smoothed headings are retained along with the matched road code. A sharp
+difference of at least 60 degrees within the last 40 m travelled identifies a
+turn in either direction regardless of road identity (covering tight corners,
+unmapped lanes and U-turns). A sweeping turn of at least 45 degrees within the
+last 120 m also identifies a turn, but only when the vehicle has left the
+earlier matched road (matched to a different road code or unmatched, never on
+an uncertain match or while remaining on the same continuous road). Stops do
+not evict useful history. On a detected turn, smoothing begins again with the
+latest movement to avoid carrying the old road direction.
 All these values are in static/config.mjs. The previous accuracy cutoff and
 conflicting-sign rejection have been removed; the old 30 m proximity activation
 is superseded by the cone and passage rules above.

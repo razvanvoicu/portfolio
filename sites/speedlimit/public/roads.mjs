@@ -74,6 +74,12 @@ export class RoadDriveTracker extends DriveTracker {
   reset() {
     super.reset(); this.roadMatch={state:'heading',road:null}; this.previousRoad=null;
   }
+  peekRoadMatch(point) {
+    return this.matcher.match(point,this.heading,this.previousRoad);
+  }
+  currentRoadCode() {
+    return this.roadMatch.road?.code ?? null;
+  }
   resolveRoad(point) {
     this.roadMatch=this.matcher.match(point,this.heading,this.previousRoad);
     this.previousRoad=this.roadMatch.road?.code??null;

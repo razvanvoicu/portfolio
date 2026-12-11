@@ -16,6 +16,8 @@ export const CONFIG = Object.freeze({
   minMovementM: 5,
   positionHistoryLength: 4,
   turnHistoryDistanceM: 40,
+  roadExitTurnAngleDeg: 45,
+  roadExitTurnHistoryDistanceM: 120,
   minimumAudibleLimitKph: 60,
   gentleExcessKph: 3,
   maxFixAgeMs: 8000,

@@ -105,6 +105,8 @@ export class DriveTracker {
       else entry.meters = distance(point, entry.sign);
     }
   }
+  peekRoadMatch() { return null; }
+  currentRoadCode() { return null; }
   resolveRoad() { return null; }
   considerSign(sign) {
     if (this.candidate) {
@@ -196,8 +198,26 @@ export class DriveTracker {
     this.positions = this.positions.slice(-c.positionHistoryLength);
     const directions = this.positions.slice(1).map((p, i) => bearing(this.positions[i], p));
     this.heading = averageBearing(directions);
-    this.headings = this.headings.filter(item => this.travelled - item.at <= c.turnHistoryDistanceM + 1e-8);
-    this.turned = this.headings.some(item => angleDifference(item.heading, this.heading) + 1e-8 >= c.turnAngleDeg);
+    const maxTurnHistoryM = Math.max(c.turnHistoryDistanceM, c.roadExitTurnHistoryDistanceM ?? 0);
+    this.headings = this.headings.filter(item => this.travelled - item.at <= maxTurnHistoryM + 1e-8);
+    const sharpTurn = this.headings.some(item =>
+      this.travelled - item.at <= c.turnHistoryDistanceM + 1e-8 &&
+      angleDifference(item.heading, this.heading) + 1e-8 >= c.turnAngleDeg
+    );
+    let roadExitTurn = false;
+    if (!sharpTurn && c.roadExitTurnAngleDeg && c.roadExitTurnHistoryDistanceM) {
+      const probe = this.peekRoadMatch(point);
+      if (probe && probe.state !== 'uncertain' && probe.state !== 'heading') {
+        const roadCode = probe.road?.code ?? null;
+        roadExitTurn = this.headings.some(item =>
+          item.roadCode !== null &&
+          roadCode !== item.roadCode &&
+          this.travelled - item.at <= c.roadExitTurnHistoryDistanceM + 1e-8 &&
+          angleDifference(item.heading, this.heading) + 1e-8 >= c.roadExitTurnAngleDeg
+        );
+      }
+    }
+    this.turned = sharpTurn || roadExitTurn;
     if (this.turned) {
       if (!this.schoolZone && !this.candidate) { this.limit = c.defaultLimitKph; this.sign = null; this.fallbackSign = null; }
       // A corner sign may already have matched during the turn. Reapply it
@@ -211,9 +231,9 @@ export class DriveTracker {
       this.headings = [];
       this.activeMappedRoad = null;
     }
-    this.headings.push({ heading: this.heading, at: this.travelled });
     this.rememberSigns(point, last);
     const road = this.resolveRoad(point);
+    this.headings.push({ heading: this.heading, at: this.travelled, roadCode: this.currentRoadCode() });
     const roadLimitKnown = Number.isFinite(road?.limit);
     if (roadLimitKnown) {
       const changed = !this.activeMappedRoad || this.activeMappedRoad.code !== road.code || this.activeMappedRoad.limit !== road.limit;
