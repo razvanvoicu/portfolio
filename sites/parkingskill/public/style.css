@@ -33,6 +33,14 @@ html, body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 /* Startup splash screen: 1s fade-in, 3s hold, 1s fade-out (5s total) */
@@ -524,6 +532,10 @@ html, body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
+}
+
+.controls-bar[hidden] {
+  display: none;
 }
 
 .ctrl-btn {

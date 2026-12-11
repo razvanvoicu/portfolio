@@ -768,3 +768,97 @@ export function renderGame(
 
   ctx.restore();
 }
+
+/**
+ * Recognizes double-tap (toggle direction) and triple-tap (straighten wheels)
+ * gestures outside the car contour without triggering an unwanted direction
+ * toggle on the 2nd tap of a triple-tap.
+ */
+export class OutsideTapRecognizer {
+  constructor({
+    onDoubleTap,
+    onTripleTap,
+    tapWindowMs = 300,
+    maxDistancePx = 56,
+    schedule = (fn, ms) => setTimeout(fn, ms),
+    cancelSchedule = (id) => clearTimeout(id),
+  } = {}) {
+    this.onDoubleTap = onDoubleTap;
+    this.onTripleTap = onTripleTap;
+    this.tapWindowMs = tapWindowMs;
+    this.maxDistancePx = maxDistancePx;
+    this.schedule = schedule;
+    this.cancelSchedule = cancelSchedule;
+    this.count = 0;
+    this.lastX = 0;
+    this.lastY = 0;
+    this.lastTime = -Infinity;
+    this.timer = null;
+  }
+
+  _clearTimer() {
+    if (this.timer !== null) {
+      this.cancelSchedule(this.timer);
+      this.timer = null;
+    }
+  }
+
+  cancel() {
+    this._clearTimer();
+    this.count = 0;
+    this.lastTime = -Infinity;
+  }
+
+  flushPendingDoubleTap() {
+    if (this.count === 2 && this.timer !== null) {
+      this._clearTimer();
+      this.count = 0;
+      this.lastTime = -Infinity;
+      this.onDoubleTap?.();
+      return true;
+    }
+    this.cancel();
+    return false;
+  }
+
+  registerTap(x, y, now = Date.now()) {
+    const withinTime = now - this.lastTime <= this.tapWindowMs;
+    const withinDist = Math.hypot(x - this.lastX, y - this.lastY) <= this.maxDistancePx;
+
+    if (this.count > 0 && withinTime && withinDist) {
+      this.count += 1;
+    } else {
+      this._clearTimer();
+      this.count = 1;
+    }
+
+    this.lastX = x;
+    this.lastY = y;
+    this.lastTime = now;
+
+    if (this.count === 1) {
+      this._clearTimer();
+      this.timer = this.schedule(() => {
+        this.timer = null;
+        this.count = 0;
+      }, this.tapWindowMs);
+      return 'single';
+    }
+
+    if (this.count === 2) {
+      this._clearTimer();
+      this.timer = this.schedule(() => {
+        this.timer = null;
+        this.count = 0;
+        this.onDoubleTap?.();
+      }, this.tapWindowMs);
+      return 'pending-double';
+    }
+
+    this._clearTimer();
+    this.count = 0;
+    this.lastTime = -Infinity;
+    this.onTripleTap?.();
+    return 'triple';
+  }
+}

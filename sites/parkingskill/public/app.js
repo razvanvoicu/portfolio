@@ -15,6 +15,7 @@ import {
 } from './generator.mjs';
 import { STATIC_LEVEL_COUNT, getStaticLevel } from './static-levels.mjs';
 import {
+  OutsideTapRecognizer,
   computeGrabDragMeters,
   computeSteerDragDelta,
   computeViewport,
@@ -74,6 +75,7 @@ const solveBtn = $('solve-btn');
 const restartBtn = $('restart-btn');
 const nextLevelBtn = $('next-level-btn');
 
+const controlsBar = $('controls-bar');
 const btnLeft = $('btn-left');
 const btnGo = $('btn-go');
 const btnRight = $('btn-right');
@@ -89,6 +91,7 @@ const parkingToleranceInput = $('cfg-parkingTolerance');
 const themeSelect = $('cfg-theme');
 const showTrailToggle = $('cfg-show-trail');
 const soundToggle = $('cfg-sound');
+const hideControlsToggle = $('cfg-hide-controls');
 const recordToggle = $('record-toggle');
 const recordStatus = $('record-status');
 const retryRecordBtn = $('retry-record-btn');
@@ -135,6 +138,13 @@ let activeGesture = null;
 let dragDrawRaf = null;
 
 const sound = new SoundEffects(uiPrefs.soundEnabled);
+
+function applyControlsBarVisibility() {
+  if (controlsBar) {
+    controlsBar.hidden = Boolean(uiPrefs.hideControls);
+  }
+}
+applyControlsBarVisibility();
 
 const recorder = new MoveRecorder({
   storage: localStorage,
@@ -621,6 +631,7 @@ function openSettingsDialog() {
   themeSelect.value = uiPrefs.theme;
   showTrailToggle.checked = uiPrefs.showTrail;
   soundToggle.checked = uiPrefs.soundEnabled;
+  hideControlsToggle.checked = Boolean(uiPrefs.hideControls);
 
   carLockNote.hidden = editable;
   for (const key of CAR_FIELDS) {
@@ -655,8 +666,10 @@ carSettingsForm.addEventListener('submit', (e) => {
     theme: themeSelect.value,
     showTrail: showTrailToggle.checked,
     soundEnabled: soundToggle.checked,
+    hideControls: hideControlsToggle.checked,
   });
   sound.setEnabled(uiPrefs.soundEnabled);
+  applyControlsBarVisibility();
 
   if (canEditCarDimensionsNow()) {
     const next = readCarSettingsForm();
@@ -678,6 +691,7 @@ resetCarBtn.addEventListener('click', () => {
   themeSelect.value = DEFAULT_UI_PREFS.theme;
   showTrailToggle.checked = DEFAULT_UI_PREFS.showTrail;
   soundToggle.checked = DEFAULT_UI_PREFS.soundEnabled;
+  hideControlsToggle.checked = DEFAULT_UI_PREFS.hideControls;
 });
 
 cancelSettingsBtn.addEventListener('click', () => {
@@ -1155,12 +1169,22 @@ bindAcceleratingButton(btnRight, (mult) => handleSteer(mult));
 bindAcceleratingButton(btnGo, (mult) => handleMoveStep(mult));
 btnDir.addEventListener('click', () => { btnDir.blur(); handleToggleDirection(); });
 
-// --- Canvas Touch / Drag Gestures ---
+// --- Canvas Touch / Drag & Multi-Tap Gestures ---
 // Drag starting outside the car contour => steer (swivel follows drag & trajectory curvature).
 // Drag starting inside the car contour  => move car along trajectory (selected direction only).
+// Double-tap outside the car contour    => change direction (Forward / Reverse).
+// Triple-tap outside the car contour    => straighten wheels to 0°.
 // Uses pure Pointer Events with setPointerCapture + CSS touch-action: none (no touchstart/touchmove
 // preventDefault() cross-API conflicts on Windows touchscreens) and rAF-coalesced redraws.
 const STEER_DRAG_PX_PER_STEP = 3.0;
+const STEER_START_SLOP_PX = 8.0;
+const TAP_MAX_TRAVEL_PX = 12.0;
+const TAP_MAX_DURATION_MS = 350;
+
+const outsideTapRecognizer = new OutsideTapRecognizer({
+  onDoubleTap: () => handleToggleDirection(),
+  onTripleTap: () => handleCenterSteering(),
+});
 
 function scheduleDragDraw() {
   if (dragDrawRaf !== null) return;
@@ -1170,7 +1194,10 @@ function scheduleDragDraw() {
   });
 }
 
-function cancelCanvasGesture() {
+function cancelCanvasGesture({ resetTaps = true } = {}) {
+  if (resetTaps) {
+    outsideTapRecognizer.cancel();
+  }
   if (dragDrawRaf !== null) {
     cancelAnimationFrame(dragDrawRaf);
     dragDrawRaf = null;
@@ -1206,7 +1233,7 @@ canvas.addEventListener('pointerdown', (e) => {
 
   // If a previous touch didn't fire pointerup cleanly, finish it before starting the new touch.
   if (activeGesture) {
-    cancelCanvasGesture();
+    cancelCanvasGesture({ resetTaps: false });
   }
 
   const rect = canvas.getBoundingClientRect();
@@ -1216,9 +1243,20 @@ canvas.addEventListener('pointerdown', (e) => {
   const worldPt = screenToWorld(sx, sy, vp);
   const insideCar = isPointInCarContour(worldPt.x, worldPt.y, game.pose, game.carConfig);
 
+  // If the user double-tapped outside to reverse and immediately grabbed the car,
+  // commit the direction change right away before starting the car drag.
+  if (insideCar) {
+    outsideTapRecognizer.flushPendingDoubleTap();
+  }
+
   activeGesture = {
     pointerId: e.pointerId,
     mode: insideCar ? 'move' : 'steer',
+    startX: sx,
+    startY: sy,
+    startTime: Date.now(),
+    maxTravelPx: 0,
+    dragStarted: insideCar,
     lastX: sx,
     lastY: sy,
     grabLocal: insideCar ? worldToLocal(game.pose, worldPt.x, worldPt.y) : null,
@@ -1241,6 +1279,17 @@ canvas.addEventListener('pointermove', (e) => {
   const rect = canvas.getBoundingClientRect();
   const sx = e.clientX - rect.left;
   const sy = e.clientY - rect.top;
+  const travel = Math.hypot(sx - activeGesture.startX, sy - activeGesture.startY);
+  if (travel > activeGesture.maxTravelPx) {
+    activeGesture.maxTravelPx = travel;
+  }
+
+  if (activeGesture.mode === 'steer' && !activeGesture.dragStarted) {
+    if (activeGesture.maxTravelPx < STEER_START_SLOP_PX) return;
+    activeGesture.dragStarted = true;
+    outsideTapRecognizer.flushPendingDoubleTap();
+  }
+
   const dx = sx - activeGesture.lastX;
   const dy = sy - activeGesture.lastY;
   activeGesture.lastX = sx;
@@ -1347,7 +1396,18 @@ canvas.addEventListener('pointermove', (e) => {
 
 function endCanvasGesture(e) {
   if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
-  cancelCanvasGesture();
+  const g = activeGesture;
+  const isOutsideTap =
+    e.type === 'pointerup' &&
+    g.mode === 'steer' &&
+    !g.dragStarted &&
+    !g.dirty &&
+    g.maxTravelPx <= TAP_MAX_TRAVEL_PX &&
+    Date.now() - g.startTime <= TAP_MAX_DURATION_MS;
+  cancelCanvasGesture({ resetTaps: e.type !== 'pointerup' });
+  if (isOutsideTap && !anyDialogOpen() && !game.isFinished() && !solving) {
+    outsideTapRecognizer.registerTap(g.startX, g.startY);
+  }
 }
 
 canvas.addEventListener('pointerup', endCanvasGesture);

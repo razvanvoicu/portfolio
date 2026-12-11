@@ -23,6 +23,7 @@ export const DEFAULT_UI_PREFS = Object.freeze({
   theme: 'light',
   showTrail: true,
   soundEnabled: false,
+  hideControls: false,
 });
 
 export function loadUiPrefs(storage = localStorage) {
@@ -32,6 +33,7 @@ export function loadUiPrefs(storage = localStorage) {
       theme: parsed.theme === 'dark' ? 'dark' : 'light',
       showTrail: parsed.showTrail !== undefined ? Boolean(parsed.showTrail) : DEFAULT_UI_PREFS.showTrail,
       soundEnabled: parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : DEFAULT_UI_PREFS.soundEnabled,
+      hideControls: parsed.hideControls !== undefined ? Boolean(parsed.hideControls) : DEFAULT_UI_PREFS.hideControls,
     };
   } catch {
     return { ...DEFAULT_UI_PREFS };
@@ -43,6 +45,7 @@ export function saveUiPrefs(prefs, storage = localStorage) {
     theme: prefs?.theme === 'dark' ? 'dark' : 'light',
     showTrail: Boolean(prefs?.showTrail),
     soundEnabled: Boolean(prefs?.soundEnabled),
+    hideControls: Boolean(prefs?.hideControls),
   };
   try {
     storage.setItem(PREFS_KEY, JSON.stringify(clean));

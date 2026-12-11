@@ -91,7 +91,7 @@
       <div id="stage-toast" class="stage-toast" role="status" aria-live="polite" hidden></div>
     </main>
 
-    <footer class="controls-bar" aria-label="Driving controls">
+    <footer id="controls-bar" class="controls-bar" aria-label="Driving controls">
       <button id="btn-left" class="ctrl-btn" type="button" aria-label="Steer left (Left Arrow)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m0 0l6-6m-6 6l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <kbd>←</kbd>
@@ -176,6 +176,10 @@
         <label class="switch-row" for="cfg-sound">
           <span>Subtle sound effects</span>
           <input id="cfg-sound" type="checkbox" role="switch">
+        </label>
+        <label class="switch-row" for="cfg-hide-controls">
+          <span>Hide lower buttons (larger arena)</span>
+          <input id="cfg-hide-controls" type="checkbox" role="switch">
         </label>
       </section>
       <hr>
@@ -306,7 +310,8 @@
       <p>
         <strong>Controls:</strong> <kbd>←</kbd>/<kbd>→</kbd> steer (0.5°), <kbd>Space</kbd> toggles Forward/Reverse,
         <kbd>Enter</kbd> advances 5 cm, <kbd>C</kbd>/<kbd>0</kbd>/<kbd>↑</kbd> (or tapping the steering pill) straightens wheels to 0°,
-        and holding <kbd>Shift</kbd> steps faster on desktop.
+        and holding <kbd>Shift</kbd> steps faster on desktop. On touchscreens or with a pointer: drag the car to move,
+        drag outside to steer, double-tap outside to switch Forward/Reverse, and triple-tap outside to straighten wheels.
       </p>
     </div>
   </dialog>

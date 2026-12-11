@@ -692,3 +692,101 @@ test('touch gesture helpers handle car hit-testing, orientation-aware steering d
   }
   assert.ok(totalSteps >= 29 && totalSteps <= 31, `Expected ~30 curved steps, got ${totalSteps}`);
 });
+
+test('OutsideTapRecognizer disambiguates double-tap (direction) and triple-tap (straighten) cleanly', async () => {
+  const { OutsideTapRecognizer } = await loadMods();
+  let doubleCount = 0;
+  let tripleCount = 0;
+  let scheduled = [];
+  let nextId = 1;
+
+  const rec = new OutsideTapRecognizer({
+    tapWindowMs: 300,
+    maxDistancePx: 50,
+    onDoubleTap: () => { doubleCount += 1; },
+    onTripleTap: () => { tripleCount += 1; },
+    schedule: (fn, ms) => {
+      const id = nextId++;
+      scheduled.push({ id, fn, ms, canceled: false });
+      return id;
+    },
+    cancelSchedule: (id) => {
+      const item = scheduled.find((s) => s.id === id);
+      if (item) item.canceled = true;
+    },
+  });
+
+  const firePending = () => {
+    const active = scheduled.filter((s) => !s.canceled);
+    scheduled = [];
+    for (const item of active) item.fn();
+  };
+
+  // Single tap -> nothing fires after window expires
+  assert.equal(rec.registerTap(100, 100, 1000), 'single');
+  firePending();
+  assert.equal(doubleCount, 0);
+  assert.equal(tripleCount, 0);
+
+  // Double tap -> toggles direction once window completes
+  assert.equal(rec.registerTap(100, 100, 2000), 'single');
+  assert.equal(rec.registerTap(110, 105, 2150), 'pending-double');
+  assert.equal(doubleCount, 0);
+  firePending();
+  assert.equal(doubleCount, 1);
+  assert.equal(tripleCount, 0);
+
+  // Triple tap -> straightens wheels immediately WITHOUT firing double-tap
+  assert.equal(rec.registerTap(200, 200, 3000), 'single');
+  assert.equal(rec.registerTap(205, 202, 3120), 'pending-double');
+  assert.equal(rec.registerTap(208, 198, 3250), 'triple');
+  assert.equal(tripleCount, 1);
+  assert.equal(doubleCount, 1);
+  firePending();
+  assert.equal(doubleCount, 1);
+
+  // Double tap followed immediately by car grab -> flushPendingDoubleTap commits direction right away
+  assert.equal(rec.registerTap(300, 300, 4000), 'single');
+  assert.equal(rec.registerTap(305, 300, 4100), 'pending-double');
+  assert.equal(rec.flushPendingDoubleTap(), true);
+  assert.equal(doubleCount, 2);
+  firePending();
+  assert.equal(doubleCount, 2);
+
+  // Taps too far apart do not combine into a double tap
+  assert.equal(rec.registerTap(50, 50, 5000), 'single');
+  assert.equal(rec.registerTap(250, 250, 5100), 'single');
+  firePending();
+  assert.equal(doubleCount, 2);
+  assert.equal(tripleCount, 1);
+});
+
+test('UI preferences default to showing lower buttons and persist hideControls', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { DEFAULT_UI_PREFS, loadUiPrefs, saveUiPrefs } = await loadMods();
+  const storage = makeMemoryStorage();
+
+  // Default shows lower buttons (hideControls === false)
+  assert.equal(DEFAULT_UI_PREFS.hideControls, false);
+  assert.equal(loadUiPrefs(storage).hideControls, false);
+
+  // Legacy saved prefs without hideControls still default to showing buttons
+  storage.setItem('parkingskill.prefs', JSON.stringify({ theme: 'dark', showTrail: false, soundEnabled: true }));
+  assert.equal(loadUiPrefs(storage).hideControls, false);
+
+  // Saving hideControls: true persists cleanly
+  const saved = saveUiPrefs({ theme: 'light', showTrail: true, soundEnabled: false, hideControls: true }, storage);
+  assert.equal(saved.hideControls, true);
+  assert.equal(loadUiPrefs(storage).hideControls, true);
+
+  // Verify CSS disables text selection globally (keeping form inputs selectable) and hides controls bar when hidden
+  const css = fs.readFileSync(path.join(__dirname, '../../sites/parkingskill/static/style.css'), 'utf8');
+  assert.match(css, /html,\s*body\s*\{[^}]*user-select:\s*none;/s);
+  assert.match(css, /input,\s*textarea,\s*select\s*\{[^}]*user-select:\s*text;/s);
+  assert.match(css, /\.controls-bar\[hidden\]\s*\{\s*display:\s*none;\s*\}/s);
+
+  const html = fs.readFileSync(path.join(__dirname, '../../sites/parkingskill/templates/index.html'), 'utf8');
+  assert.match(html, /id="controls-bar"/);
+  assert.match(html, /id="cfg-hide-controls"/);
+});
