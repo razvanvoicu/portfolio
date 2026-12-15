@@ -29,16 +29,41 @@
       <div class="nav-backdrop" id="nav-backdrop" hidden></div>
       <nav class="book-nav" id="book-nav" aria-label="Table of contents">
         <p class="nav-heading" id="nav-heading">Table of contents</p>
-        <div class="book" id="book-a-theory-of-steering">
-          <button class="book-toggle" id="book-toggle-a-theory-of-steering" type="button" aria-expanded="true" aria-controls="chapters-a-theory-of-steering">
-            <span class="book-title" id="book-title-a-theory-of-steering">A Theory of Steering?</span><span class="chevron" aria-hidden="true"></span>
+        <div class="book" id="book-agentic-language-learning">
+          <button class="book-toggle" id="book-toggle-agentic-language-learning" type="button" aria-expanded="true" aria-controls="chapters-agentic-language-learning">
+            <span class="book-title" id="book-title-agentic-language-learning">Agentic Language Learning</span><span class="chevron" aria-hidden="true"></span>
           </button>
-          <div class="chapter-list" id="chapters-a-theory-of-steering">
+          <div class="chapter-list" id="chapters-agentic-language-learning">
             <a
               class="chapter-link is-active"
-              id="link-steering-ackermann"
-              href="#steering-ackermann"
+              id="link-how-we-learn-a-new-language"
+              href="#how-we-learn-a-new-language"
               aria-current="page">
+                How We Learn a New Language
+            </a>
+            <a
+              class="chapter-link"
+              id="link-gamified-learning-experience"
+              href="#gamified-learning-experience">
+                A Gamified Learning Experience
+            </a>
+            <a
+              class="chapter-link"
+              id="link-generating-language-learning-content"
+              href="#generating-language-learning-content">
+                Generating Language Learning Content
+            </a>
+          </div>
+        </div>
+        <div class="book" id="book-a-theory-of-steering">
+          <button class="book-toggle" id="book-toggle-a-theory-of-steering" type="button" aria-expanded="false" aria-controls="chapters-a-theory-of-steering">
+            <span class="book-title" id="book-title-a-theory-of-steering">A Theory of Steering?</span><span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="chapter-list" id="chapters-a-theory-of-steering" hidden>
+            <a
+              class="chapter-link"
+              id="link-steering-ackermann"
+              href="#steering-ackermann">
                 Ackermann Steering
             </a>
             <a
@@ -256,6 +281,464 @@
       </figure>
 
       <main class="reading-pane" id="reading-pane">
+        <article class="chapter" id="article-how-we-learn-a-new-language" data-chapter="how-we-learn-a-new-language">
+          <div class="chapter-heading" id="heading-how-we-learn-a-new-language">
+            <span class="chapter-book-title" id="chapter-book-how-we-learn-a-new-language">Agentic Language Learning</span>
+            <span class="chapter-date" id="date-how-we-learn-a-new-language">December 15<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-how-we-learn-a-new-language">
+            <!-- ||how-we-learn-a-new-language.rst|| -->
+              <section id="how-we-learn-a-new-language">
+              <h2>How We Learn a New Language</h2>
+              <section id="a-language-worth-the-detour">
+              <h3>A language worth the detour</h3>
+              <p>Indonesian is, by a comfortable margin, the most welcoming major language I have
+              ever opened a textbook on. Verbs do not conjugate. Nouns have no gender and no
+              cases. There are no tenses in the European sense—no imperfect, no subjunctive, no
+              agreement to keep in your head while you assemble a sentence. <em>Saya makan</em> is &quot;I
+              eat&quot;, &quot;I ate&quot;, &quot;I am eating&quot; and &quot;I will eat&quot;, and the difference, when it
+              matters, is carried by a separate little word: <em>sudah</em> for already done, <em>belum</em>
+              for not yet, <em>sedang</em> for in progress, <em>akan</em> for still to come. Plurals, when
+              you need them, are often just the word said twice.</p>
+              <p>For someone whose mother tongue is Romanian, and who has spent years in English,
+              French and Italian with a little German and enough Spanish to follow a
+              conversation, this should be a holiday. Romance languages charge you rent in
+              morphology: every verb a table, every noun a gender, every adjective an
+              agreement. Indonesian hands you an almost bare grammar and says, go on.</p>
+              <p>And yet it is genuinely hard, which is the interesting part. It is hard in a way
+              that has nothing to do with difficulty as European languages measure it.</p>
+              <p>The first problem is that nothing is free. Between English, French, Italian,
+              Spanish and Romanian there is a vast shared warehouse of Latin and Greek: when I
+              meet <em>constitutionnel</em> or <em>costituzionale</em> I already know the word. Indonesian
+              gives you almost none of that. <em>Makan</em>, <em>minum</em>, <em>pergi</em>, <em>rumah</em>, <em>orang</em>—to eat,
+              to drink, to go, house, person—are simply new facts about the world. The
+              vocabulary has to be built from nothing rather than recognised.</p>
+              <p>The second problem is that Indonesian moves its complexity somewhere unfamiliar.
+              Where Romance languages inflect, Indonesian <strong>affixes</strong>, and it does so with a
+              productivity that feels alien. From the root <em>beli</em> (buy) you get <em>membeli</em> (to
+              buy), <em>dibeli</em> (to be bought), <em>pembeli</em> (buyer), <em>pembelian</em> (purchase),
+              <em>membelikan</em> (to buy for someone). The <em>meN-</em> prefix changes shape depending on
+              the consonant it meets: <em>mem-beli</em>, <em>men-dengar</em>, <em>meng-ambil</em>, <em>me-lihat</em>. None
+              of this is difficult in the way the French subjunctive is difficult, but there is
+              no scaffolding from any language I already speak. Add classifiers that you must
+              choose correctly when counting, <em>yang</em> doing the work of a relative pronoun, and
+              a politeness register that shifts with who you are talking to, and a confident
+              European polyglot is suddenly a beginner again.</p>
+              <p>That combination—a grammar simple enough to make real sentences in week one, and
+              differences deep enough to keep you honest—is exactly what makes it worth
+              building a learning app around.</p>
+              </section>
+              <section id="what-actually-has-to-be-learned">
+              <h3>What actually has to be learned</h3>
+              <p>Strip away the marketing and language learning is three problems that interact
+              badly.</p>
+              <p><strong>Vocabulary</strong> is a memory problem. You need thousands of arbitrary
+              sound-to-meaning pairings, and you need them available fast enough to be useful
+              mid-sentence. Memory is the easy part to model and the slow part to do.</p>
+              <p><strong>Grammar</strong> is a pattern problem. You need to internalise constructions until
+              they stop being rules you apply and start being shapes you reach for. Knowing
+              that <em>meN-</em> marks an active verb is not the same as producing <em>mengirim</em> without
+              stopping to think.</p>
+              <p><strong>Composition</strong> is where the two meet, and it is the part most courses fudge. You
+              can know every word in a sentence and still be unable to build it. Going from
+              simple to complex is not a matter of longer sentences; it is a matter of adding
+              one new thing at a time to a base you can already produce without effort.</p>
+              <p>The trap is that these three pull in different directions. Introduce vocabulary
+              fast and grammar has nothing stable to attach to. Drill grammar hard and the
+              learner stalls for want of words to put in the slots. Push composition before
+              either is secure and the learner guesses, succeeds by accident, and learns
+              nothing.</p>
+              </section>
+              <section id="modelling-the-learner">
+              <h3>Modelling the learner</h3>
+              <p>To teach adaptively you need a model of what the learner currently knows, and it
+              has to be a model of <em>words and patterns</em>, not of lessons completed.</p>
+              <p>For vocabulary, the useful abstraction is a per-word memory state: for every
+              lexeme the learner has met, how stable that memory currently is, how difficult
+              that particular word has proven for this particular person, when it is next due
+              for review, how many times it has been seen, and how many times it has been
+              forgotten. That is essentially the FSRS family of spaced-repetition models, and
+              its central insight is worth stating plainly: <strong>the best moment to review
+              something is just before you would have forgotten it.</strong> Review earlier and you
+              waste the repetition; review later and you are relearning from scratch. A word
+              answered correctly and quickly earns a longer interval. A word that lapses has
+              its interval cut and its difficulty raised, so it comes back sooner and more
+              often.</p>
+              <p>For grammar, the equivalent is a mastery score per construction—<em>bukan</em> before a
+              noun, <em>tidak</em> before a verb, the <em>meN-</em> active, the <em>di-</em> passive, <em>yang</em>
+              relative clauses—accumulated from whether the learner gets exercises that
+              exercise that construction right.</p>
+              <p>Alongside both sits a third structure that turns out to matter more than I
+              expected: a <strong>taxonomy of mistakes</strong>. Not &quot;wrong&quot;, but <em>which kind of wrong</em>—a
+              wrong affix, a wrong classifier, a wrong negator, a wrong aspect marker, a wrong
+              preposition, wrong word order. A learner who confuses <em>tidak</em> and <em>bukan</em> has a
+              specific, nameable gap, and a system that knows which gap can aim the next
+              exercise at it instead of serving generic review.</p>
+              </section>
+              <section id="measuring-the-learning-not-the-session">
+              <h3>Measuring the learning, not the session</h3>
+              <p>Here is the part I would argue is the real engineering problem, and the one I got
+              wrong first.</p>
+              <p>It is easy to measure sessions: exercises completed, streaks, minutes spent,
+              percentage correct. All of it is comfortable to display and nearly useless as a
+              measure of learning. The thing you actually want to know is narrower and much
+              harder: <em>for each individual word and pattern, is this person's grip on it
+              getting stronger or weaker?</em></p>
+              <p>That question only has a meaningful answer if every wrong answer is charged to
+              the right account. And that is where the subtlety lives. Consider an exercise
+              where the learner assembles a sentence from word tiles and puts the words in the
+              wrong order. Every individual word was known. The vocabulary was fine. What
+              failed was the arrangement. If you record that failure against each of the six
+              words in the sentence, you have just told your memory model that six perfectly
+              solid words are shaky—and the spaced-repetition scheduler, doing exactly what you
+              asked, will drag all six back for urgent review while the actual problem, word
+              order, goes untouched.</p>
+              <p>My first implementation did precisely this, and the symptom was a &quot;words to
+              review&quot; list that filled up with the most common words in the language—the ones
+              that appear in every sentence and therefore absorb the blame for every
+              word-order mistake. The fix was a rule that sounds obvious once stated and is
+              easy to violate: <strong>a mistake may only be charged to a word when it can be
+              pinpointed to exactly that word.</strong> A wrong answer on a gap-fill, where there is
+              one blank and one wrong choice, is evidence about that word. A wrong arrangement
+              is evidence about arrangement and about nothing else; it updates the pattern
+              score and leaves every word's memory state alone. If a mistake cannot be
+              attributed to a single lexeme with confidence, it is attributed to none.</p>
+              <p>There is a general principle hiding in that bug, and it applies well beyond
+              language apps. A measurement system that attributes outcomes carelessly does not
+              merely produce noisy data—it produces confident, specific, actionable
+              wrongness, and then the rest of your system faithfully acts on it. The
+              spaced-repetition scheduler was never broken. It was being fed a lie in exactly
+              the format it trusted.</p>
+              </section>
+              <section id="what-that-buys-you">
+              <h3>What that buys you</h3>
+              <p>With a per-word memory model, a per-pattern mastery score, and an error taxonomy
+              that only records what it can honestly attribute, a few things become possible
+              that a fixed curriculum cannot do.</p>
+              <p>You can introduce new material at a rate tuned to how the learner is coping,
+              rather than at the rate the syllabus author imagined. You can bring a word back
+              precisely when it is about to fade, instead of on a schedule. You can notice that
+              someone reliably confuses two affixes and aim at that specific confusion. And you
+              can tell the difference between a learner who is advancing and one who is merely
+              accumulating sessions.</p>
+              <p>What it does <em>not</em> buy you is content. A model that knows exactly which word to
+              practise next is useless without an exercise that practises it—one the learner
+              has not already memorised the shape of. That turns out to be the expensive
+              problem, and it is the subject of the next two chapters.</p>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-gamified-learning-experience" data-chapter="gamified-learning-experience" hidden>
+          <div class="chapter-heading" id="heading-gamified-learning-experience">
+            <span class="chapter-book-title" id="chapter-book-gamified-learning-experience">Agentic Language Learning</span>
+            <span class="chapter-date" id="date-gamified-learning-experience">December 15<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-gamified-learning-experience">
+            <!-- ||gamified-learning-experience.rst|| -->
+              <section id="a-gamified-learning-experience">
+              <h2>A Gamified Learning Experience</h2>
+              <p>Ulangi—<em>ulangi</em> is Indonesian for &quot;repeat it&quot;—is a small web app that teaches
+              Indonesian. This chapter is about what it actually puts in front of a learner,
+              and about the rules it refuses to break while doing so.</p>
+              <section id="the-shape-of-the-app">
+              <h3>The shape of the app</h3>
+              <p>The app is organised around <strong>topics</strong>: thirty-two of them, each a domain of
+              ordinary life—food and eating out, directions, markets and bargaining, banks,
+              pharmacy and medicine, the beach, celebrations and customs. A topic is not a
+              difficulty tier. It is a slice of vocabulary you would plausibly need on a
+              particular afternoon, and a learner picks one because they want it.</p>
+              <p>Within a topic there are two kinds of session, and the distinction matters more
+              than it looks.</p>
+              <p>A <strong>lesson</strong> teaches. It introduces new words and, every so often, a new piece of
+              grammar, and it builds exercises around them. Lessons are the spine of the
+              course: twelve per topic, each one assuming the one before it.</p>
+              <p><strong>Practice</strong> consolidates. It introduces nothing new. It takes what the learner
+              already knows and recombines it—across topics, deliberately—so that words stop
+              being tied to the lesson that taught them. Practice is also where
+              spaced-repetition review surfaces: words that are due come back here, in
+              sentences the learner has not seen before.</p>
+              <p>Inside a session, the app moves through phases: new material first, then review
+              of words that are due, then an error drill aimed at the learner's live mistake
+              types, then a mixed round that draws on everything. How much time each phase gets
+              depends on how the learner is coping—keeping up earns more new material, falling
+              behind earns more review.</p>
+              </section>
+              <section id="nine-ways-to-be-asked">
+              <h3>Nine ways to be asked</h3>
+              <p>A single exercise format gets boring and, worse, teaches only one skill. The app
+              has nine, and each exists because it tests something the others cannot.</p>
+              <p><strong>Gap fill</strong> puts one blank in a sentence and offers five words. It is the
+              cleanest possible test of a single lexical or grammatical choice, which also
+              makes it the most honest to measure.</p>
+              <p><strong>Affix picker</strong> is a gap fill where all five options share a root—<em>beli</em>,
+              <em>membeli</em>, <em>dibeli</em>, <em>pembeli</em>, <em>pembelian</em>—so the only question is which
+              derivation the sentence needs. This is the workhorse for Indonesian's affix
+              system.</p>
+              <p><strong>Word bank build</strong> and <strong>scramble</strong> hand over the words of a sentence as tiles
+              to be arranged. These test composition, which no multiple-choice format reaches.</p>
+              <p><strong>Tap pairs</strong> matches Indonesian to English across several pairs at once: pure
+              vocabulary, fast, low effort.</p>
+              <p><strong>Dialogue choice</strong> sets a situation—&quot;the waiter asks what you want to drink&quot;—and
+              asks for the natural reply. It tests whether the learner can select register and
+              idiom, not just grammar.</p>
+              <p><strong>Listen and tap</strong> plays the sentence and asks which one was heard. Listening is
+              the skill most neglected by text-first courses and the one most needed on arrival.</p>
+              <p><strong>Minimal pair</strong> isolates two words that differ in one sound.</p>
+              <p><strong>Error detective</strong> shows a sentence with exactly one wrong word and asks the
+              learner to point at it. This is the only format that tests recognition of
+              incorrectness rather than production of correctness, and it is remarkably good at
+              exposing shaky grammar.</p>
+              </section>
+              <section id="three-axes-of-difficulty">
+              <h3>Three axes of difficulty</h3>
+              <p>Difficulty in this app increases along three separate axes, and keeping them
+              separate was a deliberate decision.</p>
+              <p><strong>Vocabulary</strong> grows in frequency order. Each topic has a committed list of
+              starting words, ordered by how soon a learner will actually need them, and the
+              course works through that list before inventing anything of its own. The common
+              words come first because they are the ones that unlock sentences.</p>
+              <p><strong>Grammar</strong> follows its own curriculum, and this is the axis that took the most
+              thought. Constructions are sequenced across the whole course rather than per
+              topic: basic word order, then negating verbs with <em>tidak</em>, then negating nouns
+              with <em>bukan</em>, then <em>mau</em> and <em>bisa</em>, then <em>ke</em> and <em>di</em>, then classifiers, then
+              aspect markers, then obligation, then the <em>meN-</em> active, the <em>di-</em> passive, the
+              <em>ber-</em> and <em>ter-</em> prefixes, <em>yang</em> relative clauses, conditionals, and the
+              causative and applicative suffixes. One new construction arrives roughly every
+              three lessons and stays in focus for that whole window—introduced, then
+              practised—before the next one begins.</p>
+              <p>Crucially, each construction brings its own function words with it. <em>Di</em> arrives
+              with <em>di+LOCATION</em>. <em>Yang</em> arrives with the relative clause. <em>Sudah</em>, <em>belum</em>,
+              <em>sedang</em> and <em>akan</em> arrive together with the aspect marker. A word is never
+              taught before the grammar that gives it meaning, which sounds obvious and is
+              surprisingly easy to get wrong: my first version scheduled all the common
+              function words in lesson one, where a learner had no construction to use them in
+              and the first lesson consisted entirely of <em>itu, ini, yang, dan, atau, di, ke</em>
+              with no content words to build a sentence from.</p>
+              <p><strong>Sentence complexity</strong> then follows from the other two. It is not a dial anyone
+              sets; it is what you get when the vocabulary and the available constructions both
+              grow.</p>
+              </section>
+              <section id="the-guardrails">
+              <h3>The guardrails</h3>
+              <p>The difference between a language app that works and one that merely looks
+              finished is almost entirely in what it refuses to ship. These are the rules the
+              app enforces in code, not in hope.</p>
+              <p><strong>No tells.</strong> An exercise must not be answerable without reading the Indonesian.
+              Two versions of this bug shipped before I caught them. First, capitalisation: the
+              model would write the correct option as a natural capitalised sentence and the
+              distractors as lower-case fragments, so the answer was the one with the capital
+              letter—visible at a glance, and surviving any shuffle. Now every choice is forced
+              to lower case, with one deliberate exception for <em>error detective</em>, where the
+              option must match a token in the displayed sentence exactly. Second, length: a
+              full sentence among four one-word options is equally obvious. The app now refuses
+              any multiple-choice exercise that mixes word-length and sentence-length options.</p>
+              <p><strong>Decoys must be wrong grammar, never misspellings.</strong> A distractor like <em>flim</em>
+              for <em>film</em> teaches nothing—recognising a typo is not a language skill. Every
+              wrong option has to be a mistake a learner would plausibly make: a wrong affix, a
+              wrong classifier, a wrong negator, a wrong aspect marker, a wrong word order.
+              Every word in every field, including the wrong options, has to be spelled
+              correctly.</p>
+              <p><strong>Sentences must be things a person would say.</strong> Grammatical is not the bar. &quot;I
+              like reading this book today&quot; is perfectly grammatical and nobody has ever said
+              it—it welds a habitual <em>like</em> onto a one-off <em>today</em>. The authoring prompt names
+              this failure explicitly and the proofreading pass is instructed to reject
+              sentences that read like grammar-book examples rather than something overheard
+              at a warung.</p>
+              <p><strong>No verbatim repetition.</strong> This is the guardrail with the most machinery behind
+              it. A learner who sees the same exercise twice does not practise the word; they
+              remember the exercise. The symptom is unmistakable once you have felt it: you see
+              <em>bukan</em> among the options and you know it is the answer without reading the
+              sentence. The app therefore keeps any exercise out of circulation for a cooling
+              period after it is asked, and—more importantly—when a word is due for review it
+              asks for a <em>new</em> sentence built around that word rather than replaying the stored
+              exercise that happens to contain it. Spaced repetition has to retest the word,
+              not the puzzle.</p>
+              <p><strong>Phone-friendly, minimal typing.</strong> Every exercise is answerable by tapping.
+              Nobody is going to type Indonesian on a phone keyboard on a bus, and an app that
+              demands it will be abandoned. Tiles, options and pairs; no free-text fields.</p>
+              <p><strong>A steady rate of new material.</strong> At most a handful of new words per lesson, one
+              new construction per three lessons. The temptation to dump vocabulary is strong
+              and the result is a learner who recognises much and can produce nothing.</p>
+              </section>
+              <section id="adapting-and-what-adaptation-costs">
+              <h3>Adapting, and what adaptation costs</h3>
+              <p>The first dozen lessons of every topic are identical for everybody, and that is
+              not a limitation—it is the honest answer to a real constraint. On lesson one there
+              is no learner model worth the name. There is no error history, no memory state,
+              no evidence of what this particular person finds hard. A system that
+              &quot;personalises&quot; at that point is making things up.</p>
+              <p>So the opening of every topic is a fixed, pre-written course: the same
+              frequency-ordered vocabulary, the same grammar sequence, the same exercises for
+              every learner. It is served instantly and costs nothing to serve.</p>
+              <p>Past that point, enough has accumulated to be worth acting on—which words have
+              lapsed, which affixes get confused, how fast new material is being absorbed—and
+              the app switches to generating content on demand: new sentences aimed at this
+              learner's due words and live mistake types. Practice works this way from the
+              start, because recombining <em>this</em> learner's vocabulary is precisely what it is
+              for.</p>
+              <p>That switch has a price, and it is a real one: every dynamically generated
+              exercise is a model call, and model calls cost money per learner per session in a
+              way that static content does not. The boundary between the written course and the
+              generated one is therefore not just a pedagogical decision but an economic one.
+              Getting that boundary right—and making the generated side cheap enough to be
+              viable—is what the next chapter is about.</p>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-generating-language-learning-content" data-chapter="generating-language-learning-content" hidden>
+          <div class="chapter-heading" id="heading-generating-language-learning-content">
+            <span class="chapter-book-title" id="chapter-book-generating-language-learning-content">Agentic Language Learning</span>
+            <span class="chapter-date" id="date-generating-language-learning-content">December 15<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-generating-language-learning-content">
+            <!-- ||generating-language-learning-content.rst|| -->
+              <section id="generating-language-learning-content">
+              <h2>Generating Language Learning Content</h2>
+              <p>A language course is a content problem wearing an engineering costume. Thirty-two
+              topics at twelve lessons each, roughly eleven exercises per lesson, every
+              exercise carrying a sentence, five glossed options, a tagged mistake type, a word
+              list and often a line of audio text—that is a few thousand carefully constrained
+              artefacts. Writing them by hand is a career. Generating them is a system.</p>
+              <p>This is an <strong>AI-native</strong> app in a specific and slightly uncomfortable sense: it
+              does not use a model as a feature bolted onto a working product. The content
+              <em>is</em> model output. Without a model there is no course. That shifts the engineering
+              problem from &quot;call an API&quot; to &quot;build the gates that make the output safe to ship&quot;.</p>
+              <section id="the-pipeline">
+              <h3>The pipeline</h3>
+              <p>Every exercise passes the same path, whether it was written months ago for the
+              static course or generated for one learner thirty seconds ago.</p>
+              <p>First, <strong>composition</strong>. The authoring model receives a brief: the topic, the
+              words this learner already knows, the specific words this lesson must introduce,
+              the grammar constructions unlocked so far, the one currently in focus, the
+              learner's live mistake types, and the register. It returns a batch of exercises
+              as structured JSON against a strict schema, so a response either parses into the
+              expected shape or is an error—the backend never interprets prose.</p>
+              <p>Second, <strong>deterministic gates</strong>, in code. Does the exercise use only permitted
+              vocabulary? Does a tapped exercise have exactly five options with exactly one
+              correct? Is every Indonesian word spelled correctly? Is any field accidentally in
+              English? Does any choice carry a capital letter that would give the answer away?
+              Do the options mix single words with whole sentences? Does the construction it
+              claims to teach match one the learner has reached? Each of these is a rule that
+              can be checked without judgement, so it is checked without judgement.</p>
+              <p>Third, <strong>proofreading</strong>: a second model pass that reads the exercises as a
+              learner would and drops the ones whose English does not hold up, whose sentence
+              nobody would say, or whose gloss quietly omits a word.</p>
+              <p>The gates run both at authoring time <em>and</em> at serving time. That detail earns its
+              keep: when I discovered the capitalisation tell, fixing the gate immediately
+              stopped broken exercises from being served, without waiting on a data migration.
+              The stored content was still wrong, but no learner saw it.</p>
+              </section>
+              <section id="the-cost-problem">
+              <h3>The cost problem</h3>
+              <p>Then the bills arrived, and the architecture changed.</p>
+              <p>The first thing I learned is that I had no idea what anything cost. The app
+              logged nothing about token usage, and with thinking enabled that is a serious
+              blind spot—<strong>thinking tokens are billed as output and never appear in the
+              response.</strong> You cannot see them by inspecting what came back. I added a single
+              log line reporting input, cached input, and output tokens per call, and
+              immediately had numbers instead of opinions.</p>
+              <p>They were clarifying. A compose call averaged <strong>just over 14,000 output tokens</strong>.
+              A proofreading call averaged <strong>64</strong>. Two-thirds of all calls accounted for a fifth
+              of a percent of the output. Every intuition I had about where the money went was
+              wrong, and the fix followed directly from the measurement: thinking was switched
+              off for the proofreading pass, which does not need deliberation to check a
+              sentence against a short rubric. That one change cut the cost of a third of all
+              calls to nearly nothing.</p>
+              <p>The measurement corrected me twice more. I had confidently reported that prompt
+              caching was not engaging, on the grounds that the system prompt looked just under
+              the minimum cacheable size—an estimate I had made by dividing characters by four.
+              The usage log showed cached reads covering roughly 85% of the compose prompt. It
+              had been working the whole time. And I had reported lesson sizes as declining with
+              depth, having watched one round produce more thin lessons than usual; measured
+              across all twelve levels, the average sat between 9.1 and 10.3 exercises with no
+              trend at all. I had pattern-matched on a single round.</p>
+              </section>
+              <section id="batching-and-the-bug-it-exposed">
+              <h3>Batching, and the bug it exposed</h3>
+              <p>The largest saving was structural. Batch APIs offer a <strong>50% discount</strong> for work
+              that does not need an immediate answer, which describes pre-generating a course
+              perfectly—nobody is waiting.</p>
+              <p>My first reading was that batching did not fit, because each lesson depends on
+              the vocabulary the previous lesson taught, making a topic's twelve lessons
+              strictly sequential. That reading was wrong, and the correction came from asking
+              the obvious question I had skipped: lesson five of <em>Travel</em> depends on lesson four
+              of <em>Travel</em>, but it has no relationship whatsoever to lesson five of <em>Markets</em>.
+              The dependency runs down each topic, not across them. So the unit of work is a
+              <strong>level across all topics</strong>: thirty-eight requests—nineteen topics, two halves
+              each—submitted as one batch, at half price. Only the next lesson of the same topic
+              has to wait.</p>
+              <p>Batching then exposed a bug that had been hiding for weeks. The first batched
+              level produced usable lessons for only ten of nineteen topics, with seven replies
+              truncated outright. The per-request shape was byte-identical to the sequential
+              path, so nothing about batching had broken it—what had changed was that the old
+              path retried each lesson up to three times and kept the best attempt, which had
+              been quietly masking frequent truncation. <span class="docutils literal">max_tokens</span> caps thinking <em>and</em>
+              written output together, and with 14,000 tokens of typical output a 16,000 ceiling
+              left almost no headroom.</p>
+              <p>The resolution was to recognise that the ceiling had been set for the wrong
+              reason. A live request is held open while it runs, so its budget has to be small
+              enough to answer before the connection times out. A batched request is collected
+              later; no connection is waiting. Splitting the two—16,000 for live, 48,000 for
+              batched—took the next level from ten of nineteen topics with seven truncations to
+              eighteen of nineteen with none. And because only generated tokens are billed, the
+              higher ceiling costs nothing until it is used.</p>
+              <p>Two further lessons came from operating the thing. First, <strong>batch latency is
+              almost entirely queue time</strong>: one topic's two requests took 187 seconds, nineteen
+              topics' thirty-eight took 219. A batch of one costs nearly what a batch of
+              nineteen costs. My initial design grouped requests by lesson <em>index</em>, which meant
+              any topic that fell behind got stranded in a submission containing only itself.
+              Rebuilding it to batch every topic that still owed a lesson—each request carrying
+              its own topic's index—meant stragglers caught up inside the main batch and no run
+              was ever wasted again.</p>
+              <p>Second, <strong>a batch is billed the moment it is submitted</strong>. When a run was
+              interrupted while polling, the work was already paid for and sitting on the
+              server; rerunning would have bought it twice. Adding a path to collect an
+              already-submitted batch turned that from a loss into a 31-second recovery, and it
+              is now permanent, because any interruption during a multi-minute poll strands a
+              paid batch.</p>
+              </section>
+              <section id="static-to-a-point-then-generated">
+              <h3>Static to a point, then generated</h3>
+              <p>All of which leads to the decision that shapes the app's economics.</p>
+              <p>The opening twelve lessons of every topic are <strong>pre-generated and committed as
+              data</strong>. They are identical for every learner, because on a first lesson there is
+              no learner model to personalise against—so personalising would be invention, not
+              adaptation. They are written once, reviewed, and served thereafter at the cost of
+              reading a file: no model call, no latency, no per-learner spend. Nearly four
+              thousand exercises are now in that committed course.</p>
+              <p>Past that point, the app generates. By then there is a real profile—lapsed words,
+              confused affixes, an absorption rate—and generated content is genuinely better
+              than anything a fixed syllabus could offer. It also costs money per session,
+              which is exactly the right trade: pay nothing for the part that is the same for
+              everyone, and pay for the part that is specific to one person.</p>
+              <p>The numbers that made this tractable: a full level across nineteen topics measured
+              <strong>$2.78</strong>, so the nineteen incomplete topics cost roughly <strong>$28</strong> to finish—against
+              about $56 unbatched, and against a per-learner cost that would have recurred
+              forever had the opening lessons been generated on demand.</p>
+              </section>
+              <section id="what-the-experience-taught-me">
+              <h3>What the experience taught me</h3>
+              <p>Three things, none of them specific to language learning.</p>
+              <p><strong>Measure before optimising, and then believe the measurement over yourself.</strong>
+              Every cost intuition I had was wrong, and two of my confident public claims were
+              wrong in ways only a log line could reveal. The thinking tokens were invisible by
+              construction; the caching I declared broken was working; the trend I reported did
+              not exist.</p>
+              <p><strong>Constraints belong in code, not in prompts.</strong> Asking a model nicely not to
+              capitalise the correct answer is a hope. Lower-casing every choice is a
+              guarantee. The prompt explains the intent; the gate enforces it; and when the
+              gate also runs at serving time, fixing it fixes the past as well as the future.</p>
+              <p><strong>Retries hide defects.</strong> The truncation bug existed for weeks behind a
+              best-of-three retry loop that made the symptom intermittent instead of visible.
+              Removing the retry did not cause the bug—it revealed it. Resilience that papers
+              over a systematic failure is worse than a clean failure, because it converts a bug
+              you would fix into a cost you keep paying.</p>
+              </section>
+              </section>
+          </div>
+        </article>
         <article class="chapter" id="article-ai-in-the-browser" data-chapter="ai-in-the-browser" hidden>
           <div class="chapter-heading" id="heading-ai-in-the-browser">
             <span class="chapter-book-title" id="chapter-book-ai-in-the-browser">A Universal Calorie Burn Counter</span>
@@ -4677,7 +5160,7 @@ w(t)     = 1 − w_raw(t)   if swapped, else w_raw(t)</code></pre>
               </section>
           </div>
         </article>
-        <article class="chapter" id="article-steering-ackermann" data-chapter="steering-ackermann">
+        <article class="chapter" id="article-steering-ackermann" data-chapter="steering-ackermann" hidden>
           <div class="chapter-heading" id="heading-steering-ackermann">
             <span class="chapter-book-title" id="chapter-book-steering-ackermann">A Theory of Steering?</span>
             <span class="chapter-date" id="date-steering-ackermann">December 9<sup>th</sup>, 2026</span>
