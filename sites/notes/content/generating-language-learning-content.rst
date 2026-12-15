@@ -42,6 +42,17 @@ keep: when I discovered the capitalisation tell, fixing the gate immediately
 stopped broken exercises from being served, without waiting on a data migration.
 The stored content was still wrong, but no learner saw it.
 
+.. container:: shots wide-fig
+
+   .. image:: /assets/ulangi/pipeline.svg
+      :align: center
+      :alt: A left-to-right pipeline. The brief feeds a compose model call of about fourteen thousand output tokens, then a dashed box of six deterministic code gates, then a proofreading model call of about sixty-four output tokens with thinking off, then the kept exercise. Failed items drop out at the gates and at proofreading, and an arrow loops back to show the same gates running again at serving time.
+
+.. container:: caption
+
+   The path every exercise takes. The two model calls look symmetrical and are
+   not: compose accounts for almost all the spend, proofreading for almost none.
+
 The cost problem
 ----------------
 
@@ -87,6 +98,18 @@ The dependency runs down each topic, not across them. So the unit of work is a
 **level across all topics**: thirty-eight requests—nineteen topics, two halves
 each—submitted as one batch, at half price. Only the next lesson of the same topic
 has to wait.
+
+.. container:: shots wide-fig
+
+   .. image:: /assets/ulangi/batching-waves.svg
+      :align: center
+      :alt: Two panels. The left shows one topic's lessons in a row with curved arrows chaining each to the next, concluding that a topic cannot be batched. The right shows nineteen topic rows as a grid, with a vertical band enclosing the same lesson column across every row, labelled one batch of thirty-eight requests. A footnote records that two requests took 187 seconds while thirty-eight took 219.
+
+.. container:: caption
+
+   The same twelve lessons, read two ways. My first reading saw only the
+   left-hand panel and ruled batching out; the saving was entirely in noticing
+   that the right-hand panel describes the same work.
 
 Batching then exposed a bug that had been hiding for weeks. The first batched
 level produced usable lessons for only ten of nineteen topics, with seven replies

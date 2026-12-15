@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-label="The same word-order mistake charged two different ways">
+  <style>
+    .bg { fill: #fffdf8; }
+    .panel { fill: #f7f4ed; stroke: #deded3; stroke-width: 1.5; }
+    .ttl { font: 600 15px "Segoe UI", Arial, sans-serif; }
+    .ttl-bad { fill: #a8543f; }
+    .ttl-good { fill: #2e695c; }
+    .lbl { font: 12.5px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .tile { fill: #fffdf8; stroke: #c9bfae; stroke-width: 1.2; }
+    .tileword { font: 13px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .barbed { fill: #e8e4da; }
+    .bar-ok { fill: #2e695c; }
+    .bar-hit { fill: #c08a74; }
+    .barlbl { font: 11px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .arrow { stroke: #a8543f; stroke-width: 1.4; }
+    .arrow-good { stroke: #2e695c; stroke-width: 1.6; }
+    .note { font: italic 12.5px Georgia, serif; fill: #68746d; }
+    .verdict { font: 600 13px "Segoe UI", Arial, sans-serif; }
+  </style>
+
+  <rect class="bg" width="880" height="440" />
+
+  <!-- ================= LEFT: charged to every word ================= -->
+  <rect class="panel" x="20" y="20" width="410" height="400" rx="12" />
+  <text class="ttl ttl-bad" x="40" y="48">Charged to every word</text>
+  <text class="lbl" x="40" y="68">what the first version did</text>
+
+  <!-- the learner's wrong arrangement -->
+  <text class="lbl" x="40" y="96">the learner arranged:</text>
+  <g>
+    <rect class="tile" x="40" y="106" width="58" height="26" rx="5" />
+    <text class="tileword" x="69" y="124" text-anchor="middle">nasi</text>
+    <rect class="tile" x="104" y="106" width="58" height="26" rx="5" />
+    <text class="tileword" x="133" y="124" text-anchor="middle">saya</text>
+    <rect class="tile" x="168" y="106" width="68" height="26" rx="5" />
+    <text class="tileword" x="202" y="124" text-anchor="middle">makan</text>
+    <rect class="tile" x="242" y="106" width="68" height="26" rx="5" />
+    <text class="tileword" x="276" y="124" text-anchor="middle">goreng</text>
+  </g>
+  <text class="note" x="40" y="152">every word known — only the order is wrong</text>
+
+  <!-- six arrows fanning down -->
+  <g class="arrow">
+    <line x1="60" y1="166" x2="60" y2="196" />
+    <line x1="118" y1="166" x2="118" y2="196" />
+    <line x1="176" y1="166" x2="176" y2="196" />
+    <line x1="234" y1="166" x2="234" y2="196" />
+    <line x1="292" y1="166" x2="292" y2="196" />
+    <line x1="350" y1="166" x2="350" y2="196" />
+  </g>
+
+  <!-- word memory bars, all knocked down -->
+  <text class="lbl" x="40" y="222">word memory</text>
+  <g>
+    <rect class="barbed" x="46" y="232" width="28" height="110" rx="4" />
+    <rect class="bar-hit" x="46" y="312" width="28" height="30" rx="4" />
+    <rect class="barbed" x="104" y="232" width="28" height="110" rx="4" />
+    <rect class="bar-hit" x="104" y="306" width="28" height="36" rx="4" />
+    <rect class="barbed" x="162" y="232" width="28" height="110" rx="4" />
+    <rect class="bar-hit" x="162" y="316" width="28" height="26" rx="4" />
+    <rect class="barbed" x="220" y="232" width="28" height="110" rx="4" />
+    <rect class="bar-hit" x="220" y="310" width="28" height="32" rx="4" />
+    <rect class="barbed" x="278" y="232" width="28" height="110" rx="4" />
+    <rect class="bar-hit" x="278" y="318" width="28" height="24" rx="4" />
+    <rect class="barbed" x="336" y="232" width="28" height="110" rx="4" />
+    <rect class="bar-hit" x="336" y="308" width="28" height="34" rx="4" />
+  </g>
+  <text class="barlbl" x="60" y="358" text-anchor="middle">saya</text>
+  <text class="barlbl" x="118" y="358" text-anchor="middle">makan</text>
+  <text class="barlbl" x="176" y="358" text-anchor="middle">nasi</text>
+  <text class="barlbl" x="234" y="358" text-anchor="middle">goreng</text>
+  <text class="barlbl" x="292" y="358" text-anchor="middle">itu</text>
+  <text class="barlbl" x="350" y="358" text-anchor="middle">di</text>
+
+  <text class="verdict ttl-bad" x="40" y="390">Six solid words reported as shaky.</text>
+  <text class="note" x="40" y="408">The scheduler drags them all back — the order is never drilled.</text>
+
+  <!-- ================= RIGHT: charged to the arrangement ================= -->
+  <rect class="panel" x="450" y="20" width="410" height="400" rx="12" />
+  <text class="ttl ttl-good" x="470" y="48">Charged to the arrangement</text>
+  <text class="lbl" x="470" y="68">what the rule requires now</text>
+
+  <text class="lbl" x="470" y="96">the learner arranged:</text>
+  <g>
+    <rect class="tile" x="470" y="106" width="58" height="26" rx="5" />
+    <text class="tileword" x="499" y="124" text-anchor="middle">nasi</text>
+    <rect class="tile" x="534" y="106" width="58" height="26" rx="5" />
+    <text class="tileword" x="563" y="124" text-anchor="middle">saya</text>
+    <rect class="tile" x="598" y="106" width="68" height="26" rx="5" />
+    <text class="tileword" x="632" y="124" text-anchor="middle">makan</text>
+    <rect class="tile" x="672" y="106" width="68" height="26" rx="5" />
+    <text class="tileword" x="706" y="124" text-anchor="middle">goreng</text>
+  </g>
+  <text class="note" x="470" y="152">the mistake cannot be pinned to one word</text>
+
+  <!-- one arrow to the pattern -->
+  <line class="arrow-good" x1="560" y1="166" x2="560" y2="196" />
+
+  <text class="lbl" x="470" y="222">word order pattern</text>
+  <rect class="barbed" x="470" y="232" width="120" height="40" rx="5" />
+  <rect class="bar-hit" x="470" y="232" width="44" height="40" rx="5" />
+  <text class="barlbl" x="604" y="256">mastery drops here</text>
+
+  <!-- word bars untouched -->
+  <text class="lbl" x="470" y="300">word memory</text>
+  <g>
+    <rect class="bar-ok" x="476" y="310" width="28" height="56" rx="4" />
+    <rect class="bar-ok" x="534" y="310" width="28" height="56" rx="4" />
+    <rect class="bar-ok" x="592" y="310" width="28" height="56" rx="4" />
+    <rect class="bar-ok" x="650" y="310" width="28" height="56" rx="4" />
+    <rect class="bar-ok" x="708" y="310" width="28" height="56" rx="4" />
+    <rect class="bar-ok" x="766" y="310" width="28" height="56" rx="4" />
+  </g>
+  <text class="barlbl" x="490" y="382" text-anchor="middle">saya</text>
+  <text class="barlbl" x="548" y="382" text-anchor="middle">makan</text>
+  <text class="barlbl" x="606" y="382" text-anchor="middle">nasi</text>
+  <text class="barlbl" x="664" y="382" text-anchor="middle">goreng</text>
+  <text class="barlbl" x="722" y="382" text-anchor="middle">itu</text>
+  <text class="barlbl" x="780" y="382" text-anchor="middle">di</text>
+
+  <text class="verdict ttl-good" x="470" y="408">Untouched — and the real gap is recorded.</text>
+</svg>

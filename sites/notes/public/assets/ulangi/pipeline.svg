@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-label="The exercise authoring pipeline and where its gates run">
+  <style>
+    .bg { fill: #fffdf8; }
+    .box { fill: #f7f4ed; stroke: #c9bfae; stroke-width: 1.5; }
+    .box-model { fill: #e8f0e9; stroke: #2e695c; stroke-width: 1.6; }
+    .box-gate { fill: #fffdf8; stroke: #2e695c; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .ttl { font: 600 13.5px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .sub { font: 11.5px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .gate { font: 11.5px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .flow { stroke: #2e695c; stroke-width: 2; fill: none; marker-end: url(#tip); }
+    .drop { stroke: #a8543f; stroke-width: 1.6; fill: none; stroke-dasharray: 4 3; marker-end: url(#tipred); }
+    .droplbl { font: 11px "Segoe UI", Arial, sans-serif; fill: #a8543f; }
+    .badge { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #2e695c; }
+    .cap { font: italic 12px Georgia, serif; fill: #68746d; }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e695c" />
+    </marker>
+    <marker id="tipred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8543f" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="880" height="430" />
+
+  <!-- brief -->
+  <rect class="box" x="24" y="96" width="140" height="104" rx="9" />
+  <text class="ttl" x="94" y="122" text-anchor="middle">The brief</text>
+  <text class="sub" x="94" y="142" text-anchor="middle">words known</text>
+  <text class="sub" x="94" y="158" text-anchor="middle">words to teach</text>
+  <text class="sub" x="94" y="174" text-anchor="middle">grammar in focus</text>
+  <text class="sub" x="94" y="190" text-anchor="middle">live mistakes</text>
+
+  <line class="flow" x1="166" y1="148" x2="204" y2="148" />
+
+  <!-- compose -->
+  <rect class="box-model" x="206" y="104" width="128" height="88" rx="9" />
+  <text class="ttl" x="270" y="130" text-anchor="middle">Compose</text>
+  <text class="sub" x="270" y="150" text-anchor="middle">model call</text>
+  <text class="sub" x="270" y="166" text-anchor="middle">strict JSON schema</text>
+  <text class="badge" x="270" y="184" text-anchor="middle">≈14,000 out</text>
+
+  <line class="flow" x1="336" y1="148" x2="374" y2="148" />
+
+  <!-- deterministic gates -->
+  <rect class="box-gate" x="376" y="62" width="176" height="172" rx="9" />
+  <text class="ttl" x="464" y="86" text-anchor="middle">Gates, in code</text>
+  <text class="gate" x="392" y="108">· permitted vocabulary only</text>
+  <text class="gate" x="392" y="128">· five options, one correct</text>
+  <text class="gate" x="392" y="148">· spelling, in every field</text>
+  <text class="gate" x="392" y="168">· no capitalisation tell</text>
+  <text class="gate" x="392" y="188">· no mixed option lengths</text>
+  <text class="gate" x="392" y="208">· construction is unlocked</text>
+  <text class="sub" x="464" y="228" text-anchor="middle">no judgement required</text>
+
+  <line class="flow" x1="554" y1="148" x2="592" y2="148" />
+
+  <!-- proofread -->
+  <rect class="box-model" x="594" y="104" width="128" height="88" rx="9" />
+  <text class="ttl" x="658" y="130" text-anchor="middle">Proofread</text>
+  <text class="sub" x="658" y="150" text-anchor="middle">model call</text>
+  <text class="sub" x="658" y="166" text-anchor="middle">thinking off</text>
+  <text class="badge" x="658" y="184" text-anchor="middle">≈64 out</text>
+
+  <line class="flow" x1="724" y1="148" x2="762" y2="148" />
+
+  <!-- kept -->
+  <rect class="box" x="764" y="112" width="92" height="72" rx="9" />
+  <text class="ttl" x="810" y="140" text-anchor="middle">Kept</text>
+  <text class="sub" x="810" y="160" text-anchor="middle">served to</text>
+  <text class="sub" x="810" y="174" text-anchor="middle">a learner</text>
+
+  <!-- drops -->
+  <path class="drop" d="M464 240 L 464 276" />
+  <text class="droplbl" x="474" y="268">fails a rule → dropped</text>
+  <path class="drop" d="M658 198 L 658 276" />
+  <text class="droplbl" x="668" y="268">reads wrong → dropped</text>
+
+  <!-- the serving-time repeat -->
+  <rect class="box-gate" x="186" y="306" width="560" height="62" rx="9" />
+  <text class="ttl" x="466" y="330" text-anchor="middle">The same gates run again at serving time</text>
+  <text class="sub" x="466" y="352" text-anchor="middle">so fixing a rule stops bad stored content being served, without waiting on a migration</text>
+  <path class="flow" d="M464 234 L 464 252 L 120 252 L 120 337 L 184 337" />
+
+  <text class="cap" x="24" y="404">Every exercise takes this path — whether it was written months ago for the fixed course or thirty seconds ago for one learner.</text>
+</svg>

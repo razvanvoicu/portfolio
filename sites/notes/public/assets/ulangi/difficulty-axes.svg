@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-label="Three axes of difficulty across twelve lessons">
+  <style>
+    .bg { fill: #fffdf8; }
+    .band { fill: #f7f4ed; stroke: #deded3; stroke-width: 1; }
+    .axis { stroke: #deded3; stroke-width: 1.2; }
+    .trk { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .sub { font: 11.5px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .tick { font: 11px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .vocab { fill: #2e695c; }
+    .gram { fill: #e8f0e9; stroke: #2e695c; stroke-width: 1.4; }
+    .gramtext { font: 11px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .fw { font: italic 10.5px Georgia, serif; fill: #68746d; }
+    .sent { fill: #c9bfae; }
+    .cap { font: italic 12px Georgia, serif; fill: #68746d; }
+  </style>
+
+  <rect class="bg" width="880" height="420" />
+
+  <!-- lesson axis ticks across the top -->
+  <text class="sub" x="150" y="26">lesson</text>
+  <g class="tick">
+    <text x="196" y="26" text-anchor="middle">1</text>
+    <text x="248" y="26" text-anchor="middle">2</text>
+    <text x="300" y="26" text-anchor="middle">3</text>
+    <text x="352" y="26" text-anchor="middle">4</text>
+    <text x="404" y="26" text-anchor="middle">5</text>
+    <text x="456" y="26" text-anchor="middle">6</text>
+    <text x="508" y="26" text-anchor="middle">7</text>
+    <text x="560" y="26" text-anchor="middle">8</text>
+    <text x="612" y="26" text-anchor="middle">9</text>
+    <text x="664" y="26" text-anchor="middle">10</text>
+    <text x="716" y="26" text-anchor="middle">11</text>
+    <text x="768" y="26" text-anchor="middle">12</text>
+  </g>
+
+  <!-- ============ VOCABULARY ============ -->
+  <rect class="band" x="170" y="38" width="624" height="96" rx="8" />
+  <text class="trk" x="24" y="76">Vocabulary</text>
+  <text class="sub" x="24" y="94">frequency order,</text>
+  <text class="sub" x="24" y="110">commonest first</text>
+  <!-- cumulative word count bars -->
+  <g class="vocab">
+    <rect x="182" y="110" width="26" height="16" rx="3" />
+    <rect x="234" y="102" width="26" height="24" rx="3" />
+    <rect x="286" y="95" width="26" height="31" rx="3" />
+    <rect x="338" y="89" width="26" height="37" rx="3" />
+    <rect x="390" y="83" width="26" height="43" rx="3" />
+    <rect x="442" y="78" width="26" height="48" rx="3" />
+    <rect x="494" y="73" width="26" height="53" rx="3" />
+    <rect x="546" y="68" width="26" height="58" rx="3" />
+    <rect x="598" y="64" width="26" height="62" rx="3" />
+    <rect x="650" y="60" width="26" height="66" rx="3" />
+    <rect x="702" y="56" width="26" height="70" rx="3" />
+    <rect x="754" y="52" width="26" height="74" rx="3" />
+  </g>
+  <text class="sub" x="800" y="62">≈140</text>
+  <text class="sub" x="800" y="78">words</text>
+
+  <!-- ============ GRAMMAR ============ -->
+  <rect class="band" x="170" y="146" width="624" height="112" rx="8" />
+  <text class="trk" x="24" y="186">Grammar</text>
+  <text class="sub" x="24" y="204">one construction</text>
+  <text class="sub" x="24" y="220">every three lessons</text>
+
+  <!-- four three-lesson windows -->
+  <rect class="gram" x="180" y="160" width="152" height="40" rx="6" />
+  <text class="gramtext" x="256" y="178" text-anchor="middle">SUBJ + VERB + OBJ</text>
+  <text class="fw" x="256" y="193" text-anchor="middle">brings itu · ini · dan</text>
+
+  <rect class="gram" x="336" y="160" width="152" height="40" rx="6" />
+  <text class="gramtext" x="412" y="178" text-anchor="middle">tidak + VERB</text>
+  <text class="fw" x="412" y="193" text-anchor="middle">brings tidak · juga</text>
+
+  <rect class="gram" x="492" y="160" width="152" height="40" rx="6" />
+  <text class="gramtext" x="568" y="178" text-anchor="middle">bukan + NOUN</text>
+  <text class="fw" x="568" y="193" text-anchor="middle">brings bukan · atau</text>
+
+  <rect class="gram" x="648" y="160" width="140" height="40" rx="6" />
+  <text class="gramtext" x="718" y="178" text-anchor="middle">mau / bisa + VERB</text>
+  <text class="fw" x="718" y="193" text-anchor="middle">brings mau · bisa</text>
+
+  <text class="sub" x="180" y="222">introduced, then practised for the rest of its window — never two at once</text>
+  <text class="sub" x="180" y="243">a word is never taught before the construction that gives it meaning</text>
+
+  <!-- ============ SENTENCE COMPLEXITY ============ -->
+  <rect class="band" x="170" y="270" width="624" height="96" rx="8" />
+  <text class="trk" x="24" y="306">Sentence</text>
+  <text class="trk" x="24" y="324">complexity</text>
+  <text class="sub" x="24" y="344">follows from</text>
+  <text class="sub" x="24" y="360">the other two</text>
+
+  <g class="sent">
+    <rect x="182" y="306" width="26" height="10" rx="5" />
+    <rect x="234" y="306" width="26" height="12" rx="6" />
+    <rect x="286" y="305" width="26" height="14" rx="7" />
+    <rect x="338" y="304" width="26" height="16" rx="8" />
+    <rect x="390" y="303" width="26" height="18" rx="9" />
+    <rect x="442" y="302" width="26" height="20" rx="10" />
+    <rect x="494" y="301" width="26" height="22" rx="11" />
+    <rect x="546" y="300" width="26" height="24" rx="12" />
+    <rect x="598" y="299" width="26" height="26" rx="13" />
+    <rect x="650" y="298" width="26" height="28" rx="14" />
+    <rect x="702" y="297" width="26" height="30" rx="15" />
+    <rect x="754" y="296" width="26" height="32" rx="16" />
+  </g>
+  <text class="sub" x="182" y="348">Saya makan nasi.</text>
+  <text class="sub" x="560" y="348">Saya tidak mau nasi goreng yang pedas itu.</text>
+
+  <text class="cap" x="24" y="398">Three separate dials. Nobody sets the third one: it is what you get when vocabulary and grammar both grow.</text>
+</svg>

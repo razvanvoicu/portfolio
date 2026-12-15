@@ -360,10 +360,15 @@
               forgotten. That is essentially the FSRS family of spaced-repetition models, and
               its central insight is worth stating plainly: <strong>the best moment to review
               something is just before you would have forgotten it.</strong> Review earlier and you
-              waste the repetition; review later and you are relearning from scratch. A word
-              answered correctly and quickly earns a longer interval. A word that lapses has
-              its interval cut and its difficulty raised, so it comes back sooner and more
-              often.</p>
+              waste the repetition; review later and you are relearning from scratch.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Two curves of recall probability over sixteen days. A dashed curve left without review decays from 100% to almost nothing by day eight. A solid curve is lifted back to full at days one, four and ten, and each segment decays more slowly than the last, so the gaps between reviews widen from three days to six days and longer." class="align-center" src="/assets/ulangi/spaced-repetition.svg" />
+              </div>
+              <p>A word answered correctly and quickly earns a longer interval. A word that lapses
+              has its interval cut and its difficulty raised, so it comes back sooner and more
+              often. The practical effect is the widening gaps in the diagram above: a word
+              you keep getting right demands less and less of your attention, which is what
+              frees room for new ones.</p>
               <p>For grammar, the equivalent is a mastery score per construction—<em>bukan</em> before a
               noun, <em>tidak</em> before a verb, the <em>meN-</em> active, the <em>di-</em> passive, <em>yang</em>
               relative clauses—accumulated from whether the learner gets exercises that
@@ -403,6 +408,15 @@
               is evidence about arrangement and about nothing else; it updates the pattern
               score and leaves every word's memory state alone. If a mistake cannot be
               attributed to a single lexeme with confidence, it is attributed to none.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Two panels comparing how one word-order mistake is recorded. On the left, arrows fan from the wrongly ordered sentence down to six word-memory bars, all knocked down, captioned &quot;six solid words reported as shaky&quot;. On the right, a single arrow goes to a word-order pattern bar, which drops, while the six word-memory bars stay full." class="align-center" src="/assets/ulangi/attribution.svg" />
+              </div>
+              <div class="caption docutils container">
+              <p>The same mistake, recorded two ways. On the left the blame fans out across
+              every word in the sentence; on the right it lands on the one thing that
+              actually failed. Only the right-hand version leaves the memory model able to
+              tell you anything true about those six words.</p>
+              </div>
               <p>There is a general principle hiding in that bug, and it applies well beyond
               language apps. A measurement system that attributes outcomes carelessly does not
               merely produce noisy data—it produces confident, specific, actionable
@@ -489,6 +503,13 @@
               learner to point at it. This is the only format that tests recognition of
               incorrectness rather than production of correctness, and it is remarkably good at
               exposing shaky grammar.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Four phone screens side by side. A gap fill with one blank and five single-word options. A build-the-sentence screen with two tiles already placed and six remaining in a tile bank. A matching screen with Indonesian words in one column and English in the other, one pair joined by a curve. A spot-the-mistake screen with a five-word sentence where the word &quot;bukan&quot; is highlighted." class="align-center" src="/assets/ulangi/exercise-formats.svg" />
+              </div>
+              <div class="caption docutils container">
+              <p>Four of the nine formats. Note what is absent from all of them: a text field.
+              Every answer is a tap on an option, a tile or a pair.</p>
+              </div>
               </section>
               <section id="three-axes-of-difficulty">
               <h3>Three axes of difficulty</h3>
@@ -518,6 +539,15 @@
               <p><strong>Sentence complexity</strong> then follows from the other two. It is not a dial anyone
               sets; it is what you get when the vocabulary and the available constructions both
               grow.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Three horizontal tracks across twelve lessons. Vocabulary shows bars rising steadily to about 140 cumulative words. Grammar shows four three-lesson blocks, each naming a construction and the function words it brings with it. Sentence complexity shows widening bars, from &quot;Saya makan nasi.&quot; at lesson one to a longer sentence with a relative clause at lesson twelve." class="align-center" src="/assets/ulangi/difficulty-axes.svg" />
+              </div>
+              <div class="caption docutils container">
+              <p>The three axes over one topic's twelve lessons. The grammar track is the one
+              that needed the most care: each construction holds the floor for its whole
+              window, and brings its own function words with it rather than having them
+              arrive early and sit unused.</p>
+              </div>
               </section>
               <section id="the-guardrails">
               <h3>The guardrails</h3>
@@ -584,6 +614,20 @@
               Getting that boundary right—and making the generated side cheap enough to be
               viable—is what the next chapter is about.</p>
               </section>
+              <section id="try-it">
+              <h3>Try it</h3>
+              <p>Ulangi lives at <a class="reference external" href="https://ulangi.raz.sg">ulangi.raz.sg</a>. Pick whichever topic
+              you would actually use first—food, directions, markets—and take the opening
+              lesson; it is written, so it starts straight away. The app is built for a phone,
+              so it is worth opening it there rather than on a desktop.</p>
+              <p>It is a work in progress, and the parts most likely to disappoint are the ones
+              only a real learner would notice: a sentence that no Indonesian speaker would
+              say, an exercise whose answer is guessable without reading it, a word that comes
+              back too often or not often enough. If you hit any of those—or you speak
+              Indonesian and something is simply wrong—I would genuinely like to hear about it.
+              Find me on
+              <a class="reference external" href="https://www.linkedin.com/in/razvan-voicu-89061711/">LinkedIn</a>.</p>
+              </section>
               </section>
           </div>
         </article>
@@ -629,6 +673,13 @@
               keep: when I discovered the capitalisation tell, fixing the gate immediately
               stopped broken exercises from being served, without waiting on a data migration.
               The stored content was still wrong, but no learner saw it.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="A left-to-right pipeline. The brief feeds a compose model call of about fourteen thousand output tokens, then a dashed box of six deterministic code gates, then a proofreading model call of about sixty-four output tokens with thinking off, then the kept exercise. Failed items drop out at the gates and at proofreading, and an arrow loops back to show the same gates running again at serving time." class="align-center" src="/assets/ulangi/pipeline.svg" />
+              </div>
+              <div class="caption docutils container">
+              <p>The path every exercise takes. The two model calls look symmetrical and are
+              not: compose accounts for almost all the spend, proofreading for almost none.</p>
+              </div>
               </section>
               <section id="the-cost-problem">
               <h3>The cost problem</h3>
@@ -669,6 +720,14 @@
               <strong>level across all topics</strong>: thirty-eight requests—nineteen topics, two halves
               each—submitted as one batch, at half price. Only the next lesson of the same topic
               has to wait.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Two panels. The left shows one topic's lessons in a row with curved arrows chaining each to the next, concluding that a topic cannot be batched. The right shows nineteen topic rows as a grid, with a vertical band enclosing the same lesson column across every row, labelled one batch of thirty-eight requests. A footnote records that two requests took 187 seconds while thirty-eight took 219." class="align-center" src="/assets/ulangi/batching-waves.svg" />
+              </div>
+              <div class="caption docutils container">
+              <p>The same twelve lessons, read two ways. My first reading saw only the
+              left-hand panel and ruled batching out; the saving was entirely in noticing
+              that the right-hand panel describes the same work.</p>
+              </div>
               <p>Batching then exposed a bug that had been hiding for weeks. The first batched
               level produced usable lessons for only ten of nineteen topics, with seven replies
               truncated outright. The per-request shape was byte-identical to the sequential

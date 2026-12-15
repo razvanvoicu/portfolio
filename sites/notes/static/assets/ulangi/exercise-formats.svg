@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-label="Four exercise formats shown as phone screens">
+  <style>
+    .bg { fill: #fffdf8; }
+    .phone { fill: #f7f4ed; stroke: #c9bfae; stroke-width: 1.6; }
+    .screen { fill: #fffdf8; stroke: #deded3; stroke-width: 1; }
+    .kind { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #2e695c; }
+    .prompt { font: 10.5px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .sent { font: 12px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .pill { fill: #fffdf8; stroke: #c9bfae; stroke-width: 1.1; }
+    .pill-tap { fill: #e8f0e9; stroke: #2e695c; stroke-width: 1.3; }
+    .pilltext { font: 11px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .blank { stroke: #2e695c; stroke-width: 2; }
+    .slot { fill: none; stroke: #c9bfae; stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .link { stroke: #2e695c; stroke-width: 1.4; }
+    .flag { fill: #f0d9cf; stroke: #a8543f; stroke-width: 1.3; }
+    .cta { fill: #2e695c; }
+    .ctatext { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #fffdf8; }
+    .cap { font: italic 12px Georgia, serif; fill: #68746d; }
+  </style>
+
+  <rect class="bg" width="880" height="400" />
+
+  <!-- ============ 1. GAP FILL ============ -->
+  <rect class="phone" x="30" y="24" width="180" height="310" rx="18" />
+  <rect class="screen" x="42" y="52" width="156" height="252" rx="8" />
+  <text class="kind" x="120" y="44" text-anchor="middle">Gap fill</text>
+  <text class="prompt" x="54" y="72">Complete the sentence:</text>
+  <text class="prompt" x="54" y="86">“I eat fried rice.”</text>
+  <text class="sent" x="54" y="112">Saya</text>
+  <line class="blank" x1="92" y1="115" x2="130" y2="115" />
+  <text class="sent" x="134" y="112">nasi.</text>
+  <g>
+    <rect class="pill-tap" x="54" y="130" width="132" height="22" rx="11" />
+    <text class="pilltext" x="120" y="145" text-anchor="middle">makan</text>
+    <rect class="pill" x="54" y="158" width="132" height="22" rx="11" />
+    <text class="pilltext" x="120" y="173" text-anchor="middle">dimakan</text>
+    <rect class="pill" x="54" y="186" width="132" height="22" rx="11" />
+    <text class="pilltext" x="120" y="201" text-anchor="middle">makanan</text>
+    <rect class="pill" x="54" y="214" width="132" height="22" rx="11" />
+    <text class="pilltext" x="120" y="229" text-anchor="middle">memakan</text>
+    <rect class="pill" x="54" y="242" width="132" height="22" rx="11" />
+    <text class="pilltext" x="120" y="257" text-anchor="middle">makan-makan</text>
+  </g>
+  <rect class="cta" x="54" y="272" width="132" height="22" rx="11" />
+  <text class="ctatext" x="120" y="287" text-anchor="middle">Check</text>
+
+  <!-- ============ 2. WORD BANK BUILD ============ -->
+  <rect class="phone" x="240" y="24" width="180" height="310" rx="18" />
+  <rect class="screen" x="252" y="52" width="156" height="252" rx="8" />
+  <text class="kind" x="330" y="44" text-anchor="middle">Build the sentence</text>
+  <text class="prompt" x="264" y="72">Say: “I want fried rice.”</text>
+
+  <!-- assembled row -->
+  <rect class="slot" x="264" y="84" width="132" height="30" rx="6" />
+  <rect class="pill-tap" x="270" y="90" width="42" height="18" rx="9" />
+  <text class="pilltext" x="291" y="103" text-anchor="middle">saya</text>
+  <rect class="pill-tap" x="316" y="90" width="34" height="18" rx="9" />
+  <text class="pilltext" x="333" y="103" text-anchor="middle">mau</text>
+
+  <text class="prompt" x="264" y="136">tiles</text>
+  <g>
+    <rect class="pill" x="264" y="144" width="42" height="20" rx="10" />
+    <text class="pilltext" x="285" y="158" text-anchor="middle">nasi</text>
+    <rect class="pill" x="312" y="144" width="52" height="20" rx="10" />
+    <text class="pilltext" x="338" y="158" text-anchor="middle">goreng</text>
+    <rect class="pill" x="264" y="170" width="46" height="20" rx="10" />
+    <text class="pilltext" x="287" y="184" text-anchor="middle">minum</text>
+    <rect class="pill" x="316" y="170" width="38" height="20" rx="10" />
+    <text class="pilltext" x="335" y="184" text-anchor="middle">tidak</text>
+    <rect class="pill" x="264" y="196" width="40" height="20" rx="10" />
+    <text class="pilltext" x="284" y="210" text-anchor="middle">roti</text>
+    <rect class="pill" x="310" y="196" width="46" height="20" rx="10" />
+    <text class="pilltext" x="333" y="210" text-anchor="middle">sudah</text>
+  </g>
+  <text class="prompt" x="264" y="240">no typing — tiles only</text>
+  <rect class="cta" x="264" y="272" width="132" height="22" rx="11" />
+  <text class="ctatext" x="330" y="287" text-anchor="middle">Check</text>
+
+  <!-- ============ 3. TAP PAIRS ============ -->
+  <rect class="phone" x="450" y="24" width="180" height="310" rx="18" />
+  <rect class="screen" x="462" y="52" width="156" height="252" rx="8" />
+  <text class="kind" x="540" y="44" text-anchor="middle">Match the pairs</text>
+  <text class="prompt" x="474" y="72">Tap a pair to join it.</text>
+  <g>
+    <rect class="pill-tap" x="474" y="88" width="60" height="22" rx="11" />
+    <text class="pilltext" x="504" y="103" text-anchor="middle">makanan</text>
+    <rect class="pill" x="474" y="122" width="60" height="22" rx="11" />
+    <text class="pilltext" x="504" y="137" text-anchor="middle">minuman</text>
+    <rect class="pill" x="474" y="156" width="60" height="22" rx="11" />
+    <text class="pilltext" x="504" y="171" text-anchor="middle">pelayan</text>
+    <rect class="pill" x="474" y="190" width="60" height="22" rx="11" />
+    <text class="pilltext" x="504" y="205" text-anchor="middle">piring</text>
+  </g>
+  <g>
+    <rect class="pill" x="546" y="88" width="60" height="22" rx="11" />
+    <text class="pilltext" x="576" y="103" text-anchor="middle">drink</text>
+    <rect class="pill-tap" x="546" y="122" width="60" height="22" rx="11" />
+    <text class="pilltext" x="576" y="137" text-anchor="middle">food</text>
+    <rect class="pill" x="546" y="156" width="60" height="22" rx="11" />
+    <text class="pilltext" x="576" y="171" text-anchor="middle">plate</text>
+    <rect class="pill" x="546" y="190" width="60" height="22" rx="11" />
+    <text class="pilltext" x="576" y="205" text-anchor="middle">waiter</text>
+  </g>
+  <path class="link" fill="none" d="M534 99 C 540 99, 540 133, 546 133" />
+  <text class="prompt" x="474" y="240">rows are shuffled so no</text>
+  <text class="prompt" x="474" y="254">pair ever sits opposite</text>
+  <text class="prompt" x="474" y="268">its own translation</text>
+
+  <!-- ============ 4. ERROR DETECTIVE ============ -->
+  <rect class="phone" x="660" y="24" width="180" height="310" rx="18" />
+  <rect class="screen" x="672" y="52" width="156" height="252" rx="8" />
+  <text class="kind" x="750" y="44" text-anchor="middle">Spot the mistake</text>
+  <text class="prompt" x="684" y="72">One word is wrong.</text>
+  <text class="prompt" x="684" y="86">Tap it.</text>
+  <g>
+    <rect class="pill" x="684" y="104" width="42" height="22" rx="6" />
+    <text class="pilltext" x="705" y="119" text-anchor="middle">Saya</text>
+    <rect class="flag" x="730" y="104" width="40" height="22" rx="6" />
+    <text class="pilltext" x="750" y="119" text-anchor="middle">bukan</text>
+    <rect class="pill" x="774" y="104" width="46" height="22" rx="6" />
+    <text class="pilltext" x="797" y="119" text-anchor="middle">makan</text>
+    <rect class="pill" x="684" y="132" width="40" height="22" rx="6" />
+    <text class="pilltext" x="704" y="147" text-anchor="middle">nasi</text>
+    <rect class="pill" x="728" y="132" width="50" height="22" rx="6" />
+    <text class="pilltext" x="753" y="147" text-anchor="middle">goreng</text>
+  </g>
+  <text class="prompt" x="684" y="178">“bukan” negates nouns;</text>
+  <text class="prompt" x="684" y="192">a verb needs “tidak”.</text>
+  <text class="prompt" x="684" y="220">the only format that</text>
+  <text class="prompt" x="684" y="234">tests recognising</text>
+  <text class="prompt" x="684" y="248">incorrectness</text>
+  <rect class="cta" x="684" y="272" width="136" height="22" rx="11" />
+  <text class="ctatext" x="752" y="287" text-anchor="middle">Check</text>
+
+  <text class="cap" x="30" y="366">Four of the nine formats. Every answer is a tap: options, tiles and pairs, never a text field.</text>
+  <text class="cap" x="30" y="386">Shaded elements show a tapped choice.</text>
+</svg>

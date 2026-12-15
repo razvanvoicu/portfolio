@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-label="Two recall curves over sixteen days">
+  <style>
+    .bg { fill: #fffdf8; }
+    .axis { stroke: #deded3; stroke-width: 1.5; }
+    .grid { stroke: #deded3; stroke-width: 1; stroke-dasharray: 3 5; }
+    .lbl { font: 13px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .lbl-strong { font: 600 14px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .tick { font: 12px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .decay { fill: none; stroke: #b08a7a; stroke-width: 2.5; stroke-dasharray: 6 5; }
+    .kept { fill: none; stroke: #2e695c; stroke-width: 3; }
+    .lift { stroke: #2e695c; stroke-width: 1.5; stroke-dasharray: 2 3; }
+    .dot { fill: #2e695c; }
+    .note { font: italic 13px Georgia, serif; fill: #68746d; }
+  </style>
+
+  <rect class="bg" width="880" height="380" />
+
+  <!-- axes -->
+  <line class="axis" x1="90" y1="300" x2="845" y2="300" />
+  <line class="axis" x1="90" y1="50" x2="90" y2="300" />
+
+  <!-- y labels -->
+  <text class="tick" x="80" y="64" text-anchor="end">100%</text>
+  <text class="tick" x="80" y="304" text-anchor="end">0%</text>
+  <text class="lbl-strong" x="24" y="150" transform="rotate(-90 24 150)" text-anchor="middle">chance of recall</text>
+
+  <!-- review threshold -->
+  <line class="grid" x1="90" y1="84" x2="845" y2="84" />
+  <text class="lbl" x="845" y="78" text-anchor="end">about to slip</text>
+
+  <!-- x ticks -->
+  <text class="tick" x="90" y="322" text-anchor="middle">day 0</text>
+  <text class="tick" x="277" y="322" text-anchor="middle">4</text>
+  <text class="tick" x="465" y="322" text-anchor="middle">8</text>
+  <text class="tick" x="652" y="322" text-anchor="middle">12</text>
+  <text class="tick" x="840" y="322" text-anchor="middle">16</text>
+  <text class="lbl-strong" x="467" y="348" text-anchor="middle">days since the word was first met</text>
+
+  <!-- decay without review -->
+  <polyline class="decay" points="90,60 136,148 184,203 231,239 277,261 371,284 465,294 559,297 652,299 840,300" />
+  <text class="note" x="600" y="288">left alone, it fades</text>
+
+  <!-- reviewed just in time: four segments, each flatter than the last -->
+  <polyline class="kept" points="90,60 136,148" />
+  <polyline class="kept" points="136,60 184,103 231,139 277,168" />
+  <polyline class="kept" points="277,60 371,97 465,128 559,154" />
+  <polyline class="kept" points="559,60 699,87 840,111" />
+
+  <!-- the lifts back to full -->
+  <line class="lift" x1="136" y1="148" x2="136" y2="60" />
+  <line class="lift" x1="277" y1="168" x2="277" y2="60" />
+  <line class="lift" x1="559" y1="154" x2="559" y2="60" />
+
+  <circle class="dot" cx="136" cy="60" r="4.5" />
+  <circle class="dot" cx="277" cy="60" r="4.5" />
+  <circle class="dot" cx="559" cy="60" r="4.5" />
+
+  <text class="lbl" x="136" y="44" text-anchor="middle">review</text>
+  <text class="lbl" x="277" y="44" text-anchor="middle">review</text>
+  <text class="lbl" x="559" y="44" text-anchor="middle">review</text>
+
+  <!-- widening gaps -->
+  <text class="lbl" x="206" y="196" text-anchor="middle">3 days</text>
+  <text class="lbl" x="418" y="222" text-anchor="middle">6 days</text>
+  <text class="lbl" x="700" y="186" text-anchor="middle">and longer still</text>
+
+  <text class="note" x="90" y="372">Each well-timed review buys a longer interval, so the same word costs less attention over time.</text>
+</svg>

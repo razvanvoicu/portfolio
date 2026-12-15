@@ -68,6 +68,17 @@ learner to point at it. This is the only format that tests recognition of
 incorrectness rather than production of correctness, and it is remarkably good at
 exposing shaky grammar.
 
+.. container:: shots wide-fig
+
+   .. image:: /assets/ulangi/exercise-formats.svg
+      :align: center
+      :alt: Four phone screens side by side. A gap fill with one blank and five single-word options. A build-the-sentence screen with two tiles already placed and six remaining in a tile bank. A matching screen with Indonesian words in one column and English in the other, one pair joined by a curve. A spot-the-mistake screen with a five-word sentence where the word "bukan" is highlighted.
+
+.. container:: caption
+
+   Four of the nine formats. Note what is absent from all of them: a text field.
+   Every answer is a tap on an option, a tile or a pair.
+
 Three axes of difficulty
 ------------------------
 
@@ -101,6 +112,19 @@ with no content words to build a sentence from.
 **Sentence complexity** then follows from the other two. It is not a dial anyone
 sets; it is what you get when the vocabulary and the available constructions both
 grow.
+
+.. container:: shots wide-fig
+
+   .. image:: /assets/ulangi/difficulty-axes.svg
+      :align: center
+      :alt: Three horizontal tracks across twelve lessons. Vocabulary shows bars rising steadily to about 140 cumulative words. Grammar shows four three-lesson blocks, each naming a construction and the function words it brings with it. Sentence complexity shows widening bars, from "Saya makan nasi." at lesson one to a longer sentence with a relative clause at lesson twelve.
+
+.. container:: caption
+
+   The three axes over one topic's twelve lessons. The grammar track is the one
+   that needed the most care: each construction holds the floor for its whole
+   window, and brings its own function words with it rather than having them
+   arrive early and sit unused.
 
 The guardrails
 --------------
@@ -177,3 +201,19 @@ way that static content does not. The boundary between the written course and th
 generated one is therefore not just a pedagogical decision but an economic one.
 Getting that boundary right—and making the generated side cheap enough to be
 viable—is what the next chapter is about.
+
+Try it
+------
+
+Ulangi lives at `ulangi.raz.sg <https://ulangi.raz.sg>`_. Pick whichever topic
+you would actually use first—food, directions, markets—and take the opening
+lesson; it is written, so it starts straight away. The app is built for a phone,
+so it is worth opening it there rather than on a desktop.
+
+It is a work in progress, and the parts most likely to disappoint are the ones
+only a real learner would notice: a sentence that no Indonesian speaker would
+say, an exercise whose answer is guessable without reading it, a word that comes
+back too often or not often enough. If you hit any of those—or you speak
+Indonesian and something is simply wrong—I would genuinely like to hear about it.
+Find me on
+`LinkedIn <https://www.linkedin.com/in/razvan-voicu-89061711/>`_.

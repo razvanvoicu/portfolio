@@ -84,10 +84,19 @@ for review, how many times it has been seen, and how many times it has been
 forgotten. That is essentially the FSRS family of spaced-repetition models, and
 its central insight is worth stating plainly: **the best moment to review
 something is just before you would have forgotten it.** Review earlier and you
-waste the repetition; review later and you are relearning from scratch. A word
-answered correctly and quickly earns a longer interval. A word that lapses has
-its interval cut and its difficulty raised, so it comes back sooner and more
-often.
+waste the repetition; review later and you are relearning from scratch.
+
+.. container:: shots wide-fig
+
+   .. image:: /assets/ulangi/spaced-repetition.svg
+      :align: center
+      :alt: Two curves of recall probability over sixteen days. A dashed curve left without review decays from 100% to almost nothing by day eight. A solid curve is lifted back to full at days one, four and ten, and each segment decays more slowly than the last, so the gaps between reviews widen from three days to six days and longer.
+
+A word answered correctly and quickly earns a longer interval. A word that lapses
+has its interval cut and its difficulty raised, so it comes back sooner and more
+often. The practical effect is the widening gaps in the diagram above: a word
+you keep getting right demands less and less of your attention, which is what
+frees room for new ones.
 
 For grammar, the equivalent is a mastery score per construction—*bukan* before a
 noun, *tidak* before a verb, the *meN-* active, the *di-* passive, *yang*
@@ -133,6 +142,19 @@ one blank and one wrong choice, is evidence about that word. A wrong arrangement
 is evidence about arrangement and about nothing else; it updates the pattern
 score and leaves every word's memory state alone. If a mistake cannot be
 attributed to a single lexeme with confidence, it is attributed to none.
+
+.. container:: shots wide-fig
+
+   .. image:: /assets/ulangi/attribution.svg
+      :align: center
+      :alt: Two panels comparing how one word-order mistake is recorded. On the left, arrows fan from the wrongly ordered sentence down to six word-memory bars, all knocked down, captioned "six solid words reported as shaky". On the right, a single arrow goes to a word-order pattern bar, which drops, while the six word-memory bars stay full.
+
+.. container:: caption
+
+   The same mistake, recorded two ways. On the left the blame fans out across
+   every word in the sentence; on the right it lands on the one thing that
+   actually failed. Only the right-hand version leaves the memory model able to
+   tell you anything true about those six words.
 
 There is a general principle hiding in that bug, and it applies well beyond
 language apps. A measurement system that attributes outcomes carelessly does not
