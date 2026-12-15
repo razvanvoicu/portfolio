@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "portfolio"
 version = "1.20.0"
 description = "Build and package host-routed static sites for nginx."
