@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-label="The five word-practice drills shown as phone screens">
+  <style>
+    .bg { fill: #fffdf8; }
+    .phone { fill: #f7f4ed; stroke: #c9bfae; stroke-width: 1.6; }
+    .screen { fill: #fffdf8; stroke: #deded3; stroke-width: 1; }
+    .kind { font: 600 12px "Segoe UI", Arial, sans-serif; fill: #2e695c; }
+    .prompt { font: 10px "Segoe UI", Arial, sans-serif; fill: #68746d; }
+    .sent { font: 11.5px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .pill { fill: #fffdf8; stroke: #c9bfae; stroke-width: 1.1; }
+    .pill-tap { fill: #e8f0e9; stroke: #2e695c; stroke-width: 1.3; }
+    .pill-used { fill: #f1efe7; stroke: #ddd5c6; stroke-width: 1.1; }
+    .pilltext { font: 10.5px "Segoe UI", Arial, sans-serif; fill: #26352f; }
+    .usedtext { font: 10.5px "Segoe UI", Arial, sans-serif; fill: #a89f90; }
+    .box { fill: none; stroke: #2e695c; stroke-width: 1.4; }
+    .slot { fill: none; stroke: #c9bfae; stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .link { stroke: #2e695c; stroke-width: 1.4; fill: none; }
+    .cta { fill: #2e695c; }
+    .ctatext { font: 600 10.5px "Segoe UI", Arial, sans-serif; fill: #fffdf8; }
+    .swap { font: 14px "Segoe UI", Arial, sans-serif; fill: #2e695c; }
+  </style>
+
+  <rect class="bg" width="880" height="380" />
+
+  <!-- ============ 1. WORD PAIRING ============ -->
+  <rect class="phone" x="24" y="26" width="152" height="310" rx="16" />
+  <rect class="screen" x="34" y="54" width="132" height="252" rx="8" />
+  <text class="kind" x="100" y="44" text-anchor="middle">Word Pairing</text>
+  <text class="prompt" x="44" y="74">English</text>
+  <text class="prompt" x="156" y="74" text-anchor="end">Indonesian</text>
+
+  <rect class="pill-tap" x="42" y="82" width="54" height="22" rx="6" />
+  <text class="pilltext" x="69" y="97" text-anchor="middle">water</text>
+  <rect class="pill" x="104" y="82" width="54" height="22" rx="6" />
+  <text class="pilltext" x="131" y="97" text-anchor="middle">rumah</text>
+
+  <rect class="pill" x="42" y="110" width="54" height="22" rx="6" />
+  <text class="pilltext" x="69" y="125" text-anchor="middle">rice</text>
+  <rect class="pill-tap" x="104" y="110" width="54" height="22" rx="6" />
+  <text class="pilltext" x="131" y="125" text-anchor="middle">air</text>
+
+  <rect class="pill" x="42" y="138" width="54" height="22" rx="6" />
+  <text class="pilltext" x="69" y="153" text-anchor="middle">to eat</text>
+  <rect class="pill" x="104" y="138" width="54" height="22" rx="6" />
+  <text class="pilltext" x="131" y="153" text-anchor="middle">nasi</text>
+
+  <rect class="pill" x="42" y="166" width="54" height="22" rx="6" />
+  <text class="pilltext" x="69" y="181" text-anchor="middle">house</text>
+  <rect class="pill" x="104" y="166" width="54" height="22" rx="6" />
+  <text class="pilltext" x="131" y="181" text-anchor="middle">makan</text>
+
+  <!-- the joined pair, read off the board by its colour -->
+  <path class="link" d="M 96 93 C 100 93, 100 121, 104 121" />
+  <text class="swap" x="100" y="208" text-anchor="middle">&#8646;</text>
+
+  <rect class="cta" x="42" y="266" width="116" height="26" rx="8" />
+  <text class="ctatext" x="100" y="283" text-anchor="middle">Check</text>
+
+  <!-- ============ 2. MATCH INDO ============ -->
+  <rect class="phone" x="194" y="26" width="152" height="310" rx="16" />
+  <rect class="screen" x="204" y="54" width="132" height="252" rx="8" />
+  <text class="kind" x="270" y="44" text-anchor="middle">Match Indo</text>
+  <text class="sent" x="214" y="82">Saya</text>
+  <rect class="box" x="246" y="68" width="46" height="19" rx="5" />
+  <text class="sent" x="269" y="82" text-anchor="middle">makan</text>
+  <text class="sent" x="298" y="82">nasi</text>
+  <text class="prompt" x="214" y="104">What does it mean?</text>
+
+  <rect class="pill" x="212" y="114" width="58" height="22" rx="6" />
+  <text class="pilltext" x="241" y="129" text-anchor="middle">rice</text>
+  <rect class="pill-tap" x="274" y="114" width="58" height="22" rx="6" />
+  <text class="pilltext" x="303" y="129" text-anchor="middle">to eat</text>
+
+  <rect class="pill" x="212" y="142" width="58" height="22" rx="6" />
+  <text class="pilltext" x="241" y="157" text-anchor="middle">water</text>
+  <rect class="pill" x="274" y="142" width="58" height="22" rx="6" />
+  <text class="pilltext" x="303" y="157" text-anchor="middle">house</text>
+
+  <rect class="pill" x="212" y="170" width="58" height="22" rx="6" />
+  <text class="pilltext" x="241" y="185" text-anchor="middle">street</text>
+  <rect class="pill" x="274" y="170" width="58" height="22" rx="6" />
+  <text class="pilltext" x="303" y="185" text-anchor="middle">big</text>
+
+  <rect class="cta" x="212" y="266" width="120" height="26" rx="8" />
+  <text class="ctatext" x="272" y="283" text-anchor="middle">Check</text>
+
+  <!-- ============ 3. MATCH ENGLISH ============ -->
+  <rect class="phone" x="364" y="26" width="152" height="310" rx="16" />
+  <rect class="screen" x="374" y="54" width="132" height="252" rx="8" />
+  <text class="kind" x="440" y="44" text-anchor="middle">Match English</text>
+  <text class="prompt" x="384" y="76">Say in Indonesian:</text>
+  <text class="sent" x="384" y="98">&#8220;water&#8221;</text>
+
+  <rect class="pill-tap" x="382" y="112" width="58" height="22" rx="6" />
+  <text class="pilltext" x="411" y="127" text-anchor="middle">air</text>
+  <rect class="pill" x="444" y="112" width="58" height="22" rx="6" />
+  <text class="pilltext" x="473" y="127" text-anchor="middle">nasi</text>
+
+  <rect class="pill" x="382" y="140" width="58" height="22" rx="6" />
+  <text class="pilltext" x="411" y="155" text-anchor="middle">rumah</text>
+  <rect class="pill" x="444" y="140" width="58" height="22" rx="6" />
+  <text class="pilltext" x="473" y="155" text-anchor="middle">makan</text>
+
+  <rect class="pill" x="382" y="168" width="58" height="22" rx="6" />
+  <text class="pilltext" x="411" y="183" text-anchor="middle">jalan</text>
+  <rect class="pill" x="444" y="168" width="58" height="22" rx="6" />
+  <text class="pilltext" x="473" y="183" text-anchor="middle">besar</text>
+
+  <rect class="cta" x="382" y="266" width="120" height="26" rx="8" />
+  <text class="ctatext" x="442" y="283" text-anchor="middle">Check</text>
+
+  <!-- ============ 4. INDO SPELLING ============ -->
+  <rect class="phone" x="534" y="26" width="152" height="310" rx="16" />
+  <rect class="screen" x="544" y="54" width="132" height="252" rx="8" />
+  <text class="kind" x="610" y="44" text-anchor="middle">Indo Spelling</text>
+  <text class="prompt" x="554" y="76">Spell &#8220;water&#8221;</text>
+
+  <rect class="pill-tap" x="554" y="90" width="24" height="26" rx="6" />
+  <text class="pilltext" x="566" y="107" text-anchor="middle">a</text>
+  <rect class="pill-tap" x="582" y="90" width="24" height="26" rx="6" />
+  <text class="pilltext" x="594" y="107" text-anchor="middle">i</text>
+  <rect class="slot" x="610" y="90" width="24" height="26" rx="6" />
+
+  <text class="prompt" x="554" y="146">Letters</text>
+  <rect class="pill-used" x="554" y="154" width="24" height="26" rx="6" />
+  <text class="usedtext" x="566" y="171" text-anchor="middle">a</text>
+  <rect class="pill-used" x="584" y="154" width="24" height="26" rx="6" />
+  <text class="usedtext" x="596" y="171" text-anchor="middle">i</text>
+  <rect class="pill" x="614" y="154" width="24" height="26" rx="6" />
+  <text class="pilltext" x="626" y="171" text-anchor="middle">r</text>
+  <rect class="pill" x="644" y="154" width="24" height="26" rx="6" />
+  <text class="pilltext" x="656" y="171" text-anchor="middle">m</text>
+
+  <rect class="cta" x="552" y="266" width="120" height="26" rx="8" />
+  <text class="ctatext" x="612" y="283" text-anchor="middle">Check</text>
+
+  <!-- ============ 5. LISTENING COMPREHENSION ============ -->
+  <rect class="phone" x="704" y="26" width="152" height="310" rx="16" />
+  <rect class="screen" x="714" y="54" width="132" height="252" rx="8" />
+  <text class="kind" x="780" y="44" text-anchor="middle">Listening</text>
+  <text class="prompt" x="724" y="76">Write what you hear</text>
+
+  <rect class="cta" x="744" y="88" width="72" height="28" rx="14" />
+  <text class="ctatext" x="780" y="106" text-anchor="middle">&#9654; Play</text>
+
+  <rect class="slot" x="724" y="134" width="24" height="26" rx="6" />
+  <rect class="slot" x="752" y="134" width="24" height="26" rx="6" />
+  <rect class="slot" x="780" y="134" width="24" height="26" rx="6" />
+
+  <text class="prompt" x="724" y="190">Letters</text>
+  <rect class="pill" x="724" y="198" width="24" height="26" rx="6" />
+  <text class="pilltext" x="736" y="215" text-anchor="middle">i</text>
+  <rect class="pill" x="754" y="198" width="24" height="26" rx="6" />
+  <text class="pilltext" x="766" y="215" text-anchor="middle">r</text>
+  <rect class="pill" x="784" y="198" width="24" height="26" rx="6" />
+  <text class="pilltext" x="796" y="215" text-anchor="middle">a</text>
+  <rect class="pill" x="814" y="198" width="24" height="26" rx="6" />
+  <text class="pilltext" x="826" y="215" text-anchor="middle">m</text>
+
+  <rect class="cta" x="722" y="266" width="120" height="26" rx="8" />
+  <text class="ctatext" x="782" y="283" text-anchor="middle">Check</text>
+</svg>

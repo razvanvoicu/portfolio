@@ -53,6 +53,12 @@
               href="#generating-language-learning-content">
                 Generating Language Learning Content
             </a>
+            <a
+              class="chapter-link"
+              id="link-five-ways-to-practise-a-word"
+              href="#five-ways-to-practise-a-word">
+                Five Ways to Practise a Word
+            </a>
           </div>
         </div>
         <div class="book" id="book-a-theory-of-steering">
@@ -794,6 +800,158 @@
               Removing the retry did not cause the bug—it revealed it. Resilience that papers
               over a systematic failure is worse than a clean failure, because it converts a bug
               you would fix into a cost you keep paying.</p>
+              </section>
+              </section>
+          </div>
+        </article>
+        <article class="chapter" id="article-five-ways-to-practise-a-word" data-chapter="five-ways-to-practise-a-word" hidden>
+          <div class="chapter-heading" id="heading-five-ways-to-practise-a-word">
+            <span class="chapter-book-title" id="chapter-book-five-ways-to-practise-a-word">Agentic Language Learning</span>
+            <span class="chapter-date" id="date-five-ways-to-practise-a-word">December 17<sup>th</sup>, 2026</span>
+          </div>
+          <div class="chapter-content" id="content-five-ways-to-practise-a-word">
+            <!-- ||five-ways-to-practise-a-word.rst|| -->
+              <section id="five-ways-to-practise-a-word">
+              <h2>Five Ways to Practise a Word</h2>
+              <p>The previous chapter ended on an uncomfortable number. Every dynamically
+              generated exercise is a model call, and model calls are charged per learner, per
+              session, for as long as the app is used. A course that only knows how to teach by
+              writing new sentences has a cost floor it cannot get under, and that floor rises
+              with every learner who turns up.</p>
+              <p>This chapter is about the part of the app that sits entirely below that floor.
+              <strong>Word Practice</strong> is a set of five drills assembled by the server at the moment
+              they are asked for, out of the words the learner has already met. No model is
+              involved at any point—not when the exercise is built, not when it is marked. They
+              cost nothing to serve and nothing to repeat, and a learner can do them all
+              afternoon.</p>
+              <p>They are also, deliberately, not lessons. A drill introduces nothing. It takes
+              vocabulary the learner has met in a lesson and comes at it from five angles,
+              which is the one thing a static course cannot do: a written exercise asks its
+              question the same way forever, while a drill assembled on demand asks about
+              <em>this</em> learner's weakest words today.</p>
+              <section id="choosing-the-word">
+              <h3>Choosing the word</h3>
+              <p>All five drills answer the same question before anything else: which word to ask
+              about. The rule is identical in each, which matters more than it sounds—if the
+              drills disagreed, a learner could dodge a word they find hard by switching
+              drills.</p>
+              <p>A word's chance of being drawn is <strong>inversely proportional to how often the app
+              has already practised it</strong>. The weight is a constant divided by one plus the
+              practice count, so a word met once carries roughly ten times the weight of one
+              drilled ten times. The weight never reaches zero: a well-drilled word becomes
+              rare, not unreachable. Nothing in the vocabulary is ever retired, and nothing is
+              ever certain to come up, which is what keeps the drills from narrowing to the
+              same handful of words.</p>
+              <p>Words <strong>due for review</strong> carry double that weight—enough to bring a refresh
+              forward, not enough to crowd everything else out. On a ten-pair board at most
+              five may be due words, a hard cap that exists for one reason: a drill is practice,
+              and the scheduler already has whole sessions of its own for review. Without the
+              cap, a learner returning after a week would find every drill turned into a review
+              queue.</p>
+              <p>Two further rules apply to what can be asked at all. A word with no translation
+              anywhere cannot be drilled—there is nothing to ask for—and a word that is
+              somebody's name is not vocabulary. The glossary marks names itself, so <em>Budi</em> and
+              <em>Ani</em> stay in the sentences the course writes, where a sentence needs somebody to
+              be about, without ever becoming words to learn.</p>
+              </section>
+              <section id="the-five-drills">
+              <h3>The five drills</h3>
+              <p><strong>Word Pairing</strong> puts ten pairs on the board: English down one column,
+              Indonesian down the other, both shuffled, and the Indonesian column deranged
+              against the English so that no row is its own answer and reading straight down
+              fails. Tap one side then the other to join them; each pair takes its own colour
+              across both columns, so the pairing can be read back off the board, and tapping a
+              joined tile takes it apart again. An arrows control swaps the columns, because
+              recognising <em>air</em> when you see &quot;water&quot; and producing it are not the same skill.</p>
+              <p><strong>Match Indo</strong> shows an Indonesian phrase with one word marked, and offers ten
+              English meanings. The phrase is not written for the occasion—it is lifted from
+              the course's own exercises, from the accept-sets rather than the prompts, so what
+              the learner reads is Indonesian that was already judged correct rather than
+              anything invented on the spot. Among the phrases that contain the word, those
+              built from words the learner has already met come first: context is only context
+              if it can be read. The ten options are all meanings of other known words, which
+              is what makes them plausible—a wrong option that is obviously not a word teaches
+              the learner to spot the odd one out rather than to read.</p>
+              <p><strong>Match English</strong> is the reverse, and the harder direction: the meaning on its
+              own, against ten Indonesian words. No two options may mean the same thing, or two
+              of them would be right. When the learner names a different word that genuinely
+              also means it—the course teaches both <em>daring</em> and <em>online</em>—that counts, and the
+              word they named is the one credited.</p>
+              <p><strong>Indo Spelling</strong> gives the meaning and the letters, to be tapped in order. The
+              tiles are the word's own letters, duplicates and all, plus one decoy per four of
+              them rounded up, so even a two-letter word has something to choose between. The
+              decoys are drawn only from letters the word does not itself use, so no tile is
+              redundant, and only from letters that actually occur in Indonesian: a <em>q</em> or an
+              <em>x</em> among the tiles would give itself away rather than distract. A letter already
+              placed is taken back by tapping it, and Check goes live from the first letter
+              rather than the last—a Check that woke up only on completion would have announced
+              how many letters the word has.</p>
+              <p><strong>Listening Comprehension</strong> is the same board with the word spoken instead of
+              written. A Play control repeats it as often as it takes. This is the drill that
+              most resembles the thing a learner actually has to do on arrival: hear a word,
+              once, with no text to fall back on. It is also the only drill the app will
+              sometimes refuse to offer, because it asks the device whether it can speak
+              Indonesian aloud at all, and a drill that cannot play its own question is worse
+              than no drill.</p>
+              <div class="shots wide-fig docutils container">
+              <img alt="Five phone screens side by side. Word Pairing shows two columns of words, English on the left and Indonesian on the right, with one pair joined and highlighted. Match Indo shows a short Indonesian sentence with the middle word boxed, above a grid of four English options with one tapped. Match English shows the word &quot;water&quot; above a grid of Indonesian options with &quot;air&quot; tapped. Indo Spelling shows the prompt &quot;water&quot;, two letters placed in the answer row with one empty dashed slot, and a bank of four letter tiles of which two are greyed out as used. Listening Comprehension shows a Play button above three empty dashed slots and the same bank of letters." class="align-center" src="/assets/ulangi/word-practice.svg" />
+              </div>
+              <div class="caption docutils container">
+              <p>The five drills. Four of them hand out the same thing—a board of options to
+              tap—and differ only in what is being asked for; the fifth hands out the same
+              board as the fourth and speaks the question instead of writing it.</p>
+              </div>
+              </section>
+              <section id="what-a-wrong-answer-costs">
+              <h3>What a wrong answer costs</h3>
+              <p>The rule the whole app is built on is that a mistake may only be charged to a
+              word when it can be pinned on exactly that word. The drills are where this is
+              easiest to get wrong, and where getting it wrong does the most damage.</p>
+              <p>On a pairing board, each pair is graded on its own. Cross one pair and it costs
+              the two words in it; the other nine pairs are untouched. The tempting
+              implementation—mark the board, and if it is not perfect, charge all ten words
+              with a lapse—is precisely the bug that once drove the commonest words to the
+              bottom of this learner's list, because the commonest words appear in everything
+              and so collect everybody else's mistakes.</p>
+              <p>In the four one-word drills the question names exactly one word, so exactly one
+              word is charged, right or wrong. When Match Indo shows a phrase, the rest of that
+              phrase was context to read, not vocabulary under test, and it moves nobody's
+              schedule. When Match English is answered with the wrong Indonesian word, the
+              lapse belongs to the word that was <em>asked for</em>—naming <em>minum</em> when asked for &quot;to
+              eat&quot; is evidence about <em>makan</em>, not about <em>minum</em>.</p>
+              <p>A correct answer is worth the same as a correct answer inside a lesson: the same
+              scheduler, the same intervals. There is no bonus for drilling and no discount for
+              it either. A drill is not a game mode sitting beside the course; it is another
+              way of asking the same question, and the learner's memory model cannot tell where
+              the answer came from.</p>
+              </section>
+              <section id="what-they-cannot-do">
+              <h3>What they cannot do</h3>
+              <p>It is worth being plain about the limits, because five drills on a menu look like
+              more than they are.</p>
+              <p>They test vocabulary, and only vocabulary. Nothing here touches composition,
+              word order, affix choice or register—the things the nine lesson formats exist
+              for. A learner who did nothing but drills would end up with a large passive
+              vocabulary and no ability to say anything, which is the exact failure mode of
+              flashcard apps.</p>
+              <p>They also cannot introduce. Every drill draws on words already met, so they
+              amplify a course rather than replace one: do no lessons and there is nothing to
+              practise. That is a feature of where the cost went. Teaching is the expensive
+              part because teaching is what needs sentences written; practising is cheap
+              because practising needs only what the learner already has.</p>
+              </section>
+              <section id="try-it">
+              <h3>Try it</h3>
+              <p>Ulangi lives at <a class="reference external" href="https://ulangi.raz.sg">ulangi.raz.sg</a>. The drills are behind
+              the <strong>Word Practice</strong> button on the home screen, and they open as soon as a first
+              lesson has taught a few words. Each one keeps a count of how many you have
+              finished, which is the only score the app keeps.</p>
+              <p>If you try them, I would like to know which of the five actually helps and which
+              is just movement—my suspicion is that Listening Comprehension and Match English
+              do the real work and that pairing is the comfortable one. Suggestions for a sixth
+              are welcome too, as are bug reports, and if you speak Indonesian and something is
+              simply wrong, that is the most useful message of all. Find me on
+              <a class="reference external" href="https://www.linkedin.com/in/razvan-voicu-89061711/">LinkedIn</a>.</p>
               </section>
               </section>
           </div>
