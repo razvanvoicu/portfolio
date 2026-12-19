@@ -3,117 +3,1787 @@
     {
       "operation": "disable",
       "id": 46108,
-      "expected": [103.7671787, 1.3474211, 40, 70.50178375, 46108],
+      "expected": [
+        103.7671787,
+        1.3474211,
+        40,
+        70.50178375,
+        46108
+      ],
       "reason": "Obsolete 40 km/h sign on Old Jurong Road. The former school and school zone are no longer present; retain the mapped 60 km/h limit for the entire road.",
       "evidence": "User confirmed on 2026-11-25 that this sign no longer exists, the school has closed, and there is no school zone on Old Jurong Road. User explicitly requested disabling this sign and retaining 60 km/h throughout Old Jurong Road. Google Maps imagery is outdated for this location."
     },
     {
       "operation": "add",
       "id": "manual:hillview-avenue-lanai-40",
-      "sign": [103.762112, 1.356569, 40, 270, "manual:hillview-avenue-lanai-40"],
+      "sign": [
+        103.762112,
+        1.356569,
+        40,
+        270,
+        "manual:hillview-avenue-lanai-40"
+      ],
       "reason": "Missing 40 km/h sign beside The Lanai, facing traffic entering the Hillview Avenue cul-de-sac towards Hilltop Grove. Separate from Jalan Remaja sign 86695.",
       "evidence": "User-supplied Street View image showing the 40 sign beneath the dead-end sign beside The Lanai; map pin https://maps.app.goo.gl/yFKa4NdqX8vzbSsH8 (1.356569, 103.762112), supplied 2026-10-24. Travel bearing 270 degrees follows the westbound spur geometry; approximate, not a surveyed sign bearing."
     },
     {
       "operation": "disable",
       "id": 81950,
-      "expected": [103.8257345, 1.3267172, 90, 311.90594194, 81950],
+      "expected": [
+        103.8257345,
+        1.3267172,
+        90,
+        311.90594194,
+        81950
+      ],
       "reason": "Incorrect 90 km/h inventory record west of Mount Pleasant Flyover. The road and entrance ramp are signed 80 km/h; retain the separate 80 km/h source sign 64917.",
       "evidence": "User checked Google Maps Street View at 1.3267172, 103.8257345 and supplied the August 2024 image on 2026-11-06. It shows 80 km/h signs on the entrance ramp and main carriageway, with no 90 km/h sign at this location."
     },
     {
       "operation": "disable",
       "id": 83759,
-      "expected": [103.8326466, 1.3255392, 90, 270, 83759],
+      "expected": [
+        103.8326466,
+        1.3255392,
+        90,
+        270,
+        83759
+      ],
       "reason": "Incorrect 90 km/h inventory record near Catholic Junior College, beside Whitley/Malcolm Road. The user-verified signage is 80 km/h.",
       "evidence": "User supplied a Google Maps Street View image near Catholic Junior College on 2026-11-06 while verifying record 83759 at 1.3255392, 103.8326466. The image shows an 80 km/h sign above the expressway and Camera Zone signs on the left of the entrance lane (codex-clipboard-bee10282-9e80-40be-ab9d-e5d5e40444e8.png)."
     },
     {
       "operation": "disable",
       "id": 81945,
-      "expected": [103.8141225, 1.3333041, 90, 295, 81945],
+      "expected": [
+        103.8141225,
+        1.3333041,
+        90,
+        295,
+        81945
+      ],
       "reason": "Incorrect 90 km/h inventory record west of the Adam Road interchange. The user-verified signage after Adam Road is 80 km/h.",
       "evidence": "User supplied a Google Maps Street View image after Adam Road on 2026-11-06 while verifying record 81945 at 1.3333041, 103.8141225. The image shows an 80 km/h sign above the expressway and Camera Zone signs on the left of the carriageway (codex-clipboard-65862f76-6a51-4534-b929-cfd2458c7823.png)."
     },
     {
       "operation": "update",
       "id": 83665,
-      "expected": [103.8573995, 1.329532, 90, 72.34987578, 83665],
-      "sign": [103.8573995, 1.329532, 80, 72.34987578, 83665],
+      "expected": [
+        103.8573995,
+        1.329532,
+        90,
+        72.34987578,
+        83665
+      ],
+      "sign": [
+        103.8573995,
+        1.329532,
+        80,
+        72.34987578,
+        83665
+      ],
       "reason": "Correct the eastbound PIE inventory limit to 80 km/h on the CTE-to-Dunearn Road stretch, retaining the source position and traffic-flow bearing.",
       "evidence": "User instruction on 2026-11-06 to correct the opposite-direction 90 km/h inventory signs on the same PIE stretch to the stated 80 km/h limit. Source record 83665 is eastbound near the CTE end; this correction is based on that instruction, not an individually supplied eastbound sign photograph."
     },
     {
       "operation": "update",
       "id": 83664,
-      "expected": [103.8474499, 1.329959, 90, 92.27265024, 83664],
-      "sign": [103.8474499, 1.329959, 80, 92.27265024, 83664],
+      "expected": [
+        103.8474499,
+        1.329959,
+        90,
+        92.27265024,
+        83664
+      ],
+      "sign": [
+        103.8474499,
+        1.329959,
+        80,
+        92.27265024,
+        83664
+      ],
       "reason": "Correct the eastbound PIE inventory limit to 80 km/h on the CTE-to-Dunearn Road stretch, retaining the source position and traffic-flow bearing.",
       "evidence": "User instruction on 2026-11-06 to correct the opposite-direction 90 km/h inventory signs on the same PIE stretch to the stated 80 km/h limit. Source record 83664 has an eastbound traffic-flow bearing; this correction is based on that instruction, not an individually supplied eastbound sign photograph."
     },
     {
       "operation": "update",
       "id": 34637,
-      "expected": [103.8421264, 1.329725, 90, 79.9770348, 34637],
-      "sign": [103.8421264, 1.329725, 80, 79.9770348, 34637],
+      "expected": [
+        103.8421264,
+        1.329725,
+        90,
+        79.9770348,
+        34637
+      ],
+      "sign": [
+        103.8421264,
+        1.329725,
+        80,
+        79.9770348,
+        34637
+      ],
       "reason": "Correct the eastbound PIE inventory limit to 80 km/h on the CTE-to-Dunearn Road stretch, retaining the source position and traffic-flow bearing.",
       "evidence": "User instruction on 2026-11-06 to correct the opposite-direction 90 km/h inventory signs on the same PIE stretch to the stated 80 km/h limit. Source record 34637 is beside eastbound PIE near Thomson Road; this correction is based on that instruction, not an individually supplied eastbound sign photograph."
     },
     {
       "operation": "update",
       "id": 81946,
-      "expected": [103.830489, 1.3268005, 90, 123, 81946],
-      "sign": [103.830489, 1.3268005, 80, 123, 81946],
+      "expected": [
+        103.830489,
+        1.3268005,
+        90,
+        123,
+        81946
+      ],
+      "sign": [
+        103.830489,
+        1.3268005,
+        80,
+        123,
+        81946
+      ],
       "reason": "Correct the eastbound PIE inventory limit to 80 km/h on the CTE-to-Dunearn Road stretch, retaining the source position and traffic-flow bearing.",
       "evidence": "User instruction on 2026-11-06 to correct the opposite-direction 90 km/h inventory signs on the same PIE stretch to the stated 80 km/h limit. Source record 81946 is eastbound beside Whitley Road; this correction is based on that instruction, not an individually supplied eastbound sign photograph."
     },
     {
       "operation": "update",
       "id": 81951,
-      "expected": [103.8187394, 1.3314478, 90, 120, 81951],
-      "sign": [103.8187394, 1.3314478, 80, 120, 81951],
+      "expected": [
+        103.8187394,
+        1.3314478,
+        90,
+        120,
+        81951
+      ],
+      "sign": [
+        103.8187394,
+        1.3314478,
+        80,
+        120,
+        81951
+      ],
       "reason": "Correct the eastbound PIE inventory limit to 80 km/h on the CTE-to-Dunearn Road stretch, retaining the source position and traffic-flow bearing.",
       "evidence": "User instruction on 2026-11-06 to correct the opposite-direction 90 km/h inventory signs on the same PIE stretch to the stated 80 km/h limit. Source record 81951 is eastbound near Kheam Hock Road; this correction is based on that instruction, not an individually supplied eastbound sign photograph."
     },
     {
       "operation": "update",
       "id": 142798,
-      "expected": [103.7843867, 1.3431491, 50, 249, 142798],
-      "sign": [103.7843867, 1.3431491, 40, 249, 142798],
+      "expected": [
+        103.7843867,
+        1.3431491,
+        50,
+        249,
+        142798
+      ],
+      "sign": [
+        103.7843867,
+        1.3431491,
+        40,
+        249,
+        142798
+      ],
       "reason": "The paired signs at the Rifle Range Underpass entrance show 40 km/h, rather than the inventory's 50 km/h. Preserve the source position and traffic-flow bearing.",
       "evidence": "User supplied a Street View image showing both 40 km/h signs at the Rifle Range Underpass entrance (codex-clipboard-df4c4ee8-6242-4535-9378-7b51e38ef473.png), then refined the map position to 1d20m35.4s N, 103d47m03.7s E on 2026-11-10 (1.3431667, 103.7843611). The refined point is 3.5 m from record 142798. Records 142798 and 142799 form a pair 9.8 m apart across the road, both with traffic bearing 249 degrees. The user approved correcting both existing records from 50 to 40."
     },
     {
       "operation": "update",
       "id": 142799,
-      "expected": [103.7844164, 1.3430664, 50, 249, 142799],
-      "sign": [103.7844164, 1.3430664, 40, 249, 142799],
+      "expected": [
+        103.7844164,
+        1.3430664,
+        50,
+        249,
+        142799
+      ],
+      "sign": [
+        103.7844164,
+        1.3430664,
+        40,
+        249,
+        142799
+      ],
       "reason": "The paired signs at the Rifle Range Underpass entrance show 40 km/h, rather than the inventory's 50 km/h. Preserve the source position and traffic-flow bearing.",
       "evidence": "User supplied a Street View image showing both 40 km/h signs at the Rifle Range Underpass entrance (codex-clipboard-df4c4ee8-6242-4535-9378-7b51e38ef473.png), then refined the map position to 1d20m35.4s N, 103d47m03.7s E on 2026-11-10 (1.3431667, 103.7843611). The refined point is 12.7 m from record 142799. Records 142798 and 142799 form a pair 9.8 m apart across the road, both with traffic bearing 249 degrees. The user approved correcting both existing records from 50 to 40."
     },
     {
       "operation": "update",
       "id": 68377,
-      "expected": [103.7618491, 1.3127019, 70, 315.57872557, 68377],
-      "sign": [103.7618491, 1.3127019, 50, 315.57872557, 68377],
+      "expected": [
+        103.7618491,
+        1.3127019,
+        70,
+        315.57872557,
+        68377
+      ],
+      "sign": [
+        103.7618491,
+        1.3127019,
+        50,
+        315.57872557,
+        68377
+      ],
       "reason": "The sign on the westbound AYE exit slip road toward Clementi Avenue 6 / PIE (before the West Coast Way split and overhead pedestrian bridge) shows 50 km/h, rather than the inventory's 70 km/h. Preserve the source position and traffic-flow bearing.",
       "evidence": "User supplied a Google Maps Street View image on 2026-11-27 showing the 50 km/h sign on the left of the westbound AYE exit slip road just before the West Coast Way / Clementi Ave 6 / PIE gore sign and pedestrian bridge lift. The user's 2026-11-26 trip (fix 1080) passed within 0.6 m of source record 68377 (1.3127019, 103.7618491, bearing 315.57872557 degrees)."
     },
     {
       "operation": "update",
       "id": 55855,
-      "expected": [103.8814007, 1.3207962, 70, 246.03751103, 55855],
-      "sign": [103.8814007, 1.3207962, 80, 246.03751103, 55855],
+      "expected": [
+        103.8814007,
+        1.3207962,
+        70,
+        246.03751103,
+        55855
+      ],
+      "sign": [
+        103.8814007,
+        1.3207962,
+        80,
+        246.03751103,
+        55855
+      ],
       "reason": "Correct the westbound PIE inventory limit near Aljunied Road / Jalan Kolam Ayer from 70 to 80 km/h, retaining the source position and traffic-flow bearing.",
       "evidence": "User confirmed on 2026-12-09 that PIE has only 80 and 90 km/h limits and no 70 km/h signs. Source records 55855 and 55856 form a westbound pair at (1.32080, 103.88140) and (1.32058, 103.88145) with bearing 246.04 degrees, directly opposite eastbound 80 km/h PIE records 52331, 52332, 101605, and 101699."
     },
     {
       "operation": "update",
       "id": 55856,
-      "expected": [103.881448, 1.3205785, 70, 246.03751103, 55856],
-      "sign": [103.881448, 1.3205785, 80, 246.03751103, 55856],
+      "expected": [
+        103.881448,
+        1.3205785,
+        70,
+        246.03751103,
+        55856
+      ],
+      "sign": [
+        103.881448,
+        1.3205785,
+        80,
+        246.03751103,
+        55856
+      ],
       "reason": "Correct the westbound PIE inventory limit near Aljunied Road / Jalan Kolam Ayer from 70 to 80 km/h, retaining the source position and traffic-flow bearing.",
       "evidence": "User confirmed on 2026-12-09 that PIE has only 80 and 90 km/h limits and no 70 km/h signs. Source records 55855 and 55856 form a westbound pair at (1.32080, 103.88140) and (1.32058, 103.88145) with bearing 246.04 degrees, directly opposite eastbound 80 km/h PIE records 52331, 52332, 101605, and 101699."
+    },
+    {
+      "operation": "update",
+      "id": 18019,
+      "expected": [
+        103.7744238,
+        1.3447788,
+        70,
+        302,
+        18019
+      ],
+      "sign": [
+        103.7744238,
+        1.3447788,
+        60,
+        302,
+        18019
+      ],
+      "reason": "Lower Upper Bukit Timah Road inventory signs from 70 to 60 km/h per S 920/2026 (entire road is now 60 km/h).",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Upper Bukit Timah Road (between Hume Avenue and Hindhede Road) from the Fourth Schedule (70 km/h) and replaced the Third Schedule (60 km/h) entry with whole-road 'Upper Bukit Timah Road.'."
+    },
+    {
+      "operation": "update",
+      "id": 70952,
+      "expected": [
+        103.7730883,
+        1.3459367,
+        70,
+        116,
+        70952
+      ],
+      "sign": [
+        103.7730883,
+        1.3459367,
+        60,
+        116,
+        70952
+      ],
+      "reason": "Lower Upper Bukit Timah Road inventory signs from 70 to 60 km/h per S 920/2026 (entire road is now 60 km/h).",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Upper Bukit Timah Road (between Hume Avenue and Hindhede Road) from the Fourth Schedule (70 km/h) and replaced the Third Schedule (60 km/h) entry with whole-road 'Upper Bukit Timah Road.'."
+    },
+    {
+      "operation": "update",
+      "id": 100428,
+      "expected": [
+        103.7700129,
+        1.3495248,
+        70,
+        359,
+        100428
+      ],
+      "sign": [
+        103.7700129,
+        1.3495248,
+        60,
+        359,
+        100428
+      ],
+      "reason": "Lower Upper Bukit Timah Road inventory signs from 70 to 60 km/h per S 920/2026 (entire road is now 60 km/h).",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Upper Bukit Timah Road (between Hume Avenue and Hindhede Road) from the Fourth Schedule (70 km/h) and replaced the Third Schedule (60 km/h) entry with whole-road 'Upper Bukit Timah Road.'."
+    },
+    {
+      "operation": "update",
+      "id": 100458,
+      "expected": [
+        103.7706627,
+        1.3487427,
+        70,
+        146,
+        100458
+      ],
+      "sign": [
+        103.7706627,
+        1.3487427,
+        60,
+        146,
+        100458
+      ],
+      "reason": "Lower Upper Bukit Timah Road inventory signs from 70 to 60 km/h per S 920/2026 (entire road is now 60 km/h).",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Upper Bukit Timah Road (between Hume Avenue and Hindhede Road) from the Fourth Schedule (70 km/h) and replaced the Third Schedule (60 km/h) entry with whole-road 'Upper Bukit Timah Road.'."
+    },
+    {
+      "operation": "update",
+      "id": 115787,
+      "expected": [
+        103.7698675,
+        1.3526173,
+        70,
+        168,
+        115787
+      ],
+      "sign": [
+        103.7698675,
+        1.3526173,
+        60,
+        168,
+        115787
+      ],
+      "reason": "Lower Upper Bukit Timah Road inventory signs from 70 to 60 km/h per S 920/2026 (entire road is now 60 km/h).",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Upper Bukit Timah Road (between Hume Avenue and Hindhede Road) from the Fourth Schedule (70 km/h) and replaced the Third Schedule (60 km/h) entry with whole-road 'Upper Bukit Timah Road.'."
+    },
+    {
+      "operation": "update",
+      "id": 115796,
+      "expected": [
+        103.7694316,
+        1.3540974,
+        70,
+        160,
+        115796
+      ],
+      "sign": [
+        103.7694316,
+        1.3540974,
+        60,
+        160,
+        115796
+      ],
+      "reason": "Lower Upper Bukit Timah Road inventory signs from 70 to 60 km/h per S 920/2026 (entire road is now 60 km/h).",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Upper Bukit Timah Road (between Hume Avenue and Hindhede Road) from the Fourth Schedule (70 km/h) and replaced the Third Schedule (60 km/h) entry with whole-road 'Upper Bukit Timah Road.'."
+    },
+    {
+      "operation": "update",
+      "id": 26605,
+      "expected": [
+        103.7598477,
+        1.3521647,
+        60,
+        352.9423146,
+        26605
+      ],
+      "sign": [
+        103.7598477,
+        1.3521647,
+        50,
+        352.9423146,
+        26605
+      ],
+      "reason": "Lower Hillview Avenue inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Hillview Avenue \u2014 that part of Hillview Avenue between Hillview Road and Bukit Batok East Avenue 2.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 49497,
+      "expected": [
+        103.76373,
+        1.3594361,
+        60,
+        22.34843117,
+        49497
+      ],
+      "sign": [
+        103.76373,
+        1.3594361,
+        50,
+        22.34843117,
+        49497
+      ],
+      "reason": "Lower Hillview Avenue inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Hillview Avenue \u2014 that part of Hillview Avenue between Hillview Road and Bukit Batok East Avenue 2.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 49499,
+      "expected": [
+        103.7635198,
+        1.35867,
+        60,
+        219.04679775,
+        49499
+      ],
+      "sign": [
+        103.7635198,
+        1.35867,
+        50,
+        219.04679775,
+        49499
+      ],
+      "reason": "Lower Hillview Avenue inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Hillview Avenue \u2014 that part of Hillview Avenue between Hillview Road and Bukit Batok East Avenue 2.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 49500,
+      "expected": [
+        103.7632827,
+        1.3586731,
+        60,
+        39.00424859,
+        49500
+      ],
+      "sign": [
+        103.7632827,
+        1.3586731,
+        50,
+        39.00424859,
+        49500
+      ],
+      "reason": "Lower Hillview Avenue inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Hillview Avenue \u2014 that part of Hillview Avenue between Hillview Road and Bukit Batok East Avenue 2.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 26606,
+      "expected": [
+        103.7605751,
+        1.3501481,
+        60,
+        340.02959245,
+        26606
+      ],
+      "sign": [
+        103.7605751,
+        1.3501481,
+        50,
+        340.02959245,
+        26606
+      ],
+      "reason": "Lower Bukit Batok East Avenue 2 inventory sign (between Hillview Avenue and Bukit Batok East Avenue 6) from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bukit Batok East Avenue 2 \u2014 that part of Bukit Batok East Avenue 2 between Hillview Avenue and Bukit Batok East Avenue 6.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 69066,
+      "expected": [
+        103.9339337,
+        1.3341048,
+        60,
+        170,
+        69066
+      ],
+      "sign": [
+        103.9339337,
+        1.3341048,
+        50,
+        170,
+        69066
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 71111,
+      "expected": [
+        103.9332222,
+        1.3377289,
+        60,
+        177,
+        71111
+      ],
+      "sign": [
+        103.9332222,
+        1.3377289,
+        50,
+        177,
+        71111
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 84689,
+      "expected": [
+        103.9348524,
+        1.3282113,
+        60,
+        344.38131391,
+        84689
+      ],
+      "sign": [
+        103.9348524,
+        1.3282113,
+        50,
+        344.38131391,
+        84689
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 85377,
+      "expected": [
+        103.9354329,
+        1.3251379,
+        60,
+        346.65391118,
+        85377
+      ],
+      "sign": [
+        103.9354329,
+        1.3251379,
+        50,
+        346.65391118,
+        85377
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 88782,
+      "expected": [
+        103.935187,
+        1.3273035,
+        60,
+        165.69968595,
+        88782
+      ],
+      "sign": [
+        103.935187,
+        1.3273035,
+        50,
+        165.69968595,
+        88782
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 108435,
+      "expected": [
+        103.9345432,
+        1.3306537,
+        60,
+        169,
+        108435
+      ],
+      "sign": [
+        103.9345432,
+        1.3306537,
+        50,
+        169,
+        108435
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 114096,
+      "expected": [
+        103.9340688,
+        1.3317993,
+        60,
+        350,
+        114096
+      ],
+      "sign": [
+        103.9340688,
+        1.3317993,
+        50,
+        350,
+        114096
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 115222,
+      "expected": [
+        103.9332752,
+        1.3360008,
+        60,
+        346,
+        115222
+      ],
+      "sign": [
+        103.9332752,
+        1.3360008,
+        50,
+        346,
+        115222
+      ],
+      "reason": "Lower Bedok North Avenue 3 inventory signs from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted 'Bedok North Avenue 3.' from the Third Schedule (60 km/h), reverting it to the 50 km/h statutory default."
+    },
+    {
+      "operation": "update",
+      "id": 87637,
+      "expected": [
+        103.9268742,
+        1.3298429,
+        60,
+        74.84750191,
+        87637
+      ],
+      "sign": [
+        103.9268742,
+        1.3298429,
+        50,
+        74.84750191,
+        87637
+      ],
+      "reason": "Lower Bedok North Road inventory signs outside Bedok North Avenue 1\u2013Bartley Road East from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok North Road entry to only between Bedok North Avenue 1 and Bartley Road East; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 29033,
+      "expected": [
+        103.9369794,
+        1.3319212,
+        60,
+        267.10308134,
+        29033
+      ],
+      "sign": [
+        103.9369794,
+        1.3319212,
+        50,
+        267.10308134,
+        29033
+      ],
+      "reason": "Lower Bedok North Road inventory signs outside Bedok North Avenue 1\u2013Bartley Road East from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok North Road entry to only between Bedok North Avenue 1 and Bartley Road East; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 80550,
+      "expected": [
+        103.9395631,
+        1.330608,
+        60,
+        158.55135015,
+        80550
+      ],
+      "sign": [
+        103.9395631,
+        1.330608,
+        50,
+        158.55135015,
+        80550
+      ],
+      "reason": "Lower Bedok North Road inventory signs outside Bedok North Avenue 1\u2013Bartley Road East from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok North Road entry to only between Bedok North Avenue 1 and Bartley Road East; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 87636,
+      "expected": [
+        103.939894,
+        1.3281167,
+        60,
+        348.67178464,
+        87636
+      ],
+      "sign": [
+        103.939894,
+        1.3281167,
+        50,
+        348.67178464,
+        87636
+      ],
+      "reason": "Lower Bedok North Road inventory signs outside Bedok North Avenue 1\u2013Bartley Road East from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok North Road entry to only between Bedok North Avenue 1 and Bartley Road East; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 87309,
+      "expected": [
+        103.9403052,
+        1.3259975,
+        60,
+        348.69015499,
+        87309
+      ],
+      "sign": [
+        103.9403052,
+        1.3259975,
+        50,
+        348.69015499,
+        87309
+      ],
+      "reason": "Lower Bedok North Road inventory signs outside Bedok North Avenue 1\u2013Bartley Road East from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok North Road entry to only between Bedok North Avenue 1 and Bartley Road East; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 80547,
+      "expected": [
+        103.9301014,
+        1.3304479,
+        60,
+        256.01246495,
+        80547
+      ],
+      "sign": [
+        103.9301014,
+        1.3304479,
+        50,
+        256.01246495,
+        80547
+      ],
+      "reason": "Lower Bedok North Road inventory signs outside Bedok North Avenue 1\u2013Bartley Road East from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok North Road entry to only between Bedok North Avenue 1 and Bartley Road East; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 105415,
+      "expected": [
+        103.9436414,
+        1.3207816,
+        60,
+        265.45528212,
+        105415
+      ],
+      "sign": [
+        103.9436414,
+        1.3207816,
+        50,
+        265.45528212,
+        105415
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 28294,
+      "expected": [
+        103.9337919,
+        1.3191511,
+        60,
+        75.36068876,
+        28294
+      ],
+      "sign": [
+        103.9337919,
+        1.3191511,
+        50,
+        75.36068876,
+        28294
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 85795,
+      "expected": [
+        103.9475579,
+        1.319055,
+        60,
+        329.2302203,
+        85795
+      ],
+      "sign": [
+        103.9475579,
+        1.319055,
+        50,
+        329.2302203,
+        85795
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 86361,
+      "expected": [
+        103.9471851,
+        1.3202916,
+        60,
+        147.68817084,
+        86361
+      ],
+      "sign": [
+        103.9471851,
+        1.3202916,
+        50,
+        147.68817084,
+        86361
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 104453,
+      "expected": [
+        103.9380257,
+        1.3203287,
+        60,
+        84.08702343,
+        104453
+      ],
+      "sign": [
+        103.9380257,
+        1.3203287,
+        50,
+        84.08702343,
+        104453
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 104456,
+      "expected": [
+        103.9380076,
+        1.3204509,
+        60,
+        84.08702343,
+        104456
+      ],
+      "sign": [
+        103.9380076,
+        1.3204509,
+        50,
+        84.08702343,
+        104456
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 104458,
+      "expected": [
+        103.943604,
+        1.3209037,
+        60,
+        265.45528212,
+        104458
+      ],
+      "sign": [
+        103.943604,
+        1.3209037,
+        50,
+        265.45528212,
+        104458
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 101423,
+      "expected": [
+        103.9434304,
+        1.3208836,
+        60,
+        265.36743563,
+        101423
+      ],
+      "sign": [
+        103.9434304,
+        1.3208836,
+        50,
+        265.36743563,
+        101423
+      ],
+      "reason": "Lower Bedok South Road inventory signs outside Bedok South Avenue 1\u2013New Upper Changi Road from 60 to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Bedok South Road entry to only between Bedok South Avenue 1 and New Upper Changi Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 5268,
+      "expected": [
+        103.8976353,
+        1.379604,
+        70,
+        79.98626408,
+        5268
+      ],
+      "sign": [
+        103.8976353,
+        1.379604,
+        60,
+        79.98626408,
+        5268
+      ],
+      "reason": "Lower Buangkok Drive inventory signs (between Punggol Road and Upper Serangoon Road) from 70 to 60 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Buangkok Drive (Punggol Road to Upper Serangoon Road) from the Fourth Schedule (70 km/h) and expanded the Third Schedule (60 km/h) entry to Buangkok Green\u2013Upper Serangoon Road."
+    },
+    {
+      "operation": "update",
+      "id": 81612,
+      "expected": [
+        103.9030052,
+        1.3801339,
+        70,
+        258.52843374,
+        81612
+      ],
+      "sign": [
+        103.9030052,
+        1.3801339,
+        60,
+        258.52843374,
+        81612
+      ],
+      "reason": "Lower Buangkok Drive inventory signs (between Punggol Road and Upper Serangoon Road) from 70 to 60 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Buangkok Drive (Punggol Road to Upper Serangoon Road) from the Fourth Schedule (70 km/h) and expanded the Third Schedule (60 km/h) entry to Buangkok Green\u2013Upper Serangoon Road."
+    },
+    {
+      "operation": "update",
+      "id": 81933,
+      "expected": [
+        103.890587,
+        1.3518942,
+        70,
+        210.76554531,
+        81933
+      ],
+      "sign": [
+        103.890587,
+        1.3518942,
+        60,
+        210.76554531,
+        81933
+      ],
+      "reason": "Lower Hougang Avenue 3 inventory signs (between Lorong Ah Soo and Defu Avenue 1) from 70 to 60 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Hougang Avenue 3 (Lorong Ah Soo to Defu Avenue 1) from the Fourth Schedule (70 km/h) and expanded the Third Schedule (60 km/h) entry to Upper Serangoon Road\u2013Defu Avenue 1."
+    },
+    {
+      "operation": "update",
+      "id": 83743,
+      "expected": [
+        103.8905906,
+        1.3463359,
+        70,
+        343.73976218,
+        83743
+      ],
+      "sign": [
+        103.8905906,
+        1.3463359,
+        60,
+        343.73976218,
+        83743
+      ],
+      "reason": "Lower Hougang Avenue 3 inventory signs (between Lorong Ah Soo and Defu Avenue 1) from 70 to 60 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted Hougang Avenue 3 (Lorong Ah Soo to Defu Avenue 1) from the Fourth Schedule (70 km/h) and expanded the Third Schedule (60 km/h) entry to Upper Serangoon Road\u2013Defu Avenue 1."
+    },
+    {
+      "operation": "update",
+      "id": 82116,
+      "expected": [
+        103.7727171,
+        1.2908733,
+        60,
+        286.14448211,
+        82116
+      ],
+      "sign": [
+        103.7727171,
+        1.2908733,
+        50,
+        286.14448211,
+        82116
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 82117,
+      "expected": [
+        103.7764345,
+        1.2893624,
+        60,
+        292.83832453,
+        82117
+      ],
+      "sign": [
+        103.7764345,
+        1.2893624,
+        50,
+        292.83832453,
+        82117
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 82118,
+      "expected": [
+        103.7805177,
+        1.2856563,
+        60,
+        316.81322707,
+        82118
+      ],
+      "sign": [
+        103.7805177,
+        1.2856563,
+        50,
+        316.81322707,
+        82118
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 82119,
+      "expected": [
+        103.7829274,
+        1.2822356,
+        60,
+        121.86959844,
+        82119
+      ],
+      "sign": [
+        103.7829274,
+        1.2822356,
+        50,
+        121.86959844,
+        82119
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 132183,
+      "expected": [
+        103.7856746,
+        1.279021,
+        60,
+        341.22501437,
+        132183
+      ],
+      "sign": [
+        103.7856746,
+        1.279021,
+        50,
+        341.22501437,
+        132183
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 81065,
+      "expected": [
+        103.7691459,
+        1.2919972,
+        60,
+        112.99825699,
+        81065
+      ],
+      "sign": [
+        103.7691459,
+        1.2919972,
+        50,
+        112.99825699,
+        81065
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 81066,
+      "expected": [
+        103.7735854,
+        1.2906165,
+        60,
+        121.08526648,
+        81066
+      ],
+      "sign": [
+        103.7735854,
+        1.2906165,
+        50,
+        121.08526648,
+        81066
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 55126,
+      "expected": [
+        103.7859343,
+        1.27846,
+        70,
+        110,
+        55126
+      ],
+      "sign": [
+        103.7859343,
+        1.27846,
+        50,
+        110,
+        55126
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 117226,
+      "expected": [
+        103.7790791,
+        1.2873878,
+        60,
+        144.03209687,
+        117226
+      ],
+      "sign": [
+        103.7790791,
+        1.2873878,
+        50,
+        144.03209687,
+        117226
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 94905,
+      "expected": [
+        103.7778117,
+        1.2888077,
+        60,
+        303.84046209,
+        94905
+      ],
+      "sign": [
+        103.7778117,
+        1.2888077,
+        50,
+        303.84046209,
+        94905
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 117517,
+      "expected": [
+        103.7791582,
+        1.2869982,
+        60,
+        145.10136831,
+        117517
+      ],
+      "sign": [
+        103.7791582,
+        1.2869982,
+        50,
+        145.10136831,
+        117517
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 117511,
+      "expected": [
+        103.7785144,
+        1.2883185,
+        60,
+        145.10136831,
+        117511
+      ],
+      "sign": [
+        103.7785144,
+        1.2883185,
+        50,
+        145.10136831,
+        117511
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 3287,
+      "expected": [
+        103.7858882,
+        1.2783052,
+        70,
+        110,
+        3287
+      ],
+      "sign": [
+        103.7858882,
+        1.2783052,
+        50,
+        110,
+        3287
+      ],
+      "reason": "Lower Pasir Panjang Road inventory signs outside West Coast Highway\u2013Telok Blangah Road to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): narrowed the Third Schedule (60 km/h) Pasir Panjang Road entry to only between West Coast Highway and Telok Blangah Road; segments outside that stretch revert to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 91932,
+      "expected": [
+        103.7985112,
+        1.2741505,
+        70,
+        108.4690827,
+        91932
+      ],
+      "sign": [
+        103.7985112,
+        1.2741505,
+        60,
+        108.4690827,
+        91932
+      ],
+      "reason": "Lower Pasir Panjang Road inventory sign (between West Coast Highway and Telok Blangah Road) from 70 to 60 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): Pasir Panjang Road between West Coast Highway and Telok Blangah Road is 60 km/h in the Third Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 116699,
+      "expected": [
+        103.7485299,
+        1.3180399,
+        70,
+        99.24195232,
+        116699
+      ],
+      "sign": [
+        103.7485299,
+        1.3180399,
+        50,
+        99.24195232,
+        116699
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 108311,
+      "expected": [
+        103.750796,
+        1.316781,
+        70,
+        317,
+        108311
+      ],
+      "sign": [
+        103.750796,
+        1.316781,
+        50,
+        317,
+        108311
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 113236,
+      "expected": [
+        103.7516205,
+        1.3162727,
+        70,
+        137,
+        113236
+      ],
+      "sign": [
+        103.7516205,
+        1.3162727,
+        50,
+        137,
+        113236
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 95786,
+      "expected": [
+        103.745092,
+        1.3187594,
+        70,
+        103.47844966,
+        95786
+      ],
+      "sign": [
+        103.745092,
+        1.3187594,
+        50,
+        103.47844966,
+        95786
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 116708,
+      "expected": [
+        103.752363,
+        1.3150279,
+        70,
+        319.85563317,
+        116708
+      ],
+      "sign": [
+        103.752363,
+        1.3150279,
+        50,
+        319.85563317,
+        116708
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 116212,
+      "expected": [
+        103.7524578,
+        1.3149452,
+        70,
+        317,
+        116212
+      ],
+      "sign": [
+        103.7524578,
+        1.3149452,
+        50,
+        317,
+        116212
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 84753,
+      "expected": [
+        103.7525364,
+        1.3152878,
+        70,
+        137.77293361,
+        84753
+      ],
+      "sign": [
+        103.7525364,
+        1.3152878,
+        50,
+        137.77293361,
+        84753
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 96348,
+      "expected": [
+        103.7435024,
+        1.3188812,
+        60,
+        288.95867635,
+        96348
+      ],
+      "sign": [
+        103.7435024,
+        1.3188812,
+        50,
+        288.95867635,
+        96348
+      ],
+      "reason": "Lower West Coast Road inventory signs (between Jurong Town Hall Road and Penjuru Road / West Coast Highway) to 50 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): deleted West Coast Road (Jurong Town Hall Road to Penjuru Road from Third Schedule 60 km/h, and Jurong Town Hall Road to West Coast Highway from Fourth Schedule 70 km/h), reverting both stretches to 50 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 76501,
+      "expected": [
+        103.7707873,
+        1.425051,
+        90,
+        347.87268176,
+        76501
+      ],
+      "sign": [
+        103.7707873,
+        1.425051,
+        70,
+        347.87268176,
+        76501
+      ],
+      "reason": "Lower northbound Bukit Timah Expressway inventory signs at lamp post No. 453 from 90 to 70 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): shortened the Sixth Schedule (90 km/h) northbound BKE entry to lamp post No. 453 and added BKE between lamp post No. 453 and lamp post No. 495 (towards Woodlands Checkpoint) to the Fourth Schedule (70 km/h). Records 76501 and 63400 are the northbound pair (bearing 347.9 degrees) directly at lamp post 453 (1.42505, 103.77079)."
+    },
+    {
+      "operation": "update",
+      "id": 63400,
+      "expected": [
+        103.7709479,
+        1.4250908,
+        90,
+        347.87268176,
+        63400
+      ],
+      "sign": [
+        103.7709479,
+        1.4250908,
+        70,
+        347.87268176,
+        63400
+      ],
+      "reason": "Lower northbound Bukit Timah Expressway inventory signs at lamp post No. 453 from 90 to 70 km/h per S 920/2026.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment) Notification 2026 (S 920/2026, effective 17 December 2026): shortened the Sixth Schedule (90 km/h) northbound BKE entry to lamp post No. 453 and added BKE between lamp post No. 453 and lamp post No. 495 (towards Woodlands Checkpoint) to the Fourth Schedule (70 km/h). Records 76501 and 63400 are the northbound pair (bearing 347.9 degrees) directly at lamp post 453 (1.42505, 103.77079)."
+    },
+    {
+      "operation": "update",
+      "id": 75888,
+      "expected": [
+        103.6965087,
+        1.3798986,
+        70,
+        10.09308344,
+        75888
+      ],
+      "sign": [
+        103.6965087,
+        1.3798986,
+        60,
+        10.09308344,
+        75888
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 75889,
+      "expected": [
+        103.6984308,
+        1.3912836,
+        70,
+        7,
+        75889
+      ],
+      "sign": [
+        103.6984308,
+        1.3912836,
+        60,
+        7,
+        75889
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 75890,
+      "expected": [
+        103.7001064,
+        1.3994713,
+        70,
+        193,
+        75890
+      ],
+      "sign": [
+        103.7001064,
+        1.3994713,
+        60,
+        193,
+        75890
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 75786,
+      "expected": [
+        103.6986718,
+        1.3910504,
+        70,
+        190,
+        75786
+      ],
+      "sign": [
+        103.6986718,
+        1.3910504,
+        60,
+        190,
+        75786
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 75787,
+      "expected": [
+        103.6951603,
+        1.3745716,
+        70,
+        14.02882042,
+        75787
+      ],
+      "sign": [
+        103.6951603,
+        1.3745716,
+        60,
+        14.02882042,
+        75787
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 75788,
+      "expected": [
+        103.6966623,
+        1.3791708,
+        70,
+        190.50039008,
+        75788
+      ],
+      "sign": [
+        103.6966623,
+        1.3791708,
+        60,
+        190.50039008,
+        75788
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 113422,
+      "expected": [
+        103.6952763,
+        1.3745279,
+        70,
+        13,
+        113422
+      ],
+      "sign": [
+        103.6952763,
+        1.3745279,
+        60,
+        13,
+        113422
+      ],
+      "reason": "Lower Lim Chu Kang Road inventory signs from 70 to 60 km/h per S 137/2025.",
+      "evidence": "Road Traffic (Restriction of Speed on Roads) (Amendment No. 2) Notification 2025 (S 137/2025, effective 8 June 2025) and consolidated Third Schedule on SSO (18 Dec 2026): Lim Chu Kang Road is 60 km/h."
+    },
+    {
+      "operation": "update",
+      "id": 64339,
+      "expected": [
+        103.8172591,
+        1.2674322,
+        70,
+        120,
+        64339
+      ],
+      "sign": [
+        103.8172591,
+        1.2674322,
+        60,
+        120,
+        64339
+      ],
+      "reason": "Lower Telok Blangah Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Telok Blangah Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 64340,
+      "expected": [
+        103.815031,
+        1.268435,
+        70,
+        300,
+        64340
+      ],
+      "sign": [
+        103.815031,
+        1.268435,
+        60,
+        300,
+        64340
+      ],
+      "reason": "Lower Telok Blangah Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Telok Blangah Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 62364,
+      "expected": [
+        103.8232486,
+        1.2659094,
+        70,
+        90,
+        62364
+      ],
+      "sign": [
+        103.8232486,
+        1.2659094,
+        60,
+        90,
+        62364
+      ],
+      "reason": "Lower Telok Blangah Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Telok Blangah Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 62367,
+      "expected": [
+        103.8189787,
+        1.2664444,
+        70,
+        120,
+        62367
+      ],
+      "sign": [
+        103.8189787,
+        1.2664444,
+        60,
+        120,
+        62367
+      ],
+      "reason": "Lower Telok Blangah Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Telok Blangah Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 62366,
+      "expected": [
+        103.8188214,
+        1.2662084,
+        70,
+        300,
+        62366
+      ],
+      "sign": [
+        103.8188214,
+        1.2662084,
+        60,
+        300,
+        62366
+      ],
+      "reason": "Lower Telok Blangah Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Telok Blangah Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 35882,
+      "expected": [
+        103.659878,
+        1.3190534,
+        70,
+        45,
+        35882
+      ],
+      "sign": [
+        103.659878,
+        1.3190534,
+        60,
+        45,
+        35882
+      ],
+      "reason": "Lower Tuas Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Tuas Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 35515,
+      "expected": [
+        103.6608045,
+        1.3197711,
+        70,
+        225,
+        35515
+      ],
+      "sign": [
+        103.6608045,
+        1.3197711,
+        60,
+        225,
+        35515
+      ],
+      "reason": "Lower Tuas Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Tuas Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
+    },
+    {
+      "operation": "update",
+      "id": 35426,
+      "expected": [
+        103.6592211,
+        1.3178526,
+        70,
+        225,
+        35426
+      ],
+      "sign": [
+        103.6592211,
+        1.3178526,
+        60,
+        225,
+        35426
+      ],
+      "reason": "Lower Tuas Road inventory signs from 70 to 60 km/h per consolidated Third Schedule.",
+      "evidence": "Consolidated Road Traffic (Restriction of Speed on Roads) Notification on SSO (as at 18 December 2026): Tuas Road is whole-road 60 km/h in the Third Schedule and not listed in the Fourth Schedule."
     }
   ]
 }

@@ -9,31 +9,41 @@ are 15,364 line parts across 3,805 named roads; unmatched road codes remain
 unnamed. Road identity does not by itself establish a speed limit.
 
 The six schedules of the Road Traffic (Restriction of Speed on Roads)
-Notification, effective 1 January 2026, supply statutory limits. The compiler
-preserves estate context, direction and partial-road wording. It assigns whole
-road limits only where that road has no conflicting or scoped schedule entry.
-Simple ranges between named roads are assigned only when both junctions share
-exact source vertices and there is a unique connecting path. Features crossing
-a legal boundary remain unresolved. Directional, lamp-post and estate extents
-are not guessed. Curated partial ranges are pinned to the source file hash.
+Notification, effective 17 December 2026 (including S 920/2026), supply
+statutory limits. The compiler preserves estate context, direction and
+partial-road wording. It assigns whole-road limits where a road has no
+conflicting or scoped schedule entry, and resolves partial junction ranges,
+lamp-post boundaries (using LTA's official Lamp Post GeoJSON dataset on
+data.gov.sg), and directional expressway/arterial stretches by splitting road
+polylines at projected boundary points and tagging one-way statutory stretches
+with forward-only direction matching. Estate-scoped lists and unmapped slip
+roads remain unresolved and fall back to signs/default.
 
-The current mapping contains 1,924 parts across 306 road names, including 33
-resolved junction ranges. Other stretches use the sign/default fallback and
-are labelled as such. This is not complete statutory coverage of Singapore.
-The complete network is still used to display the matched road name.
+The current mapping contains 2,732 mapped road parts (including 176 directional
+segments) across 357 road names, resolving 114 partial clauses (36 using
+lamp-post boundaries) including Pan Island Expressway, Ayer Rajah Expressway,
+Bukit Timah Expressway, Central Expressway, East Coast Parkway, Seletar
+Expressway, Tampines Expressway, Upper Bukit Timah Road (whole-road 60 km/h
+per S 920/2026), Bukit Timah Road, Dunearn Road, Clementi Road, Holland Road
+and Commonwealth Avenue West. Other stretches use the sign/default fallback and
+are labelled as such. The complete network is still used to display the matched
+road name.
 
-Hillview Avenue's 60 km/h rule is mapped only to its main chain between
-Hillview Road and Bukit Batok East Avenue 2. The estate spur, other side branches
-and continuation north of Hillview Road are not assigned that limit. The branch
-containing OneMap's Hillview Road reference point is corrected from the
-adjacent avenue's source code; this correction and all curated feature IDs are
-recorded in data/verified-road-sections.json. Automatically resolved boundaries
-and source schedule references are in data/resolved-road-sections.json.
+S 920/2026 (effective 17 December 2026) removed Hillview Avenue (between
+Hillview Road and Bukit Batok East Avenue 2), Bukit Batok East Avenue 2
+(between Hillview Avenue and Bukit Batok East Avenue 6), Bedok North Avenue 3
+and several partial stretches from the 60/70 km/h schedules, reverting them to
+the 50 km/h statutory default. The Hillview Road feature name correction is
+preserved in data/verified-road-sections.json, and all automatically resolved
+boundaries (including lamp-post methods and coordinates) are recorded in
+data/resolved-road-sections.json.
 
 Approved runtime rules (all driving thresholds are in static/config.mjs):
 
-- Consider road segments within 30 m, aligned within 45 degrees of heading in
-  either direction. Compare distinct road identities by nearest eligible segment.
+- Consider road segments within 30 m, aligned within 45 degrees of heading (in
+  either direction for bidirectional segments, or along segment orientation for
+  directional segments). Compare distinct road identities by nearest eligible
+  segment.
 - If different roads are within 10 m of the best distance, retain the previous
   road only if it remains eligible; otherwise label the match uncertain.
 - Mapped statutory limits are evaluated on the same level as ordinary speed

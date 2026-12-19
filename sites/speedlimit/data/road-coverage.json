@@ -1,52 +1,32 @@
 {
-  "roadParts": 15364,
+  "baseRoadParts": 15364,
   "vertices": 252031,
   "namedRoadParts": 14978,
-  "roadNames": 3805,
-  "legalEntries": 1026,
+  "roadNames": 3806,
+  "legalEntries": 1020,
+  "lampPostCount": 126144,
   "scopeCounts": {
-    "partial": 178,
-    "whole": 323,
+    "partial": 212,
+    "whole": 283,
     "estate": 525
   },
-  "wholeRoadRulesWithoutOtherExceptions": 278,
-  "partialOrEstateRoadNames": 625,
-  "hillviewRules": [
-    {
-      "id": "Sc2-S1-S2-oc4-ta-tr-oc4-",
-      "limit": 40,
-      "road": "HILLVIEW AVENUE",
-      "scope": "estate",
-      "context": "Bamboo Grove Park Housing Estate",
-      "description": "Hillview Avenue.",
-      "source": "https://sso.agc.gov.sg/SL/RTA1961-N6?ProvIds=Sc2-"
-    },
-    {
-      "id": "Sc3-S1-ta-tr-oc70-",
-      "limit": 60,
-      "road": "HILLVIEW AVENUE",
-      "scope": "partial",
-      "context": null,
-      "description": "Hillview Avenue \u2014 that part of Hillview Avenue between Hillview Road and Bukit Batok East Avenue 2.",
-      "source": "https://sso.agc.gov.sg/SL/RTA1961-N6?ProvIds=Sc3-"
-    }
-  ],
+  "wholeRoadRulesWithoutOtherExceptions": 279,
+  "partialOrEstateRoadNames": 584,
   "sourcesSha256": {
-    "road-codes.xlsx": "7f483fd211184eff40888c6ef4f019cb61954585a018be1e9c6c4898097eaa8e",
-    "RoadSectionLine_Sep2026.zip": "4c6b23aca457c5f8e40bbc5cabfccc3f07185ceee3e6502511bad5f62c2ca7e0",
-    "speed-schedule-1.html": "2f908af16659fae0d7f16e30a211d37029fac030002996e496e11c47727098ee",
-    "speed-schedule-2.html": "400761f3ecd0454ec19904201578214857cdcdb0c7ae0806f741f174d3c89026",
-    "speed-schedule-3.html": "f759809b8cc4dd8a68d443c6537af8951ca34c4c793df13a15b107785bb01da6",
-    "speed-schedule-4.html": "4aa3a40df2c02d7b3690019fca4cc77545a02240a9a7dca04d3d616264a49921",
-    "speed-schedule-5.html": "6d771698cff66ff98906bb4024f41cdfbd123b6403ca4b774ef4d9320195bd50",
-    "speed-schedule-6.html": "08872440fa24ee5212fc897d2c6a7cfc6051c72d49bd1b5c593b1793835f53c0"
+    "road-geometry-sep2026.json": "3a6fd70015467f79b393da13c8b554607c4f6d91a01a4babd5afa1884c5763af",
+    "speed-schedules-whole.html": "bf6d13f1e245e05c024b3f04cefc6cd4d3a8993bfc37bcf7237fd1c62f0d051f",
+    "lamp-posts.geojson": "2b552c1429aaf93c544209df3da68838d708a78ec5ae86dcd2852c10b0589f29"
   },
-  "status": "Unresolved stretches use labelled sign/default fallback.",
-  "verifiedRoadParts": 1924,
-  "mappedRoadNames": 306,
+  "status": "Includes whole-road, junction-range, lamp-post and directional statutory limits; unresolved stretches use sign/default fallback.",
+  "roadParts": 15513,
+  "verifiedRoadParts": 2732,
+  "directionalRoadParts": 176,
+  "mappedRoadNames": 357,
+  "resolvedPartialClauses": 114,
+  "resolvedLampPostClauses": 36,
   "geometryDate": "2026-09",
-  "legalEffectiveDate": "2026-01-01",
+  "legalEffectiveDate": "2026-12-17",
   "geometrySource": "https://datamall.lta.gov.sg/content/dam/datamall/datasets/Geospatial/RoadSectionLine_Sep2026.zip",
-  "legalSource": "https://sso.agc.gov.sg/SL/RTA1961-N6",
-  "resolvedJunctionRanges": 33
+  "lampPostSource": "https://data.gov.sg/datasets/d_ca109de3e83efdd9a10bc5f3dda70a98/view",
+  "legalSource": "https://sso.agc.gov.sg/SL/RTA1961-N6"
 }

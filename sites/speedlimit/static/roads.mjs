@@ -42,13 +42,16 @@ export class RoadMatcher {
     }
     const byRoad = new Map();
     for (const id of ids) {
-      const [roadIndex, limit, featureId, points] = this.features[id];
+      const [roadIndex, limit, featureId, points, forwardOnly] = this.features[id];
       let best = Infinity;
       for (let i=1;i<points.length;i++) {
         const meters = pointSegmentDistance(point,points[i-1],points[i]);
         if (meters>c.roadMatchDistanceM+1e-8 || meters>=best) continue;
         const direction = bearing(points[i-1],points[i]);
-        if (Math.min(angleDifference(direction,heading),angleDifference((direction+180)%360,heading))>c.roadBearingToleranceDeg+1e-8) continue;
+        const diff = forwardOnly
+          ? angleDifference(direction, heading)
+          : Math.min(angleDifference(direction, heading), angleDifference((direction+180)%360, heading));
+        if (diff>c.roadBearingToleranceDeg+1e-8) continue;
         best = meters;
       }
       const [code,name] = this.identities[roadIndex];

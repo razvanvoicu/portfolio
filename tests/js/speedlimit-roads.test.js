@@ -110,22 +110,47 @@ test('config controls road radius, bearing and ambiguity independently of sign s
   assert.equal(matcher.match(point(11,0),0).state,'unmatched');
   assert.equal(matcher.match(point(0,0),21).state,'unmatched');
 });
-test('real Hillview Avenue main stretch gives 60 after joining mid-road in either direction',async()=>{
+test('S 920/2026 statutory coverage: Hillview Ave reverted to 50, Upper Bukit Timah is 60, and directional BKE/PIE limits match travel direction',async()=>{
   const [m,{CONFIG:c}]=await modules;
   const data=await import('../../sites/speedlimit/static/network.mjs');
-  const f=data.ROAD_FEATURES.find(f=>f[2]===3483);
-  const i=Math.floor(f[3].length/2),a=f[3][i],b=f[3][i+1];
-  for(const [from,to] of [[a,b],[b,a]]) {
-    const t=new m.RoadDriveTracker([],c,[],data.ROAD_FEATURES,data.ROAD_IDENTITIES);
-    t.update(from);t.update(to);
-    assert.equal(t.roadMatch.road.code,'HIA00U');assert.equal(t.limit,60);assert.equal(t.sign.kind,'road');
-  }
-  // Estate spur and northern continuation are not assigned the main-road 60.
+  // Hillview Avenue main stretch was removed from 60 km/h by S 920/2026 (effective 17 Dec 2026).
+  assert.equal(data.ROAD_FEATURES.find(f=>f[2]===3483)[1],null);
   assert.equal(data.ROAD_FEATURES.find(f=>f[2]===6084)[1],null);
   assert.equal(data.ROAD_FEATURES.find(f=>f[2]===5525)[1],null);
-  assert.equal(data.ROAD_FEATURES.length,15364);
   assert.equal(data.NETWORK_INFO.verifiedRoadParts,data.ROAD_FEATURES.filter(f=>f[1]!==null).length);
-  assert.ok(data.NETWORK_INFO.verifiedRoadParts>=1924);
+  assert.ok(data.NETWORK_INFO.verifiedRoadParts>=2500);
+  assert.ok(data.NETWORK_INFO.resolvedLampPostClauses>=30);
+
+  // Upper Bukit Timah Road is whole-road 60 km/h per S 920/2026.
+  const ubtIndex=data.ROAD_IDENTITIES.findIndex(id=>id[1]==='UPPER BUKIT TIMAH ROAD');
+  const ubtFeats=data.ROAD_FEATURES.filter(f=>f[0]===ubtIndex);
+  assert.ok(ubtFeats.length>=20);
+  assert.ok(ubtFeats.every(f=>f[1]===60));
+
+  // Directional BKE between LP 453 and LP 495 (lat ~1.428): 70 km/h northbound, 90 km/h southbound.
+  const matcher=new m.RoadMatcher(data.ROAD_FEATURES,data.ROAD_IDENTITIES,c);
+  const bkeNorth=matcher.match([103.7697,1.4285],348);
+  const bkeSouth=matcher.match([103.7697,1.4285],168);
+  assert.equal(bkeNorth.road.name,'BUKIT TIMAH EXPRESSWAY');
+  assert.equal(bkeNorth.road.limit,70);
+  assert.equal(bkeSouth.road.name,'BUKIT TIMAH EXPRESSWAY');
+  assert.equal(bkeSouth.road.limit,90);
+
+  // PIE corridor near Jalan Eunos / Paya Lebar Way is statutorily mapped 90 km/h; PIE west of Kolam Ayer is 80 km/h.
+  const pieEunos=matcher.match([103.9025,1.3252],260);
+  assert.equal(pieEunos.road.limit,90);
+  const pieWhitley=matcher.match([103.8305,1.3268],285);
+  assert.equal(pieWhitley.road.limit,80);
+});
+
+test('RoadMatcher respects forwardOnly directional segments',async()=>{
+  const [m,{CONFIG:c}]=await modules;
+  const matcher=new m.RoadMatcher([
+    [0,70,1,[point(0,-100),point(0,100)],1],
+    [0,90,2,[point(0,100),point(0,-100)],1],
+  ],[['EXP','Test Expressway']],c);
+  assert.equal(matcher.match(point(0,0),0).road.limit,70);
+  assert.equal(matcher.match(point(0,0),180).road.limit,90);
 });
 
 test('sweeping turn resets to 50 only when leaving the matched road, not on a continuous curve or straight road change',async()=>{
@@ -162,7 +187,7 @@ test('sweeping turn resets to 50 only when leaving the matched road, not on a co
   assert.equal(straight.limit,60);
 });
 
-test('Jalan Eunos southbound onto PIE West slip road resets 60 to 50 before the PIE 90 sign',async()=>{
+test('Jalan Eunos southbound onto PIE West proposes mapped 90 and auto-confirms 90 at sign 83485',async()=>{
   const fs=require('node:fs');
   const path=require('node:path');
   const [m,{CONFIG:c}]=await modules;
@@ -184,11 +209,10 @@ test('Jalan Eunos southbound onto PIE West slip road resets 60 to 50 before the 
   ];
   for(let i=0;i<10;i++)t.update(pts[i]);
   assert.equal(t.limit,60);
-  for(let i=10;i<26;i++)t.update(pts[i]);
-  assert.equal(t.limit,50);
-  assert.equal(t.sign,null);
-  for(let i=26;i<pts.length;i++)t.update(pts[i]);
-  assert.equal(t.limit,50);
+  for(let i=10;i<30;i++)t.update(pts[i]);
   assert.equal(t.candidate.limit,90);
-  assert.equal(t.candidate.id,83485);
+  assert.equal(t.candidate.kind,'road');
+  for(let i=30;i<pts.length;i++)t.update(pts[i]);
+  assert.equal(t.limit,90);
+  assert.equal(t.sign.id,83485);
 });
